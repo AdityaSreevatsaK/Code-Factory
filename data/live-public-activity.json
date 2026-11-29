@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-11-28T20:09:40Z",
+  "generated_at": "2026-11-29T07:32:58Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -19364,6 +19364,14 @@
       "count": 1
     },
     {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:1eee74b8161c7f7b8c40c36f034c842c01e5b20e",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-28T19:17:55Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/1eee74b8161c7f7b8c40c36f034c842c01e5b20e",
+      "count": 1
+    },
+    {
       "id": "pr-opened:AdityaSreevatsaK/Taiyous-Anime-Library#7",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
@@ -19372,11 +19380,75 @@
       "count": 1
     },
     {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:7cafdcdaff560cd5f03216df7c504693bdad245f",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-28T19:18:57Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/7cafdcdaff560cd5f03216df7c504693bdad245f",
+      "count": 1
+    },
+    {
       "id": "pr-opened:AdityaSreevatsaK/Taiyous-Movies-TV-Library#6",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
       "occurred_at": "2026-11-28T19:24:39Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library/pull/6",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:6a93233ff3d8e04e666437bec4c48889d6b6381c",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-28T19:24:52Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/6a93233ff3d8e04e666437bec4c48889d6b6381c",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:e47f99426e1a0381038f31956446fa7d837fe87c",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-28T19:26:51Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/e47f99426e1a0381038f31956446fa7d837fe87c",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:9523075de8d1a42b21a887520a68c7a74f3a1f46",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-28T19:28:14Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/9523075de8d1a42b21a887520a68c7a74f3a1f46",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:6c96ae4312999e77e4d1fb609081891cae1e4685",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-28T19:30:07Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/6c96ae4312999e77e4d1fb609081891cae1e4685",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:1052e318c978cb4adc9ee5760812dd335f7d181e",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-28T19:31:46Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/1052e318c978cb4adc9ee5760812dd335f7d181e",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:170dc68ba65ff9b20a7f7117442c0562368bd08e",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-28T19:34:19Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/170dc68ba65ff9b20a7f7117442c0562368bd08e",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:b68016128ca1cd8f30980b5734f2e995e3897285",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-28T19:35:11Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/b68016128ca1cd8f30980b5734f2e995e3897285",
       "count": 1
     },
     {
@@ -19393,6 +19465,30 @@
       "repo_full_name": "AdityaSreevatsaK/Taiyous-Shared-Core",
       "occurred_at": "2026-11-28T19:36:32Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyous-Shared-Core/pull/29",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:53f45ec28e4557bc271748d2bf7fa1fd5aa839a6",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-28T19:44:50Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/53f45ec28e4557bc271748d2bf7fa1fd5aa839a6",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:581d38bc2ed89b753b3c71b50ed22911ceb5e342",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-28T19:45:48Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/581d38bc2ed89b753b3c71b50ed22911ceb5e342",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:6019ac6593df08ae0fbcabd263025bb56508bdb8",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-28T19:46:42Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/6019ac6593df08ae0fbcabd263025bb56508bdb8",
       "count": 1
     },
     {
@@ -19418,14 +19514,62 @@
       "occurred_at": "2026-11-28T20:05:00Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyous-Shared-Core/pull/30",
       "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:b2b007af740fa90993a9d1243cd7898a5f5af8ac",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-29T07:16:50Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/b2b007af740fa90993a9d1243cd7898a5f5af8ac",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Anime-Library#7",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-29T07:16:51Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/pull/7",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:efef8873aa41432347c24728ea68ede0dd683da0",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-29T07:30:27Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/efef8873aa41432347c24728ea68ede0dd683da0",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Anime-Library#8",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-29T07:30:31Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/pull/8",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:04b28452a8d1a1566cf19a8255618e8f671849d3",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-29T07:31:44Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/04b28452a8d1a1566cf19a8255618e8f671849d3",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Anime-Library#8",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-29T07:31:44Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/pull/8",
+      "count": 1
     }
   ],
   "coverage": {
     "kind": "public-observed-activity",
-    "start_utc": "2025-11-28T00:00:00.000Z",
-    "end_utc": "2026-11-28T20:09:40Z",
+    "start_utc": "2025-11-29T00:00:00.000Z",
+    "end_utc": "2026-11-29T07:32:58Z",
     "search_totals": {
-      "pr": 626,
+      "pr": 627,
       "issue": 130
     },
     "commit_repo_scan": {
@@ -19521,7 +19665,7 @@
         },
         "AdityaSreevatsaK/Taiyous-Anime-Library": {
           "pages": 1,
-          "records": 5
+          "records": 20
         },
         "AdityaSreevatsaK/Taiyous-Manga-Library": {
           "pages": 3,
