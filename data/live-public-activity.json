@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-11-29T20:35:50Z",
+  "generated_at": "2026-11-30T08:29:40Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -19834,14 +19834,62 @@
       "occurred_at": "2026-11-29T19:33:29Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyous-Shared-Core/pull/31",
       "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Manga-Library#78",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
+      "occurred_at": "2026-11-30T06:00:16Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library/pull/78",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Personal-Library#116",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Personal-Library",
+      "occurred_at": "2026-11-30T06:00:19Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Personal-Library/pull/116",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Manga-Library:2910af517b210807329fbcc7d0fc60f836da4a74",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
+      "occurred_at": "2026-11-30T06:06:54Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library/commit/2910af517b210807329fbcc7d0fc60f836da4a74",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Manga-Library#78",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
+      "occurred_at": "2026-11-30T06:06:54Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library/pull/78",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Personal-Library:95a3b1c1486ecaa195d5d9c946224b1a884d0e2e",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Personal-Library",
+      "occurred_at": "2026-11-30T06:07:01Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Personal-Library/commit/95a3b1c1486ecaa195d5d9c946224b1a884d0e2e",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Personal-Library#116",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Personal-Library",
+      "occurred_at": "2026-11-30T06:07:02Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Personal-Library/pull/116",
+      "count": 1
     }
   ],
   "coverage": {
     "kind": "public-observed-activity",
-    "start_utc": "2025-11-29T00:00:00.000Z",
-    "end_utc": "2026-11-29T20:35:50Z",
+    "start_utc": "2025-11-30T00:00:00.000Z",
+    "end_utc": "2026-11-30T08:29:40Z",
     "search_totals": {
-      "pr": 632,
+      "pr": 634,
       "issue": 130
     },
     "commit_repo_scan": {
@@ -19941,7 +19989,7 @@
         },
         "AdityaSreevatsaK/Taiyous-Manga-Library": {
           "pages": 3,
-          "records": 220
+          "records": 221
         },
         "AdityaSreevatsaK/Taiyous-Movies-TV-Library": {
           "pages": 1,
@@ -19949,7 +19997,7 @@
         },
         "AdityaSreevatsaK/Taiyous-Personal-Library": {
           "pages": 6,
-          "records": 551
+          "records": 552
         },
         "AdityaSreevatsaK/Taiyous-Shared-Core": {
           "pages": 1,
