@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-04T20:54:49Z",
+  "generated_at": "2026-12-05T07:52:43Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -20898,15 +20898,63 @@
       "occurred_at": "2026-12-04T20:41:27Z",
       "url": "https://github.com/wheelgap/wheelgap/pull/932",
       "count": 1
+    },
+    {
+      "id": "issue-opened:AdityaSreevatsaK/Taiyous-Anime-Library#15",
+      "kind": "issue_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-12-05T06:08:15Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/issues/15",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Anime-Library#16",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-12-05T06:13:31Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/pull/16",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:8ac6ee1f2c7f6349da9fc0b4b9fb214c590de716",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-12-05T06:27:58Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/8ac6ee1f2c7f6349da9fc0b4b9fb214c590de716",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Anime-Library#16",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-12-05T06:27:59Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/pull/16",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:wheelgap/wheelgap#944",
+      "kind": "pr_opened",
+      "repo_full_name": "wheelgap/wheelgap",
+      "occurred_at": "2026-12-05T06:41:36Z",
+      "url": "https://github.com/wheelgap/wheelgap/pull/944",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:wheelgap/wheelgap#945",
+      "kind": "pr_opened",
+      "repo_full_name": "wheelgap/wheelgap",
+      "occurred_at": "2026-12-05T06:42:19Z",
+      "url": "https://github.com/wheelgap/wheelgap/pull/945",
+      "count": 1
     }
   ],
   "coverage": {
     "kind": "public-observed-activity",
-    "start_utc": "2025-12-04T00:00:00.000Z",
-    "end_utc": "2026-12-04T20:54:49Z",
+    "start_utc": "2025-12-05T00:00:00.000Z",
+    "end_utc": "2026-12-05T07:52:43Z",
     "search_totals": {
-      "pr": 661,
-      "issue": 133
+      "pr": 664,
+      "issue": 134
     },
     "commit_repo_scan": {
       "first_page_repositories": 43,
@@ -21001,7 +21049,7 @@
         },
         "AdityaSreevatsaK/Taiyous-Anime-Library": {
           "pages": 1,
-          "records": 31
+          "records": 32
         },
         "AdityaSreevatsaK/Taiyous-Manga-Library": {
           "pages": 3,
