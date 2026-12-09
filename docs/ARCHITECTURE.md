@@ -69,7 +69,7 @@ The public collector uses GitHub REST:
 
 The renderer accepts a `release` event in schema v1, but the built-in collector does not currently call the releases API. Do not describe release collection as implemented.
 
-It handles GitHub search limits, page boundaries, malformed responses and API failures. A snapshot is written first to a temporary file and atomically renamed only when the full collection succeeds. A token can be supplied via environment variable to increase rate limits, but is not saved or exposed.
+It handles GitHub search limits, page boundaries, malformed responses and API failures. A snapshot is written first to a temporary file and atomically renamed only when the full collection succeeds. `GITHUB_TOKEN` applies only to public search/listing; repository-specific requests are anonymous unless a separate public-read or narrowly repository-scoped `CODE_FACTORY_REPO_READ_TOKEN` is supplied. Redirects are not followed. Final visibility and canonical-identity checks cover both activity repositories and coverage-only scanned repositories; any change or API failure invalidates the capture. This does not make the REST API an atomic visibility snapshot.
 
 ### Exclusions and coverage limits
 

@@ -121,7 +121,7 @@ node refresh-public-activity.mjs --username octocat --output fixtures/octocat-pu
 node calendar-factory.mjs fixtures/octocat-public-activity.json output/octocat
 ```
 
-The public collector only queries public PRs/issues and authored commits on public owned default branches. It rejects truncated search results and writes files atomically. For better API rate limits you may provide `GITHUB_TOKEN` in your local environment. **Never commit tokens or private snapshots.** The preview itself works offline from committed inputs.
+The public collector only queries public PRs/issues and authored commits on public owned default branches. It rejects truncated search results and writes files atomically. For public search/listing rate limits you may provide `GITHUB_TOKEN` in your environment. Repository-specific requests are anonymous by default; for larger captures, `CODE_FACTORY_REPO_READ_TOKEN` may contain a public-read or narrowly repository-scoped credential only. All represented/scanned repositories are checked again before returning a snapshot; changed visibility, redirects or API failures abort publication. **Never commit tokens or private snapshots.** The preview itself works offline from committed inputs.
 
 ### Windows verification
 

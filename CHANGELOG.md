@@ -2,6 +2,12 @@
 
 All significant Code Factory milestones are documented here. No release version or Git tag has been published.
 
+## Under review | Collector security follow-up
+
+- Separate public search/listing credentials from explicitly scoped repository-read credentials; keep historical metadata recovery anonymous and reject redirects.
+- Verify public visibility and canonical identity of every represented or scanned repository before returning a snapshot, with fail-closed regression tests for visibility changes and API errors.
+- Preserve existing workflow permissions, schedule, master snapshot and artwork; live workflow assurance remains pending.
+
 ## Under review | Accessibility and assurance follow-up, 9 December 2026
 
 - Verified successful Windows/Ubuntu CI on the initial reconciliation commit, plus the freshness of master and its preserved live snapshot.

@@ -65,7 +65,7 @@ export async function main(argv){
   return;
  }
  const snapshot=args.snapshot?JSON.parse(await readFile(resolve(args.snapshot),"utf8")):
-  await collect({login:args.username,since:args.since,request:createRequester(process.env.GITHUB_TOKEN)});
+  await collect({login:args.username,since:args.since,request:createRequester(process.env.GITHUB_TOKEN,{repositoryToken:process.env.CODE_FACTORY_REPO_READ_TOKEN})});
  const output=resolve(args.output??join(root,"output",String(snapshot.user?.login??"account").toLowerCase()));
  const bundle=await writeFactoryBundle(snapshot,output,{expectedLogin:args.username,assetBaseUrl:args.assetBaseUrl});
  console.log("Created "+bundle.files.length+" files for @"+bundle.summary.username+" in "+output);

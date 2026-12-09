@@ -46,6 +46,7 @@ jobs:
       - name: Collect verified public GitHub activity
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CODE_FACTORY_REPO_READ_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           node refresh-public-activity.mjs \
             --username "$CODE_FACTORY_LIVE_USERNAME" \

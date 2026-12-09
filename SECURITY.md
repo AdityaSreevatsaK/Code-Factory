@@ -23,7 +23,7 @@ Collector protections:
 - Restrict commit scans to publicly owned default branches.
 - Reject incomplete searches, over-limit pages, malformed API results and contradictory event ordering.
 - Write to a temporary file, then rename only after successful completion.
-- Take `GITHUB_TOKEN` from an environment variable **only**, without logging or storing it.
+- General `GITHUB_TOKEN` credentials are used for public search/listing only. Repository requests use anonymous access by default, or a separately configured `CODE_FACTORY_REPO_READ_TOKEN` with public-read or narrowly repository-scoped access. Never log or store either credential.
 - Read-only CI runs only with committed snapshots and mocks. The separate scheduled refresh job uses the built-in GitHub token with scoped `contents: write`, fetching only public activity and committing only five generated files after verification.
 
 ## Handling temporarily missing public repositories
@@ -36,7 +36,7 @@ Historical fixtures can become sensitive if a previously public repository later
 
 ### Visibility changes during collection
 
-A point-in-time public metadata check is not an atomic guarantee of visibility during later authenticated commit requests. Do not supply a token with broad private-repository read access; use anonymous public access or a narrowly repository-scoped workflow credential. A final visibility check and a stricter public-read credential strategy require rate-limit and live-refresh validation before release. Existing historical snapshots must also be audited separately; an inaccessible repository's current visibility cannot be inferred from HTTP 404 alone.
+On the reconciliation branch, general-purpose credentials are excluded from repository-specific requests. Both workflows explicitly use their repository-scoped built-in credential in the separate repository-read slot. Local users should omit that slot or supply a public-read/narrowly scoped credential, never a broad private-repository token. Historical recovery stays anonymous; redirects are not followed. Before returning a snapshot, the collector rechecks every represented or scanned repository for public visibility and canonical identity. Any unavailable, renamed, non-public or ambiguous source aborts the capture, including API/rate-limit failures. This is defence in depth, not an atomic visibility guarantee; the collector cannot independently verify the scope of a user-supplied credential or prevent visibility changes after its final check. Large anonymous captures can hit rate limits; fail closed rather than silently truncate. Live workflow validation remains pending until integration. Existing historical snapshots must be audited separately; HTTP 404 alone cannot distinguish deletion from private visibility.
 
 ## Release-event coverage
 
