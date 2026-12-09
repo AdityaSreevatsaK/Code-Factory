@@ -2,11 +2,18 @@
 
 All significant Code Factory milestones are documented here. No release version or Git tag has been published.
 
+## Under review | Isolated reconciliation, 9 December 2026
+
+- Preserve both original branch histories and the latest verified master JSON snapshot (2,744 observed records across 42 repositories).
+- Reproduce all 14 historical and four previous live assets with the feature renderer; regenerate the four live stills using the current master input.
+- Reconcile overlapping documentation without treating the feature as shipped. Fresh cross-platform CI, privacy and visual review remain pending; no licence, release, profile or visibility changes.
+
 ## Unreleased | State-aware documentation, 21 November 2026
 
 - Added mandatory live Git/worktree/branch/PR/CI inspection instructions for AI agents, with evidence-based implementation-state labels.
 - Added a dated project-status matrix and updated the handover, architecture, data contract, development, security, contributor and roadmap documentation.
 - Documented the distinction between `master` and PR #1, current snapshot drift, known data limitations and previous technical failures.
+- Recorded known coverage limitations and branch-freshness requirements; kept PR #1 unmerged without licence, release, profile or visibility changes.
 - Expanded the Windows PowerShell verifier to run the complete `npm test` suite, not only the original three test files.
 
 ## Under review | Draft PR #1, public coverage, visual overhaul and reusable account bundles

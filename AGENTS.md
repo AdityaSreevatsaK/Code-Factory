@@ -68,7 +68,7 @@ The owner prefers British English, concise technical communication and accurate 
 - `GITHUB_TOKEN` may improve API rate limits only. Never log, persist, commit, upload or embed it. Never put credentials in browser code or generated SVGs.
 - The approved six-hour workflow on `master` updates only `data/live-public-activity.json` and four `exports/live-*-still.svg` files after tests and verification. Do not add publication targets or change the schedule without approval.
 - `fixtures/adityasreevatsak-public-activity.json` is a frozen historical public snapshot. The scheduled live snapshot is separate. Other usernames' local snapshots are ignored by default; never commit them without provenance and privacy review.
-- The first refresh omitted a previously observed public repository. The exact audit is in `docs/DATA_COVERAGE_AUDIT.md`. The current `master` collector does not yet contain the proposed anonymous recovery safeguard; PR #1 adds it. Never silently treat a missing repository as zero activity.
+- Reconciliation work must preserve the latest verified master snapshot and regenerate live SVGs from that exact input. Never replace it with an older review-branch capture. The first refresh omitted a previously observed public repository. The exact audit is in `docs/DATA_COVERAGE_AUDIT.md`. The current `master` collector does not yet contain the proposed anonymous recovery safeguard; PR #1 adds it. Never silently treat a missing repository as zero activity.
 - Repository visibility is public, but there is no `LICENSE` file or reuse licence. `package.json` is private and declares `UNLICENSED`. Do not choose a licence or claim the code is open-source without owner approval.
 
 ## 4. Architecture and current file contracts
@@ -99,7 +99,9 @@ The owner prefers British English, concise technical communication and accurate 
 
 Check `package.json` and the actual tree before relying on this map. Feature-branch-only files and capabilities are identified in `docs/PROJECT_STATUS.md`; do not describe them as shipped on `master`.
 
-## 5. Authoritative commands on the default branch
+## 5. Verification commands
+
+The feature-only commands in this section apply to the review/reconciliation branches until the implementation is integrated. Check `docs/PROJECT_STATUS.md` and live refs before using them.
 
 Requires Node.js 20+. Python 3.11+ is used for XML integrity and legacy tests. No `npm install` or runtime dependency installation is required.
 

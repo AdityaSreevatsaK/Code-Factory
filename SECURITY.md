@@ -28,6 +28,8 @@ Collector protections:
 
 ## Handling temporarily missing public repositories
 
+The following recovery safeguard is implemented on the feature/reconciliation branches, not on `master` until integration. The default-branch collector remains potentially incomplete.
+
 The collector may use historical public snapshots as **candidate repository names**, but a candidate must never gain access just because it was once public. A missing owned repository is checked through an **anonymous GitHub metadata request**, without `GITHUB_TOKEN`, and is scanned only if ownership and public visibility are verified on that fresh response. Deleted, renamed, private, ambiguous or inaccessible candidates are excluded. Unexpected public API errors fail closed. No earlier event records are copied forward merely to inflate the current total.
 
 Historical fixtures can become sensitive if a previously public repository later becomes private or disappears. Before a public release, audit *all historical examples and Git history* for names, URLs and source details that should no longer be published. Removing a file in a later commit does **not** erase it from Git history. Seek the owner's approval before any history rewrite.

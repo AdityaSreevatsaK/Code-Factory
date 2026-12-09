@@ -1,6 +1,6 @@
 # Project status and implementation matrix
 
-> Verified on **21 November 2026** against the GitHub repository tree, default branch, open PR, commit comparison, live snapshot and Actions records. This is a dated checkpoint, not a substitute for the live-state bootstrap in `AGENTS.md`.
+> Verified on **9 December 2026** against the GitHub repository tree, default branch, open PR, commit comparison, live snapshot and Actions records. This is a dated checkpoint, not a substitute for the live-state bootstrap in `AGENTS.md`.
 
 ## Repository state
 
@@ -8,11 +8,12 @@
 | --- | --- |
 | Repository | [AdityaSreevatsaK/Code-Factory](https://github.com/AdityaSreevatsaK/Code-Factory), public |
 | Default branch | `master` |
-| Latest live-data refresh commit | `f0fd7be75adce1820c1f0c720e1d49fb865efd66`, scheduled data refresh, 21 Nov 2026 |
-| Latest live snapshot | `2026-11-21T07:14:17Z` |
-| Live snapshot size | **2,178 observed records** across **41 represented repositories** |
-| Last successful refresh | [Run #44879286235](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/44879286235) |
+| Latest live-data refresh commit | `a783232af42b8c6494bf337bd68199ddbed6d5a0`, latest verified master, 9 Dec 2026 IST |
+| Latest live snapshot | `2026-12-08T18:34:18Z` |
+| Live snapshot size | **2,744 observed records** across **42 represented repositories** |
+| Last successful refresh | [Run #48131757665](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48131757665) |
 | Open development PR | [Draft PR #1](https://github.com/AdityaSreevatsaK/Code-Factory/pull/1), `feat/public-coverage-and-factory-density` |
+| Isolated reconciliation | `reconcile/public-coverage-and-factory-density`; no merge into master or update to original draft PR authorised |
 | Licence/releases | No `LICENSE` file, no selected source licence, no published GitHub release. `package.json` is `private: true` and `UNLICENSED`. |
 
 The live record count is the number of observed event/stage records in that snapshot. It is not GitHub's official contribution total and will change with each refresh.
@@ -40,13 +41,13 @@ The live record count is the number of observed event/stage records in that snap
 - Manual, forkable GitHub Actions workflow that uploads temporary artefacts only. It does not commit files, host assets or edit a profile.
 - Local JSON snapshot import and still-SVG download in the browser preview.
 
-### PR branch freshness
+### Reconciliation checkpoint, 9 December 2026
 
-At the start of this audit, PR #1 was **31 commits ahead and 6 behind** `master`. Those six commits since the common base were scheduled refreshes that changed only `data/live-public-activity.json` and the four `exports/live-*-still.svg` files. Subsequent documentation-only commits have also been added to `master` and the review branch. The original ahead/behind count is historical; inspect the live comparison before merging. The PR branch still carries the earlier snapshot from `2026-11-18T09:34:29Z` with **894 records across 32 repositories**, while `master` carries the newer 21 November capture with 2,178 records across 41 repositories.
+The original draft branch (`f267ed07de76208541edc28be62017dabfa50d37`) was 37 commits ahead and 41 behind `master` (`a783232af42b8c6494bf337bd68199ddbed6d5a0`); the common ancestor was `becd89cff09b59846d6c68fc71058cc6005f483a`. GitHub reported the draft as dirty. Both original refs are preserved. The separate reconciliation tree retains the feature implementation and both histories; its live JSON is the exact master blob `04cf4021dd0db0a6d54c86bd2badfcb71607666a` (2,744 records, 42 represented repositories). The older feature snapshot had 894 records across 32 repositories. No collection was performed or older records copied into the master snapshot.
 
-Before merge, update the PR branch from the current `master`, preserve its code changes, regenerate the four live SVGs using the PR branch renderer and latest snapshot, then rerun `npm test`, Python tests, both asset verifiers and Windows/Ubuntu CI. Do not copy old live SVGs over the new renderer output.
+All 14 historical SVGs and all four original feature live SVGs reproduced exactly in an isolated JavaScript evaluation of the pure renderer and live generation functions (normalising only CRLF). The four replacement live SVGs were generated from the preserved master snapshot with the same renderer; the selected week is 52 with 82 observed records. Native Node/Python/PowerShell tests and fresh Ubuntu/Windows CI are still required; this evaluation is not a substitute for them. The previous passing CI [run #44331190624](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/44331190624) applies to the older feature head only.
 
-The pre-documentation PR code head passed [CI run #44331190624](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/44331190624) on Ubuntu and Windows: 62 Node tests, 21 Python tests, 14 historical exports and four live exports. No Actions run is currently attached to the subsequent documentation and PowerShell-verifier commits. Confirm a green run on the latest PR head before merging.
+The reconciliation retains feature versions of overlapping documentation after comparing them with master, retains master-specific status warnings, and updates the changelog and this checkpoint. The original draft PR remains unmerged. Recheck the live master head and snapshot before any integration; obtain owner approval before updating PR #1 or merging. Visual/accessibility and historical public-visibility review remain release gates.
 
 ## Planned, deferred and retired
 
