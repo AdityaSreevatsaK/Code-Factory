@@ -8,10 +8,10 @@
 | --- | --- |
 | Repository | [AdityaSreevatsaK/Code-Factory](https://github.com/AdityaSreevatsaK/Code-Factory), public |
 | Default branch | `master` |
-| Latest live-data refresh commit | `a783232af42b8c6494bf337bd68199ddbed6d5a0`, latest verified master, 9 Dec 2026 IST |
-| Latest live snapshot | `2026-12-08T18:34:18Z` |
-| Live snapshot size | **2,744 observed records** across **42 represented repositories** |
-| Last successful refresh | [Run #48131757665](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48131757665) |
+| Latest live-data refresh commit | `1a6cf9d77012e6cb4c7e22d7fc8043802a927e0b`, latest verified master, 9 Dec 2026 IST |
+| Latest live snapshot | `2026-12-09T11:30:33Z` |
+| Live snapshot size | **2,777 observed records** across **43 represented repositories** |
+| Last successful refresh | [Run #48292047460](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48292047460) |
 | Open development PR | [Draft PR #1](https://github.com/AdityaSreevatsaK/Code-Factory/pull/1), `feat/public-coverage-and-factory-density` |
 | Isolated reconciliation | `reconcile/public-coverage-and-factory-density`; no merge into master or update to original draft PR authorised |
 | Licence/releases | No `LICENSE` file, no selected source licence, no published GitHub release. `package.json` is `private: true` and `UNLICENSED`. |
@@ -43,7 +43,7 @@ The live record count is the number of observed event/stage records in that snap
 
 ### Reconciliation checkpoint, 9 December 2026
 
-The original draft branch (`f267ed07de76208541edc28be62017dabfa50d37`) was 37 commits ahead and 41 behind `master` (`a783232af42b8c6494bf337bd68199ddbed6d5a0`); the common ancestor was `becd89cff09b59846d6c68fc71058cc6005f483a`. GitHub reported the draft as dirty. Both original refs are preserved. The separate reconciliation tree retains the feature implementation and both histories; its live JSON is the exact master blob `04cf4021dd0db0a6d54c86bd2badfcb71607666a` (2,744 records, 42 represented repositories). The older feature snapshot had 894 records across 32 repositories. No collection was performed or older records copied into the master snapshot.
+The original draft branch (`f267ed07de76208541edc28be62017dabfa50d37`) was 37 commits ahead and 41 behind `master` (`a783232af42b8c6494bf337bd68199ddbed6d5a0`); the common ancestor was `becd89cff09b59846d6c68fc71058cc6005f483a`. GitHub reported the draft as dirty. Both original refs are preserved. The separate reconciliation tree retains the feature implementation and both histories; its initial live JSON was the exact master blob `04cf4021dd0db0a6d54c86bd2badfcb71607666a` (2,744 records, 42 represented repositories). The older feature snapshot had 894 records across 32 repositories. No collection was performed or older records copied into the master snapshot.
 
 All 14 historical SVGs and all four original feature live SVGs reproduced exactly in an isolated JavaScript evaluation of the pure renderer and live generation functions (normalising only CRLF). The four replacement live SVGs were generated from the preserved master snapshot with the same renderer; the selected week is 52 with 82 observed records. Native Node/Python/PowerShell tests, both export verifiers and Ubuntu/Windows CI subsequently passed on reconciliation commit `a215a47b6f139b0f3fce68b1211cebe61888dfc8`: [run #48266363112](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48266363112). The follow-up accessibility changes below require a new exact-head CI run. The previous passing CI [run #44331190624](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/44331190624) applies to the older feature head only.
 
@@ -53,9 +53,13 @@ The reconciliation retains feature versions of overlapping documentation after c
 
 - Draft PR #2 was mergeable and zero commits behind master at the review checkpoint; the master snapshot and original draft PR #1 remain unchanged.
 - Checked metadata for all 44 unique repository identifiers in the live and historical fixtures using the authenticated repository connector: 42 directly public, one historical rename verified by matching the redirect repository ID to its public canonical repository, and one historical identifier returned 404 (two historical records, zero live records). A 404 does not establish whether the repository is deleted or private. Historical fixtures and Git history were not rewritten; full Git-history review remains pending.
-- Source review confirmed labelled native controls, a keyboard-selectable calendar, local-only uploads, reduced-motion defaults and detail zoom. The light palette was adjusted for 4.5:1 contrast against the principal light backgrounds; the inline SVG now exposes group semantics while exported still SVGs retain image semantics. Mobile control wrapping was added. All 18 derived exports are rendered from the unchanged inputs. New regression checks cover contrast and inline semantics; native CI is pending on the follow-up head.
+- Source review confirmed labelled native controls, a keyboard-selectable calendar, local-only uploads, reduced-motion defaults and detail zoom. The light palette was adjusted for 4.5:1 contrast against the principal light backgrounds; the inline SVG now exposes group semantics while exported still SVGs retain image semantics. Mobile control wrapping was added. All 18 derived exports are rendered from the unchanged inputs. New regression checks cover contrast and inline semantics; native Ubuntu/Windows CI passed on `ad220c9c32dac759f2d17f801c929cfaf7429a04` ([run #48268879160](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48268879160)).
 - Actual desktop/mobile Chromium rendering and assistive-technology testing remain unverified: the execution environment has Chromium but cannot resolve GitHub, and the connector does not provide a checkout. Source inspection is not equivalent to visual acceptance.
 - The collector's public visibility checks do not eliminate a time-of-check/time-of-use race when authenticated commit requests can read a repository that becomes private mid-collection. Use only a public-read or repository-scoped credential, not a broad private-repository token. A stricter credential strategy and rate-limit-aware final visibility check require separate operational validation before release. No collection or credential-policy change was made during this review.
+
+### Scheduled-refresh reconciliation, 9 December 2026
+
+Master advanced by one scheduled refresh commit (`1a6cf9d77012e6cb4c7e22d7fc8043802a927e0b`). Only the live snapshot and four generated live stills changed on master since the previous common ancestor. This reconciliation preserves the exact new master JSON blob `b7aca9df00390f1e8044a54134b2350ed64b0c41` (2,777 observed records, 43 repositories, captured `2026-12-09T11:30:33Z`), and regenerates the four live SVGs using the accessibility-enhanced review renderer (selected week 52, 115 observed records). Two pure-render evaluations matched exactly; the historical SVGs, renderer, accessibility changes and original PR #1 remain untouched. No new collection was performed. Fresh native CI on the new merge head remains required. The previous passing CI covers the prior review head only. Recheck master freshness before integration; the remaining security, historical privacy and browser assurance gates are unchanged.
 
 ## Planned, deferred and retired
 

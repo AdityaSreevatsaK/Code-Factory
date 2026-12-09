@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-08T18:34:18Z",
+  "generated_at": "2026-12-09T11:30:33Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -56,6 +56,11 @@
       "full_name": "AdityaSreevatsaK/GitHub-Activity-Studio",
       "name": "GitHub-Activity-Studio",
       "url": "https://github.com/AdityaSreevatsaK/GitHub-Activity-Studio"
+    },
+    {
+      "full_name": "AdityaSreevatsaK/GitHub-Agent-Swarm",
+      "name": "GitHub-Agent-Swarm",
+      "url": "https://github.com/AdityaSreevatsaK/GitHub-Agent-Swarm"
     },
     {
       "full_name": "AdityaSreevatsaK/GitHub-Constellation",
@@ -22170,18 +22175,282 @@
       "occurred_at": "2026-12-08T13:46:45Z",
       "url": "https://github.com/wheelgap/wheelgap/pull/1001",
       "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Anime-Library#25",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-12-09T06:17:10Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/pull/25",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Novel-Library#157",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-09T06:22:08Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/pull/157",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Manga-Library#87",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
+      "occurred_at": "2026-12-09T06:23:52Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library/pull/87",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Movies-TV-Library#28",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
+      "occurred_at": "2026-12-09T06:24:01Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library/pull/28",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Movies-TV-Library:52ef9ffec1f1c2dfb4ea1f4f710ee02e71056403",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
+      "occurred_at": "2026-12-09T06:29:49Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library/commit/52ef9ffec1f1c2dfb4ea1f4f710ee02e71056403",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Movies-TV-Library#28",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
+      "occurred_at": "2026-12-09T06:29:50Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library/pull/28",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Novel-Library:31b6715cdb0fd85e6b674e459b70d2287d72027c",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-09T06:32:43Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/commit/31b6715cdb0fd85e6b674e459b70d2287d72027c",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Novel-Library#157",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-09T06:32:44Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/pull/157",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Workplace-Wellness-Reminder:7221d8892dd7798d2ce01d4cea2b4814111819d7bbc3997b90cbde33c4d16f2a",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Workplace-Wellness-Reminder",
+      "occurred_at": "2026-12-09T06:36:02Z",
+      "url": "https://github.com/AdityaSreevatsaK/Workplace-Wellness-Reminder/commit/7221d8892dd7798d2ce01d4cea2b4814111819d7bbc3997b90cbde33c4d16f2a",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Anime-Library:2952a05db4821f6bb5e760b1e691431c3155bece",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-12-09T06:38:34Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/commit/2952a05db4821f6bb5e760b1e691431c3155bece",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Anime-Library#25",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-12-09T06:38:35Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/pull/25",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Movies-TV-Library#29",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
+      "occurred_at": "2026-12-09T06:48:33Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library/pull/29",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Manga-Library#88",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
+      "occurred_at": "2026-12-09T06:48:50Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library/pull/88",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Anime-Library#26",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-12-09T06:49:41Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library/pull/26",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Movies-TV-Library:2d0571e5e437d129aab8424fd0393923471bc7cf",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
+      "occurred_at": "2026-12-09T08:50:50Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library/commit/2d0571e5e437d129aab8424fd0393923471bc7cf",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Movies-TV-Library#29",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
+      "occurred_at": "2026-12-09T08:50:50Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library/pull/29",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Developer-World#5",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Developer-World",
+      "occurred_at": "2026-12-09T09:00:38Z",
+      "url": "https://github.com/AdityaSreevatsaK/Developer-World/pull/5",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Code-Factory#2",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Code-Factory",
+      "occurred_at": "2026-12-09T09:00:39Z",
+      "url": "https://github.com/AdityaSreevatsaK/Code-Factory/pull/2",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/GitHub-Constellation#3",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/GitHub-Constellation",
+      "occurred_at": "2026-12-09T09:01:07Z",
+      "url": "https://github.com/AdityaSreevatsaK/GitHub-Constellation/pull/3",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/GitHub-Agent-Swarm:6d5d7c2a38fed50981b61be250368742d0f1f68c",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/GitHub-Agent-Swarm",
+      "occurred_at": "2026-12-09T09:02:20Z",
+      "url": "https://github.com/AdityaSreevatsaK/GitHub-Agent-Swarm/commit/6d5d7c2a38fed50981b61be250368742d0f1f68c",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Open-Source-Metro#5",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Open-Source-Metro",
+      "occurred_at": "2026-12-09T09:02:41Z",
+      "url": "https://github.com/AdityaSreevatsaK/Open-Source-Metro/pull/5",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Open-Source-Metro:d8034aee24eaca7bad706ef4601f21bf2f99c0c7",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Open-Source-Metro",
+      "occurred_at": "2026-12-09T09:07:31Z",
+      "url": "https://github.com/AdityaSreevatsaK/Open-Source-Metro/commit/d8034aee24eaca7bad706ef4601f21bf2f99c0c7",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Open-Source-Metro#5",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Open-Source-Metro",
+      "occurred_at": "2026-12-09T09:07:32Z",
+      "url": "https://github.com/AdityaSreevatsaK/Open-Source-Metro/pull/5",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/GitHub-Agent-Swarm#1",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/GitHub-Agent-Swarm",
+      "occurred_at": "2026-12-09T09:14:11Z",
+      "url": "https://github.com/AdityaSreevatsaK/GitHub-Agent-Swarm/pull/1",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/GitHub-Agent-Swarm:ec3d8c1cf79157345b116dad1c4343f42f2e7d9b",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/GitHub-Agent-Swarm",
+      "occurred_at": "2026-12-09T09:19:35Z",
+      "url": "https://github.com/AdityaSreevatsaK/GitHub-Agent-Swarm/commit/ec3d8c1cf79157345b116dad1c4343f42f2e7d9b",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/GitHub-Agent-Swarm#1",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/GitHub-Agent-Swarm",
+      "occurred_at": "2026-12-09T09:19:35Z",
+      "url": "https://github.com/AdityaSreevatsaK/GitHub-Agent-Swarm/pull/1",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/GitHub-Activity-Studio#7",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/GitHub-Activity-Studio",
+      "occurred_at": "2026-12-09T09:21:26Z",
+      "url": "https://github.com/AdityaSreevatsaK/GitHub-Activity-Studio/pull/7",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/GitHub-Activity-Studio:636cf8ca5e9d6d807450096033c447e811f2558f",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/GitHub-Activity-Studio",
+      "occurred_at": "2026-12-09T09:21:50Z",
+      "url": "https://github.com/AdityaSreevatsaK/GitHub-Activity-Studio/commit/636cf8ca5e9d6d807450096033c447e811f2558f",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/GitHub-Activity-Studio#7",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/GitHub-Activity-Studio",
+      "occurred_at": "2026-12-09T09:21:51Z",
+      "url": "https://github.com/AdityaSreevatsaK/GitHub-Activity-Studio/pull/7",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/GitHub-Agent-Swarm#2",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/GitHub-Agent-Swarm",
+      "occurred_at": "2026-12-09T09:30:33Z",
+      "url": "https://github.com/AdityaSreevatsaK/GitHub-Agent-Swarm/pull/2",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Open-Source-Metro#6",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Open-Source-Metro",
+      "occurred_at": "2026-12-09T09:43:17Z",
+      "url": "https://github.com/AdityaSreevatsaK/Open-Source-Metro/pull/6",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Manga-Library:5686d0e2effe9667ce41b3293604a777858f2d12",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
+      "occurred_at": "2026-12-09T10:03:26Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library/commit/5686d0e2effe9667ce41b3293604a777858f2d12",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Manga-Library#88",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
+      "occurred_at": "2026-12-09T10:03:26Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library/pull/88",
+      "count": 1
     }
   ],
   "coverage": {
     "kind": "public-observed-activity",
-    "start_utc": "2025-12-08T00:00:00.000Z",
-    "end_utc": "2026-12-08T18:34:18Z",
+    "start_utc": "2025-12-09T00:00:00.000Z",
+    "end_utc": "2026-12-09T11:30:33Z",
     "search_totals": {
-      "pr": 715,
+      "pr": 730,
       "issue": 135
     },
     "commit_repo_scan": {
-      "first_page_repositories": 43,
+      "first_page_repositories": 44,
       "pages": {
         "AdityaSreevatsaK/100DaysOfCode_Python": {
           "pages": 1,
@@ -22221,6 +22490,10 @@
         },
         "AdityaSreevatsaK/GitHub-Activity-Studio": {
           "pages": 1,
+          "records": 3
+        },
+        "AdityaSreevatsaK/GitHub-Agent-Swarm": {
+          "pages": 1,
           "records": 2
         },
         "AdityaSreevatsaK/GitHub-Constellation": {
@@ -22237,7 +22510,7 @@
         },
         "AdityaSreevatsaK/Open-Source-Metro": {
           "pages": 1,
-          "records": 10
+          "records": 11
         },
         "AdityaSreevatsaK/PySpark-Pipeline": {
           "pages": 1,
@@ -22273,19 +22546,19 @@
         },
         "AdityaSreevatsaK/Taiyous-Anime-Library": {
           "pages": 1,
-          "records": 40
+          "records": 41
         },
         "AdityaSreevatsaK/Taiyous-Manga-Library": {
           "pages": 3,
-          "records": 228
+          "records": 229
         },
         "AdityaSreevatsaK/Taiyous-Movies-TV-Library": {
           "pages": 1,
-          "records": 47
+          "records": 49
         },
         "AdityaSreevatsaK/Taiyous-Novel-Library": {
           "pages": 6,
-          "records": 592
+          "records": 593
         },
         "AdityaSreevatsaK/The-Neural-Nexus": {
           "pages": 1,
@@ -22297,7 +22570,7 @@
         },
         "AdityaSreevatsaK/Workplace-Wellness-Reminder": {
           "pages": 1,
-          "records": 36
+          "records": 37
         },
         "AdityaSreevatsaK/agent-engineering-accelerator": {
           "pages": 1,
