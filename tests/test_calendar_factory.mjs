@@ -348,3 +348,17 @@ test("daily production load LEDs reflect observed day counts, never invented wor
  assert.equal((empty.match(/data-load-level="0"/g)||[]).length,7);
  assert.doesNotMatch(empty,/data-package="/);
 });
+
+
+test("light-theme text and selection contrast meet 4.5:1 on the rendered backgrounds",()=>{
+ const svg=render(fixture,{theme:"light",animated:false});
+ const muted=svg.match(/<text[^>]*fill="(#[0-9a-f]{6})"[^>]*>DAY INTENSITY<\/text>/i)?.[1];
+ const accent=svg.match(/stroke="(#[0-9a-f]{6})" stroke-width="2\.6"/i)?.[1];
+ const background=svg.match(/<rect x="0" y="0"[^>]*fill="(#[0-9a-f]{6})"/i)?.[1];
+ const panel=svg.match(/<rect x="28" y="79"[^>]*fill="(#[0-9a-f]{6})"/i)?.[1];
+ assert.ok(muted&&accent&&background&&panel,"expected colour-bearing SVG elements");
+ const luminance=hex=>hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4).reduce((sum,c,i)=>sum+c*[0.2126,0.7152,0.0722][i],0);
+ const contrast=(a,b)=>(Math.max(luminance(a),luminance(b))+0.05)/(Math.min(luminance(a),luminance(b))+0.05);
+ for(const foreground of [muted,accent])for(const surface of [background,panel])assert.ok(contrast(foreground,surface)>=4.5,foreground+" on "+surface);
+ assert.match(svg,/role="img" aria-labelledby=/,"standalone export retains image semantics");
+});

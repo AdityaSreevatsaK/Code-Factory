@@ -2,7 +2,7 @@
 export function enhanceFactorySvg(svg){
   if(typeof svg!=="string"||!svg.startsWith("<svg "))throw Error("Expected a standalone factory SVG");
   if(svg.includes('data-factory-finish="2"'))return svg;
-  const dark=svg.includes('fill="#071923"'),metal=dark?"#557c8e":"#90b3b7",rim=dark?"#91b3b6":"#6e969a",ink=dark?"#fbefd9":"#29454b",low=dark?"#06121d":"#53716f",accent=dark?"#f3bf7a":"#b8814e";
+  const dark=svg.includes('fill="#071923"'),metal=dark?"#557c8e":"#90b3b7",rim=dark?"#91b3b6":"#6e969a",ink=dark?"#fbefd9":"#29454b",low=dark?"#06121d":"#53716f",accent=dark?"#f3bf7a":"#8d572b";
   const tones={commit:"#63d9bc",pr_opened:"#90b6ff",pr_merged:"#ffc27f",issue_opened:"#ff98a7",release:"#c8adff"};
   const peak=Math.max(1,...[...svg.matchAll(/data-cell-date="[^"]+" data-intensity="\d+" data-units="(\d+)"/g)].map(m=>Number(m[1])));
   const rect=(x,y,w,h,c,extra="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${extra}/>`;

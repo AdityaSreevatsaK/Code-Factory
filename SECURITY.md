@@ -34,6 +34,10 @@ The collector may use historical public snapshots as **candidate repository name
 
 Historical fixtures can become sensitive if a previously public repository later becomes private or disappears. Before a public release, audit *all historical examples and Git history* for names, URLs and source details that should no longer be published. Removing a file in a later commit does **not** erase it from Git history. Seek the owner's approval before any history rewrite.
 
+### Visibility changes during collection
+
+A point-in-time public metadata check is not an atomic guarantee of visibility during later authenticated commit requests. Do not supply a token with broad private-repository read access; use anonymous public access or a narrowly repository-scoped workflow credential. A final visibility check and a stricter public-read credential strategy require rate-limit and live-refresh validation before release. Existing historical snapshots must also be audited separately; an inaccessible repository's current visibility cannot be inferred from HTTP 404 alone.
+
 ## Release-event coverage
 
 The renderer can display a validated `release` record, but the built-in collector currently gathers public PRs, issues and authored default-branch commits only. Do not claim the collector provides release coverage.

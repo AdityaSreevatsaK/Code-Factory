@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" data-factory-finish="2" role="img" aria-labelledby="factoryTitle factoryDesc">
 <title id="factoryTitle">Code Factory · @sample-dev · isometric · SYNTHETIC DEMO</title><desc id="factoryDesc">GitHub-style weekly grid with selected week 8 Nov to 14 Nov. 2 observed event records representing 5 source-backed event units. Each factory machine below corresponds to an event recorded on the same calendar day. This is not the official GitHub contributions calendar or CI/deployment status.</desc>
-<defs><linearGradient id="panelGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e6f0e9"/><stop offset="100%" stop-color="#fff8e9"/></linearGradient><pattern id="isoTiles" width="28" height="18" patternUnits="userSpaceOnUse"><path d="M0 9L14 1L28 9L14 17Z" stroke="#6e969a" stroke-opacity=".22" fill="none"/><circle cx="14" cy="9" r="1.2" fill="#b8814e" opacity=".2"/></pattern><pattern id="pixelTiles" width="24" height="20" patternUnits="userSpaceOnUse"><rect x="0" y="17" width="11" height="2" fill="#6e969a" opacity=".28"/><rect x="13" y="17" width="11" height="2" fill="#6e969a" opacity=".28"/><rect x="11" y="1" width="2" height="16" fill="#a8c1bd" opacity=".22"/><rect x="3" y="5" width="3" height="3" fill="#b8814e" opacity=".15"/></pattern></defs>
+<defs><linearGradient id="panelGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e6f0e9"/><stop offset="100%" stop-color="#fff8e9"/></linearGradient><pattern id="isoTiles" width="28" height="18" patternUnits="userSpaceOnUse"><path d="M0 9L14 1L28 9L14 17Z" stroke="#6e969a" stroke-opacity=".22" fill="none"/><circle cx="14" cy="9" r="1.2" fill="#8d572b" opacity=".2"/></pattern><pattern id="pixelTiles" width="24" height="20" patternUnits="userSpaceOnUse"><rect x="0" y="17" width="11" height="2" fill="#6e969a" opacity=".28"/><rect x="13" y="17" width="11" height="2" fill="#6e969a" opacity=".28"/><rect x="11" y="1" width="2" height="16" fill="#a8c1bd" opacity=".22"/><rect x="3" y="5" width="3" height="3" fill="#8d572b" opacity=".15"/></pattern></defs>
 <style>@keyframes machinePulse{0%,100%{filter:brightness(1);opacity:.82}50%{filter:brightness(1.12);opacity:1}}@keyframes movingBelt{to{transform:translateX(16px)}}.active .machine-part{animation:machinePulse 2.2s ease-in-out infinite}.belt-dashes{animation:movingBelt .9s linear infinite}@media(prefers-reduced-motion:reduce){.active .machine-part,.belt-dashes{animation:none!important}.travelling{display:none!important}}@keyframes cfBelt{to{stroke-dashoffset:-22}}@keyframes cfTurn{to{transform:rotate(360deg)}}@keyframes cfGlow{50%{opacity:.36}}@keyframes cfPump{50%{transform:translateY(3px)}}@keyframes cfPower{to{stroke-dashoffset:-32}}.cf-belt-dashes{animation:cfBelt .75s linear infinite}.cf-gear{animation:cfTurn 2.8s linear infinite}.cf-energy,.cf-steam{animation:cfGlow 1.3s ease-in-out infinite}.cf-press,.cf-grip,.cf-crate{animation:cfPump 1.6s ease-in-out infinite}.cf-power-feed{animation:cfPower 1.5s linear infinite}@media(prefers-reduced-motion:reduce){.cf-belt-dashes,.cf-gear,.cf-energy,.cf-steam,.cf-press,.cf-grip,.cf-crate,.cf-power-feed{animation:none!important}}</style>
 <rect x="0" y="0" width="1200" height="430" rx="0" fill="#ebe6d9" />
 <rect x="14" y="11" width="1172" height="407" rx="15" fill="#fff8e9" stroke="#a8c1bd" stroke-width="1"/>
 <text x="39" y="43" font-size="26" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="900" letter-spacing="2.3">CODE FACTORY</text>
-<text x="40" y="62" font-size="12" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" >Every highlighted week powers its own seven-day workshop</text>
+<text x="40" y="62" font-size="12" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" >Every highlighted week powers its own seven-day workshop</text>
 <rect x="984" y="25" width="174" height="27" rx="13" fill="#e6f0e9" stroke="#a8c1bd"/>
 <text x="1071" y="44" font-size="11" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="800" text-anchor="middle">SYNTHETIC DEMO</text>
 <rect x="28" y="79" width="1144" height="127" rx="9" fill="#e6f0e9" stroke="#a8c1bd" stroke-width="1"/>
 <text x="42" y="102" font-size="12" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="800" letter-spacing=".7">YEARLY ACTIVITY · 53 WEEK COLUMNS</text>
-<text x="1155" y="102" font-size="10" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">10 event records · partial snapshot</text>
+<text x="1155" y="102" font-size="10" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">10 event records · partial snapshot</text>
 <g data-cell-date="2025-11-16" data-intensity="0" data-units="0"><title>2025-11-16: no observed events</title><rect x="154.00" y="118.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2025-11-17" data-intensity="0" data-units="0"><title>2025-11-17: no observed events</title><rect x="154.00" y="130.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2025-11-18" data-intensity="0" data-units="0"><title>2025-11-18: no observed events</title><rect x="154.00" y="142.40" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
@@ -35,7 +35,7 @@
 <g data-cell-date="2025-12-05" data-intensity="0" data-units="0"><title>2025-12-05: no observed events</title><rect x="190.80" y="179.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2025-12-06" data-intensity="0" data-units="0"><title>2025-12-06: no observed events</title><rect x="190.80" y="191.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="2" role="button" tabindex="-1" aria-label="Week beginning 2025-11-30: 0 recorded events, 0 units" aria-pressed="false"><title>Week beginning 2025-11-30: 0 events</title><rect x="188.7" y="116" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
-<text x="209.2" y="113" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">DEC</text>
+<text x="209.2" y="113" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">DEC</text>
 <g data-cell-date="2025-12-07" data-intensity="0" data-units="0"><title>2025-12-07: no observed events</title><rect x="209.20" y="118.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2025-12-08" data-intensity="0" data-units="0"><title>2025-12-08: no observed events</title><rect x="209.20" y="130.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2025-12-09" data-intensity="0" data-units="0"><title>2025-12-09: no observed events</title><rect x="209.20" y="142.40" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
@@ -68,7 +68,7 @@
 <g data-cell-date="2026-01-02" data-intensity="0" data-units="0"><title>2026-01-02: no observed events</title><rect x="264.40" y="179.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-01-03" data-intensity="0" data-units="0"><title>2026-01-03: no observed events</title><rect x="264.40" y="191.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="6" role="button" tabindex="-1" aria-label="Week beginning 2025-12-28: 0 recorded events, 0 units" aria-pressed="false"><title>Week beginning 2025-12-28: 0 events</title><rect x="262.3" y="116" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
-<text x="282.79999999999995" y="113" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">JAN</text>
+<text x="282.79999999999995" y="113" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">JAN</text>
 <g data-cell-date="2026-01-04" data-intensity="0" data-units="0"><title>2026-01-04: no observed events</title><rect x="282.80" y="118.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-01-05" data-intensity="0" data-units="0"><title>2026-01-05: no observed events</title><rect x="282.80" y="130.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-01-06" data-intensity="0" data-units="0"><title>2026-01-06: no observed events</title><rect x="282.80" y="142.40" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
@@ -101,7 +101,7 @@
 <g data-cell-date="2026-01-30" data-intensity="0" data-units="0"><title>2026-01-30: no observed events</title><rect x="338.00" y="179.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-01-31" data-intensity="0" data-units="0"><title>2026-01-31: no observed events</title><rect x="338.00" y="191.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="10" role="button" tabindex="-1" aria-label="Week beginning 2026-01-25: 0 recorded events, 0 units" aria-pressed="false"><title>Week beginning 2026-01-25: 0 events</title><rect x="335.9" y="116" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
-<text x="356.4" y="113" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">FEB</text>
+<text x="356.4" y="113" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">FEB</text>
 <g data-cell-date="2026-02-01" data-intensity="0" data-units="0"><title>2026-02-01: no observed events</title><rect x="356.40" y="118.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-02-02" data-intensity="0" data-units="0"><title>2026-02-02: no observed events</title><rect x="356.40" y="130.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-02-03" data-intensity="0" data-units="0"><title>2026-02-03: no observed events</title><rect x="356.40" y="142.40" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
@@ -134,7 +134,7 @@
 <g data-cell-date="2026-02-27" data-intensity="0" data-units="0"><title>2026-02-27: no observed events</title><rect x="411.60" y="179.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-02-28" data-intensity="0" data-units="0"><title>2026-02-28: no observed events</title><rect x="411.60" y="191.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="14" role="button" tabindex="-1" aria-label="Week beginning 2026-02-22: 0 recorded events, 0 units" aria-pressed="false"><title>Week beginning 2026-02-22: 0 events</title><rect x="409.5" y="116" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
-<text x="430" y="113" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">MAR</text>
+<text x="430" y="113" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">MAR</text>
 <g data-cell-date="2026-03-01" data-intensity="0" data-units="0"><title>2026-03-01: no observed events</title><rect x="430.00" y="118.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-03-02" data-intensity="0" data-units="0"><title>2026-03-02: no observed events</title><rect x="430.00" y="130.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-03-03" data-intensity="0" data-units="0"><title>2026-03-03: no observed events</title><rect x="430.00" y="142.40" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
@@ -175,7 +175,7 @@
 <g data-cell-date="2026-04-03" data-intensity="0" data-units="0"><title>2026-04-03: no observed events</title><rect x="503.60" y="179.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-04-04" data-intensity="0" data-units="0"><title>2026-04-04: no observed events</title><rect x="503.60" y="191.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="19" role="button" tabindex="-1" aria-label="Week beginning 2026-03-29: 0 recorded events, 0 units" aria-pressed="false"><title>Week beginning 2026-03-29: 0 events</title><rect x="501.5" y="116" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
-<text x="522" y="113" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">APR</text>
+<text x="522" y="113" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">APR</text>
 <g data-cell-date="2026-04-05" data-intensity="0" data-units="0"><title>2026-04-05: no observed events</title><rect x="522.00" y="118.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-04-06" data-intensity="0" data-units="0"><title>2026-04-06: no observed events</title><rect x="522.00" y="130.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-04-07" data-intensity="0" data-units="0"><title>2026-04-07: no observed events</title><rect x="522.00" y="142.40" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
@@ -208,7 +208,7 @@
 <g data-cell-date="2026-05-01" data-intensity="0" data-units="0"><title>2026-05-01: no observed events</title><rect x="577.20" y="179.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-05-02" data-intensity="0" data-units="0"><title>2026-05-02: no observed events</title><rect x="577.20" y="191.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="23" role="button" tabindex="-1" aria-label="Week beginning 2026-04-26: 0 recorded events, 0 units" aria-pressed="false"><title>Week beginning 2026-04-26: 0 events</title><rect x="575.1" y="116" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
-<text x="595.5999999999999" y="113" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">MAY</text>
+<text x="595.5999999999999" y="113" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">MAY</text>
 <g data-cell-date="2026-05-03" data-intensity="0" data-units="0"><title>2026-05-03: no observed events</title><rect x="595.60" y="118.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-05-04" data-intensity="0" data-units="0"><title>2026-05-04: no observed events</title><rect x="595.60" y="130.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-05-05" data-intensity="0" data-units="0"><title>2026-05-05: no observed events</title><rect x="595.60" y="142.40" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
@@ -249,7 +249,7 @@
 <g data-cell-date="2026-06-05" data-intensity="0" data-units="0"><title>2026-06-05: no observed events</title><rect x="669.20" y="179.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-06-06" data-intensity="0" data-units="0"><title>2026-06-06: no observed events</title><rect x="669.20" y="191.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="28" role="button" tabindex="-1" aria-label="Week beginning 2026-05-31: 0 recorded events, 0 units" aria-pressed="false"><title>Week beginning 2026-05-31: 0 events</title><rect x="667.1" y="116" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
-<text x="687.5999999999999" y="113" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">JUN</text>
+<text x="687.5999999999999" y="113" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">JUN</text>
 <g data-cell-date="2026-06-07" data-intensity="0" data-units="0"><title>2026-06-07: no observed events</title><rect x="687.60" y="118.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-06-08" data-intensity="0" data-units="0"><title>2026-06-08: no observed events</title><rect x="687.60" y="130.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-06-09" data-intensity="0" data-units="0"><title>2026-06-09: no observed events</title><rect x="687.60" y="142.40" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
@@ -282,7 +282,7 @@
 <g data-cell-date="2026-07-03" data-intensity="0" data-units="0"><title>2026-07-03: no observed events</title><rect x="742.80" y="179.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-07-04" data-intensity="0" data-units="0"><title>2026-07-04: no observed events</title><rect x="742.80" y="191.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="32" role="button" tabindex="-1" aria-label="Week beginning 2026-06-28: 0 recorded events, 0 units" aria-pressed="false"><title>Week beginning 2026-06-28: 0 events</title><rect x="740.7" y="116" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
-<text x="761.1999999999999" y="113" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">JUL</text>
+<text x="761.1999999999999" y="113" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">JUL</text>
 <g data-cell-date="2026-07-05" data-intensity="0" data-units="0"><title>2026-07-05: no observed events</title><rect x="761.20" y="118.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-07-06" data-intensity="0" data-units="0"><title>2026-07-06: no observed events</title><rect x="761.20" y="130.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-07-07" data-intensity="0" data-units="0"><title>2026-07-07: no observed events</title><rect x="761.20" y="142.40" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
@@ -315,7 +315,7 @@
 <g data-cell-date="2026-07-31" data-intensity="0" data-units="0"><title>2026-07-31: no observed events</title><rect x="816.40" y="179.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-08-01" data-intensity="0" data-units="0"><title>2026-08-01: no observed events</title><rect x="816.40" y="191.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="36" role="button" tabindex="-1" aria-label="Week beginning 2026-07-26: 0 recorded events, 0 units" aria-pressed="false"><title>Week beginning 2026-07-26: 0 events</title><rect x="814.3" y="116" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
-<text x="834.8" y="113" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">AUG</text>
+<text x="834.8" y="113" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">AUG</text>
 <g data-cell-date="2026-08-02" data-intensity="0" data-units="0"><title>2026-08-02: no observed events</title><rect x="834.80" y="118.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-08-03" data-intensity="3" data-units="3"><title>2026-08-03: 3 observed units · 1 events · commit</title><rect x="834.80" y="130.20" width="11.3" height="11.3" rx="2" fill="#51a77d" /></g>
 <g data-cell-date="2026-08-04" data-intensity="0" data-units="0"><title>2026-08-04: no observed events</title><rect x="834.80" y="142.40" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
@@ -356,7 +356,7 @@
 <g data-cell-date="2026-09-04" data-intensity="0" data-units="0"><title>2026-09-04: no observed events</title><rect x="908.40" y="179.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-09-05" data-intensity="0" data-units="0"><title>2026-09-05: no observed events</title><rect x="908.40" y="191.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="41" role="button" tabindex="-1" aria-label="Week beginning 2026-08-30: 0 recorded events, 0 units" aria-pressed="false"><title>Week beginning 2026-08-30: 0 events</title><rect x="906.3" y="116" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
-<text x="926.8" y="113" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">SEP</text>
+<text x="926.8" y="113" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">SEP</text>
 <g data-cell-date="2026-09-06" data-intensity="2" data-units="2"><title>2026-09-06: 2 observed units · 1 events · commit</title><rect x="926.80" y="118.00" width="11.3" height="11.3" rx="2" fill="#83c69c" /></g>
 <g data-cell-date="2026-09-07" data-intensity="0" data-units="0"><title>2026-09-07: no observed events</title><rect x="926.80" y="130.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-09-08" data-intensity="0" data-units="0"><title>2026-09-08: no observed events</title><rect x="926.80" y="142.40" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
@@ -389,7 +389,7 @@
 <g data-cell-date="2026-10-02" data-intensity="0" data-units="0"><title>2026-10-02: no observed events</title><rect x="982.00" y="179.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-10-03" data-intensity="0" data-units="0"><title>2026-10-03: no observed events</title><rect x="982.00" y="191.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="45" role="button" tabindex="-1" aria-label="Week beginning 2026-09-27: 1 recorded events, 1 units" aria-pressed="false"><title>Week beginning 2026-09-27: 1 events</title><rect x="979.9" y="116" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
-<text x="1000.4" y="113" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">OCT</text>
+<text x="1000.4" y="113" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">OCT</text>
 <g data-cell-date="2026-10-04" data-intensity="0" data-units="0"><title>2026-10-04: no observed events</title><rect x="1000.40" y="118.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-10-05" data-intensity="0" data-units="0"><title>2026-10-05: no observed events</title><rect x="1000.40" y="130.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-10-06" data-intensity="0" data-units="0"><title>2026-10-06: no observed events</title><rect x="1000.40" y="142.40" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
@@ -422,7 +422,7 @@
 <g data-cell-date="2026-10-30" data-intensity="0" data-units="0"><title>2026-10-30: no observed events</title><rect x="1055.60" y="179.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-10-31" data-intensity="0" data-units="0"><title>2026-10-31: no observed events</title><rect x="1055.60" y="191.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="49" role="button" tabindex="-1" aria-label="Week beginning 2026-10-25: 0 recorded events, 0 units" aria-pressed="false"><title>Week beginning 2026-10-25: 0 events</title><rect x="1053.5" y="116" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
-<text x="1074" y="113" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">NOV</text>
+<text x="1074" y="113" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" font-weight="600">NOV</text>
 <g data-cell-date="2026-11-01" data-intensity="0" data-units="0"><title>2026-11-01: no observed events</title><rect x="1074.00" y="118.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-11-02" data-intensity="0" data-units="0"><title>2026-11-02: no observed events</title><rect x="1074.00" y="130.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-11-03" data-intensity="0" data-units="0"><title>2026-11-03: no observed events</title><rect x="1074.00" y="142.40" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
@@ -442,13 +442,13 @@
 <g data-cell-date="2026-11-15" data-intensity="0" data-units="0"><title>2026-11-15: no observed events</title><rect x="1110.80" y="118.00" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-cell-date="2026-11-16" data-intensity="0" data-units="0"><title>2026-11-16: no observed events</title><rect x="1110.80" y="130.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="52" role="button" tabindex="-1" aria-label="Week beginning 2026-11-15: 0 recorded events, 0 units" aria-pressed="false"><title>Week beginning 2026-11-15: 0 events</title><rect x="1108.7" y="116" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
-<text x="137" y="139.2" font-size="10" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Mon</text>
-<text x="137" y="163.6" font-size="10" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Wed</text>
-<text x="137" y="188" font-size="10" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Fri</text>
-<rect x="1089.00" y="115" width="18.1" height="84.39999999999999" rx="4" fill="none" stroke="#b8814e" stroke-width="2.6" pointer-events="none"/>
-<path d="M1098.40 203V215H595V221" fill="none" class="cf-power-feed" stroke="#b8814e" stroke-width="1.7" stroke-dasharray="4 5" opacity=".85"/>
+<text x="137" y="139.2" font-size="10" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Mon</text>
+<text x="137" y="163.6" font-size="10" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Wed</text>
+<text x="137" y="188" font-size="10" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Fri</text>
+<rect x="1089.00" y="115" width="18.1" height="84.39999999999999" rx="4" fill="none" stroke="#8d572b" stroke-width="2.6" pointer-events="none"/>
+<path d="M1098.40 203V215H595V221" fill="none" class="cf-power-feed" stroke="#8d572b" stroke-width="1.7" stroke-dasharray="4 5" opacity=".85"/>
 <rect x="28" y="222" width="1144" height="163" rx="10" fill="url(#panelGlow)" stroke="#a8c1bd"/>
-<path d="M58 219L1143 219" fill="none" stroke="#b8814e" stroke-width="1" stroke-dasharray="3 7" opacity=".35"/>
+<path d="M58 219L1143 219" fill="none" stroke="#8d572b" stroke-width="1" stroke-dasharray="3 7" opacity=".35"/>
 <path d="M120 219L120 252" fill="none" stroke="#a8c1bd" stroke-width="1" opacity=".3"/>
 <circle cx="120" cy="219" r="2.7" fill="#a8c1bd" stroke="#fff8e9" stroke-width="1.3" opacity=".55"><title>2026-11-08: 0 recorded units</title></circle>
 <path d="M280 219L280 252" fill="none" stroke="#2e8865" stroke-width="2.4" opacity="1"/>
@@ -464,14 +464,14 @@
 <path d="M1080 219L1080 252" fill="none" stroke="#a8c1bd" stroke-width="1" opacity=".3"/>
 <circle cx="1080" cy="219" r="2.7" fill="#a8c1bd" stroke="#fff8e9" stroke-width="1.3" opacity=".55"><title>2026-11-14: 0 recorded units</title></circle>
 <text x="43" y="243" font-size="12" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="900" letter-spacing=".8">WEEK OF 8 NOV  •  2 RECORDS  •  5 UNITS</text>
-<text x="1158" y="243" font-size="10" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Each lane below maps directly to one calendar day</text>
+<text x="1158" y="243" font-size="10" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Each lane below maps directly to one calendar day</text>
 <rect x="36" y="250" width="1128" height="126" rx="5" fill="url(#isoTiles)" />
 <g data-day="2026-11-08">
 <rect x="41" y="254" width="154" height="120" rx="6" fill="#fff8e9" stroke="#a8c1bd" stroke-opacity=".5"/>
 <path d="M49 358l28 9 28 -9 28 9 28 -9" fill="none" stroke="#6e969a" stroke-opacity=".18" stroke-width="2"/>
 <rect x="50" y="263" width="12" height="12" rx="3" fill="#d3dfd4" />
 <text x="67" y="273" font-size="12" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="850">SUN 08</text>
-<text x="187" y="272" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">0 UNITS</text>
+<text x="187" y="272" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">0 UNITS</text>
 <g data-load-date="2026-11-08" data-load-level="0"><title>2026-11-08: 0 observed units, yearly peak 5</title>
 <rect x="47" y="345" width="4" height="6" rx="1" fill="#d3dfd4" />
 <rect x="47" y="337" width="4" height="6" rx="1" fill="#d3dfd4" />
@@ -482,31 +482,31 @@
 <path d="M120 279L120 292" fill="none" stroke="#a8c1bd" stroke-width="2" />
 <rect x="99" y="304" width="42" height="28" rx="4" fill="#e6f0e9" stroke="#a8c1bd" stroke-dasharray="3 3"/>
 <path d="M108 319L132 319" fill="none" stroke="#6e969a" stroke-width="2" />
-<text x="120" y="351" font-size="10" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="700">IDLE LANE</text>
+<text x="120" y="351" font-size="10" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="700">IDLE LANE</text>
 </g>
 <g data-day="2026-11-09">
 <rect x="201" y="254" width="154" height="120" rx="6" fill="#d5e5d9" stroke="#6e969a" stroke-opacity=".9"/>
 <path d="M209 358l28 9 28 -9 28 9 28 -9" fill="none" stroke="#6e969a" stroke-opacity=".18" stroke-width="2"/>
 <rect x="210" y="263" width="12" height="12" rx="3" fill="#2e8865" />
 <text x="227" y="273" font-size="12" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="850">MON 09</text>
-<text x="347" y="272" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">4 UNITS</text>
+<text x="347" y="272" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">4 UNITS</text>
 <g data-load-date="2026-11-09" data-load-level="4"><title>2026-11-09: 4 observed units, yearly peak 5</title>
 <rect x="207" y="345" width="4" height="6" rx="1" fill="#afd3b0" />
 <rect x="207" y="337" width="4" height="6" rx="1" fill="#83c69c" />
 <rect x="207" y="329" width="4" height="6" rx="1" fill="#51a77d" />
 <rect x="207" y="321" width="4" height="6" rx="1" fill="#2e8865" />
 <rect x="207" y="313" width="4" height="6" rx="1" fill="#d3dfd4" />
-</g><g data-factory-belt="2026-11-09" data-belt-level="4"><rect x="218" y="374" width="122" height="9" fill="#53716f" rx="2" opacity=".75"/><path d="M222 376H336" fill="none" stroke="#b8814e" stroke-width="2" stroke-dasharray="5 6" class="cf-belt-dashes"/><circle cx="230" cy="383" r="3" fill="#90b3b7" stroke="#6e969a" stroke-width="1"/><circle cx="279" cy="383" r="3" fill="#90b3b7" stroke="#6e969a" stroke-width="1"/><circle cx="328" cy="383" r="3" fill="#90b3b7" stroke="#6e969a" stroke-width="1"/></g>
-<path d="M280 279L280 292" fill="none" stroke="#b8814e" stroke-width="2" stroke-dasharray="3 3"/>
-<g class="active" data-repo="sample-dev/harbour" data-kind="commit" data-records="1" data-units="4"><g class="machine isometric" ><g class="machine-part"><path d="M247 336l29 -13 36 15 -30 15z" fill="#53716f" opacity=".45"/><path d="M253 323l22 -9 31 12 -22 10z" fill="#c7d9d0" /><path d="M253 323l31 13v13l-31 -13z" fill="#90b3b7" /><path d="M284 336l22 -10v13l-22 10z" fill="#53716f" /><path d="M261 331l13 5v7l-13 -5z" fill="#63d9bc" /><path d="M276 338l5 2v4l-5 -2z" fill="#b8814e" /><rect x="262" y="311" width="20" height="10" rx="2" fill="#53716f" /><rect x="266" y="313" width="12" height="6" rx="1" fill="#63d9bc" /><rect x="284" y="308" width="8" height="15" rx="1" fill="#c7d9d0" /><rect x="283" y="306" width="11" height="3" rx="0" fill="#b8814e" /><path d="M289 304L292 299" fill="none" stroke="#63d9bc" stroke-width="1" /><path d="M282 302L283 296" fill="none" stroke="#63d9bc" stroke-width="1" /><rect x="263" y="294" width="5" height="3" rx="1" fill="#63d9bc" /><rect x="271" y="294" width="5" height="3" rx="1" fill="#63d9bc" /><rect x="279" y="294" width="5" height="3" rx="1" fill="#63d9bc" /><rect x="287" y="294" width="5" height="3" rx="1" fill="#d3dfd4" /><rect x="295" y="294" width="5" height="3" rx="1" fill="#d3dfd4" /><title>sample-dev/harbour · commit · 1 record · 4 recorded units</title><g data-factory-sprite="commit" data-factory-level="4"><path d="M257 331l24 -8 25 9 -24 8z" fill="#90b3b7" stroke="#6e969a" stroke-width="1.3"/><g class="cf-stage cf-commit"><rect x="264" y="305" width="27" height="18" fill="#53716f" rx="3"/><rect x="268" y="307" width="19" height="14" fill="#63d9bc" rx="2" class="cf-energy"/><rect x="271" y="310" width="13" height="8" fill="#53716f" /><rect x="260" y="300" width="5" height="14" fill="#90b3b7" /><rect x="260" y="296" width="9" height="4" fill="#6e969a" /><path d="M274 303v-6m6 6v-8" fill="none" stroke="#b8814e" stroke-width="2" stroke-linecap="round" class="cf-steam"/></g><g class="cf-gear" style="transform-origin:300px 327px"><circle cx="300" cy="327" r="6" fill="#53716f" stroke="#6e969a" stroke-width="2"/><path d="M300 322v10m-5 -5h10" fill="none" stroke="#63d9bc" stroke-width="1.6" /></g><rect x="261" y="339" width="5" height="3" fill="#63d9bc" rx="1"/><rect x="269" y="339" width="5" height="3" fill="#63d9bc" rx="1"/><rect x="277" y="339" width="5" height="3" fill="#63d9bc" rx="1"/><rect x="285" y="339" width="5" height="3" fill="#63d9bc" rx="1"/><rect x="293" y="339" width="5" height="3" fill="#90b3b7" rx="1"/></g></g><text x="280" y="360" font-size="10" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="700" text-anchor="middle">harbour</text><text x="280" y="291" font-size="9" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="800" text-anchor="middle">×4</text></g></g>
-<text x="280" y="368" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle">PARTS</text>
+</g><g data-factory-belt="2026-11-09" data-belt-level="4"><rect x="218" y="374" width="122" height="9" fill="#53716f" rx="2" opacity=".75"/><path d="M222 376H336" fill="none" stroke="#8d572b" stroke-width="2" stroke-dasharray="5 6" class="cf-belt-dashes"/><circle cx="230" cy="383" r="3" fill="#90b3b7" stroke="#6e969a" stroke-width="1"/><circle cx="279" cy="383" r="3" fill="#90b3b7" stroke="#6e969a" stroke-width="1"/><circle cx="328" cy="383" r="3" fill="#90b3b7" stroke="#6e969a" stroke-width="1"/></g>
+<path d="M280 279L280 292" fill="none" stroke="#8d572b" stroke-width="2" stroke-dasharray="3 3"/>
+<g class="active" data-repo="sample-dev/harbour" data-kind="commit" data-records="1" data-units="4"><g class="machine isometric" ><g class="machine-part"><path d="M247 336l29 -13 36 15 -30 15z" fill="#53716f" opacity=".45"/><path d="M253 323l22 -9 31 12 -22 10z" fill="#c7d9d0" /><path d="M253 323l31 13v13l-31 -13z" fill="#90b3b7" /><path d="M284 336l22 -10v13l-22 10z" fill="#53716f" /><path d="M261 331l13 5v7l-13 -5z" fill="#63d9bc" /><path d="M276 338l5 2v4l-5 -2z" fill="#8d572b" /><rect x="262" y="311" width="20" height="10" rx="2" fill="#53716f" /><rect x="266" y="313" width="12" height="6" rx="1" fill="#63d9bc" /><rect x="284" y="308" width="8" height="15" rx="1" fill="#c7d9d0" /><rect x="283" y="306" width="11" height="3" rx="0" fill="#8d572b" /><path d="M289 304L292 299" fill="none" stroke="#63d9bc" stroke-width="1" /><path d="M282 302L283 296" fill="none" stroke="#63d9bc" stroke-width="1" /><rect x="263" y="294" width="5" height="3" rx="1" fill="#63d9bc" /><rect x="271" y="294" width="5" height="3" rx="1" fill="#63d9bc" /><rect x="279" y="294" width="5" height="3" rx="1" fill="#63d9bc" /><rect x="287" y="294" width="5" height="3" rx="1" fill="#d3dfd4" /><rect x="295" y="294" width="5" height="3" rx="1" fill="#d3dfd4" /><title>sample-dev/harbour · commit · 1 record · 4 recorded units</title><g data-factory-sprite="commit" data-factory-level="4"><path d="M257 331l24 -8 25 9 -24 8z" fill="#90b3b7" stroke="#6e969a" stroke-width="1.3"/><g class="cf-stage cf-commit"><rect x="264" y="305" width="27" height="18" fill="#53716f" rx="3"/><rect x="268" y="307" width="19" height="14" fill="#63d9bc" rx="2" class="cf-energy"/><rect x="271" y="310" width="13" height="8" fill="#53716f" /><rect x="260" y="300" width="5" height="14" fill="#90b3b7" /><rect x="260" y="296" width="9" height="4" fill="#6e969a" /><path d="M274 303v-6m6 6v-8" fill="none" stroke="#8d572b" stroke-width="2" stroke-linecap="round" class="cf-steam"/></g><g class="cf-gear" style="transform-origin:300px 327px"><circle cx="300" cy="327" r="6" fill="#53716f" stroke="#6e969a" stroke-width="2"/><path d="M300 322v10m-5 -5h10" fill="none" stroke="#63d9bc" stroke-width="1.6" /></g><rect x="261" y="339" width="5" height="3" fill="#63d9bc" rx="1"/><rect x="269" y="339" width="5" height="3" fill="#63d9bc" rx="1"/><rect x="277" y="339" width="5" height="3" fill="#63d9bc" rx="1"/><rect x="285" y="339" width="5" height="3" fill="#63d9bc" rx="1"/><rect x="293" y="339" width="5" height="3" fill="#90b3b7" rx="1"/></g></g><text x="280" y="360" font-size="10" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="700" text-anchor="middle">harbour</text><text x="280" y="291" font-size="9" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="800" text-anchor="middle">×4</text></g></g>
+<text x="280" y="368" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle">PARTS</text>
 </g>
 <g data-day="2026-11-10">
 <rect x="361" y="254" width="154" height="120" rx="6" fill="#fff8e9" stroke="#a8c1bd" stroke-opacity=".5"/>
 <path d="M369 358l28 9 28 -9 28 9 28 -9" fill="none" stroke="#6e969a" stroke-opacity=".18" stroke-width="2"/>
 <rect x="370" y="263" width="12" height="12" rx="3" fill="#d3dfd4" />
 <text x="387" y="273" font-size="12" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="850">TUE 10</text>
-<text x="507" y="272" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">0 UNITS</text>
+<text x="507" y="272" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">0 UNITS</text>
 <g data-load-date="2026-11-10" data-load-level="0"><title>2026-11-10: 0 observed units, yearly peak 5</title>
 <rect x="367" y="345" width="4" height="6" rx="1" fill="#d3dfd4" />
 <rect x="367" y="337" width="4" height="6" rx="1" fill="#d3dfd4" />
@@ -517,14 +517,14 @@
 <path d="M440 279L440 292" fill="none" stroke="#a8c1bd" stroke-width="2" />
 <rect x="419" y="304" width="42" height="28" rx="4" fill="#e6f0e9" stroke="#a8c1bd" stroke-dasharray="3 3"/>
 <path d="M428 319L452 319" fill="none" stroke="#6e969a" stroke-width="2" />
-<text x="440" y="351" font-size="10" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="700">IDLE LANE</text>
+<text x="440" y="351" font-size="10" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="700">IDLE LANE</text>
 </g>
 <g data-day="2026-11-11">
 <rect x="521" y="254" width="154" height="120" rx="6" fill="#fff8e9" stroke="#a8c1bd" stroke-opacity=".5"/>
 <path d="M529 358l28 9 28 -9 28 9 28 -9" fill="none" stroke="#6e969a" stroke-opacity=".18" stroke-width="2"/>
 <rect x="530" y="263" width="12" height="12" rx="3" fill="#d3dfd4" />
 <text x="547" y="273" font-size="12" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="850">WED 11</text>
-<text x="667" y="272" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">0 UNITS</text>
+<text x="667" y="272" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">0 UNITS</text>
 <g data-load-date="2026-11-11" data-load-level="0"><title>2026-11-11: 0 observed units, yearly peak 5</title>
 <rect x="527" y="345" width="4" height="6" rx="1" fill="#d3dfd4" />
 <rect x="527" y="337" width="4" height="6" rx="1" fill="#d3dfd4" />
@@ -535,14 +535,14 @@
 <path d="M600 279L600 292" fill="none" stroke="#a8c1bd" stroke-width="2" />
 <rect x="579" y="304" width="42" height="28" rx="4" fill="#e6f0e9" stroke="#a8c1bd" stroke-dasharray="3 3"/>
 <path d="M588 319L612 319" fill="none" stroke="#6e969a" stroke-width="2" />
-<text x="600" y="351" font-size="10" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="700">IDLE LANE</text>
+<text x="600" y="351" font-size="10" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="700">IDLE LANE</text>
 </g>
 <g data-day="2026-11-12">
 <rect x="681" y="254" width="154" height="120" rx="6" fill="#fff8e9" stroke="#a8c1bd" stroke-opacity=".5"/>
 <path d="M689 358l28 9 28 -9 28 9 28 -9" fill="none" stroke="#6e969a" stroke-opacity=".18" stroke-width="2"/>
 <rect x="690" y="263" width="12" height="12" rx="3" fill="#d3dfd4" />
 <text x="707" y="273" font-size="12" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="850">THU 12</text>
-<text x="827" y="272" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">0 UNITS</text>
+<text x="827" y="272" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">0 UNITS</text>
 <g data-load-date="2026-11-12" data-load-level="0"><title>2026-11-12: 0 observed units, yearly peak 5</title>
 <rect x="687" y="345" width="4" height="6" rx="1" fill="#d3dfd4" />
 <rect x="687" y="337" width="4" height="6" rx="1" fill="#d3dfd4" />
@@ -553,31 +553,31 @@
 <path d="M760 279L760 292" fill="none" stroke="#a8c1bd" stroke-width="2" />
 <rect x="739" y="304" width="42" height="28" rx="4" fill="#e6f0e9" stroke="#a8c1bd" stroke-dasharray="3 3"/>
 <path d="M748 319L772 319" fill="none" stroke="#6e969a" stroke-width="2" />
-<text x="760" y="351" font-size="10" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="700">IDLE LANE</text>
+<text x="760" y="351" font-size="10" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="700">IDLE LANE</text>
 </g>
 <g data-day="2026-11-13">
 <rect x="841" y="254" width="154" height="120" rx="6" fill="#d5e5d9" stroke="#6e969a" stroke-opacity=".9"/>
 <path d="M849 358l28 9 28 -9 28 9 28 -9" fill="none" stroke="#6e969a" stroke-opacity=".18" stroke-width="2"/>
 <rect x="850" y="263" width="12" height="12" rx="3" fill="#afd3b0" />
 <text x="867" y="273" font-size="12" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="850">FRI 13</text>
-<text x="987" y="272" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">1 UNITS</text>
+<text x="987" y="272" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">1 UNITS</text>
 <g data-load-date="2026-11-13" data-load-level="1"><title>2026-11-13: 1 observed units, yearly peak 5</title>
 <rect x="847" y="345" width="4" height="6" rx="1" fill="#afd3b0" />
 <rect x="847" y="337" width="4" height="6" rx="1" fill="#d3dfd4" />
 <rect x="847" y="329" width="4" height="6" rx="1" fill="#d3dfd4" />
 <rect x="847" y="321" width="4" height="6" rx="1" fill="#d3dfd4" />
 <rect x="847" y="313" width="4" height="6" rx="1" fill="#d3dfd4" />
-</g><g data-factory-belt="2026-11-13" data-belt-level="1"><rect x="858" y="374" width="122" height="9" fill="#53716f" rx="2" opacity=".75"/><path d="M862 376H976" fill="none" stroke="#b8814e" stroke-width="2" stroke-dasharray="5 6" class="cf-belt-dashes"/><circle cx="870" cy="383" r="3" fill="#90b3b7" stroke="#6e969a" stroke-width="1"/><circle cx="919" cy="383" r="3" fill="#90b3b7" stroke="#6e969a" stroke-width="1"/><circle cx="968" cy="383" r="3" fill="#90b3b7" stroke="#6e969a" stroke-width="1"/></g>
-<path d="M920 279L920 292" fill="none" stroke="#b8814e" stroke-width="2" stroke-dasharray="3 3"/>
-<g class="active" data-repo="sample-dev/ember" data-kind="pr_opened" data-records="1" data-units="1"><g class="machine isometric" ><g class="machine-part"><path d="M887 336l29 -13 36 15 -30 15z" fill="#53716f" opacity=".45"/><path d="M893 323l22 -9 31 12 -22 10z" fill="#c7d9d0" /><path d="M893 323l31 13v13l-31 -13z" fill="#90b3b7" /><path d="M924 336l22 -10v13l-22 10z" fill="#53716f" /><path d="M901 331l13 5v7l-13 -5z" fill="#90b6ff" /><path d="M916 338l5 2v4l-5 -2z" fill="#b8814e" /><rect x="912" y="307" width="4" height="17" rx="0" fill="#c7d9d0" /><path d="M914 309L927 300" fill="none" stroke="#90b6ff" stroke-width="4" stroke-linecap="square"/><rect x="924" y="297" width="12" height="5" rx="1" fill="#90b6ff" /><path d="M930 302L930 313" fill="none" stroke="#53716f" stroke-width="3" /><path d="M930 313L937 317" fill="none" stroke="#b8814e" stroke-width="2" /><rect x="903" y="294" width="5" height="3" rx="1" fill="#90b6ff" /><rect x="911" y="294" width="5" height="3" rx="1" fill="#d3dfd4" /><rect x="919" y="294" width="5" height="3" rx="1" fill="#d3dfd4" /><rect x="927" y="294" width="5" height="3" rx="1" fill="#d3dfd4" /><rect x="935" y="294" width="5" height="3" rx="1" fill="#d3dfd4" /><title>sample-dev/ember · pr_opened · 1 record · 1 recorded unit</title><g data-factory-sprite="pr_opened" data-factory-level="1"><path d="M897 331l24 -8 25 9 -24 8z" fill="#90b3b7" stroke="#6e969a" stroke-width="1.3"/><g class="cf-stage cf-pr_opened"><circle cx="912" cy="316" r="7" fill="#53716f" stroke="#6e969a" stroke-width="2"/><path d="M912 316L921 301L935 305" fill="none" stroke="#90b6ff" stroke-width="5" stroke-linejoin="round"/><circle cx="921" cy="301" r="4" fill="#b8814e" /><circle cx="935" cy="305" r="4" fill="#90b3b7" /><path d="M935 305v11m-6 -4l6 5 6 -5" fill="none" stroke="#6e969a" stroke-width="2" class="cf-grip"/></g><g class="cf-gear" style="transform-origin:940px 327px"><circle cx="940" cy="327" r="6" fill="#53716f" stroke="#6e969a" stroke-width="2"/><path d="M940 322v10m-5 -5h10" fill="none" stroke="#90b6ff" stroke-width="1.6" /></g><rect x="901" y="339" width="5" height="3" fill="#90b6ff" rx="1"/><rect x="909" y="339" width="5" height="3" fill="#90b3b7" rx="1"/><rect x="917" y="339" width="5" height="3" fill="#90b3b7" rx="1"/><rect x="925" y="339" width="5" height="3" fill="#90b3b7" rx="1"/><rect x="933" y="339" width="5" height="3" fill="#90b3b7" rx="1"/></g></g><text x="920" y="360" font-size="10" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="700" text-anchor="middle">ember</text><text x="920" y="291" font-size="9" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="800" text-anchor="middle">×1</text></g></g>
-<text x="920" y="368" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle">ASSEMBLY</text>
+</g><g data-factory-belt="2026-11-13" data-belt-level="1"><rect x="858" y="374" width="122" height="9" fill="#53716f" rx="2" opacity=".75"/><path d="M862 376H976" fill="none" stroke="#8d572b" stroke-width="2" stroke-dasharray="5 6" class="cf-belt-dashes"/><circle cx="870" cy="383" r="3" fill="#90b3b7" stroke="#6e969a" stroke-width="1"/><circle cx="919" cy="383" r="3" fill="#90b3b7" stroke="#6e969a" stroke-width="1"/><circle cx="968" cy="383" r="3" fill="#90b3b7" stroke="#6e969a" stroke-width="1"/></g>
+<path d="M920 279L920 292" fill="none" stroke="#8d572b" stroke-width="2" stroke-dasharray="3 3"/>
+<g class="active" data-repo="sample-dev/ember" data-kind="pr_opened" data-records="1" data-units="1"><g class="machine isometric" ><g class="machine-part"><path d="M887 336l29 -13 36 15 -30 15z" fill="#53716f" opacity=".45"/><path d="M893 323l22 -9 31 12 -22 10z" fill="#c7d9d0" /><path d="M893 323l31 13v13l-31 -13z" fill="#90b3b7" /><path d="M924 336l22 -10v13l-22 10z" fill="#53716f" /><path d="M901 331l13 5v7l-13 -5z" fill="#90b6ff" /><path d="M916 338l5 2v4l-5 -2z" fill="#8d572b" /><rect x="912" y="307" width="4" height="17" rx="0" fill="#c7d9d0" /><path d="M914 309L927 300" fill="none" stroke="#90b6ff" stroke-width="4" stroke-linecap="square"/><rect x="924" y="297" width="12" height="5" rx="1" fill="#90b6ff" /><path d="M930 302L930 313" fill="none" stroke="#53716f" stroke-width="3" /><path d="M930 313L937 317" fill="none" stroke="#8d572b" stroke-width="2" /><rect x="903" y="294" width="5" height="3" rx="1" fill="#90b6ff" /><rect x="911" y="294" width="5" height="3" rx="1" fill="#d3dfd4" /><rect x="919" y="294" width="5" height="3" rx="1" fill="#d3dfd4" /><rect x="927" y="294" width="5" height="3" rx="1" fill="#d3dfd4" /><rect x="935" y="294" width="5" height="3" rx="1" fill="#d3dfd4" /><title>sample-dev/ember · pr_opened · 1 record · 1 recorded unit</title><g data-factory-sprite="pr_opened" data-factory-level="1"><path d="M897 331l24 -8 25 9 -24 8z" fill="#90b3b7" stroke="#6e969a" stroke-width="1.3"/><g class="cf-stage cf-pr_opened"><circle cx="912" cy="316" r="7" fill="#53716f" stroke="#6e969a" stroke-width="2"/><path d="M912 316L921 301L935 305" fill="none" stroke="#90b6ff" stroke-width="5" stroke-linejoin="round"/><circle cx="921" cy="301" r="4" fill="#8d572b" /><circle cx="935" cy="305" r="4" fill="#90b3b7" /><path d="M935 305v11m-6 -4l6 5 6 -5" fill="none" stroke="#6e969a" stroke-width="2" class="cf-grip"/></g><g class="cf-gear" style="transform-origin:940px 327px"><circle cx="940" cy="327" r="6" fill="#53716f" stroke="#6e969a" stroke-width="2"/><path d="M940 322v10m-5 -5h10" fill="none" stroke="#90b6ff" stroke-width="1.6" /></g><rect x="901" y="339" width="5" height="3" fill="#90b6ff" rx="1"/><rect x="909" y="339" width="5" height="3" fill="#90b3b7" rx="1"/><rect x="917" y="339" width="5" height="3" fill="#90b3b7" rx="1"/><rect x="925" y="339" width="5" height="3" fill="#90b3b7" rx="1"/><rect x="933" y="339" width="5" height="3" fill="#90b3b7" rx="1"/></g></g><text x="920" y="360" font-size="10" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="700" text-anchor="middle">ember</text><text x="920" y="291" font-size="9" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="800" text-anchor="middle">×1</text></g></g>
+<text x="920" y="368" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle">ASSEMBLY</text>
 </g>
 <g data-day="2026-11-14">
 <rect x="1001" y="254" width="154" height="120" rx="6" fill="#fff8e9" stroke="#a8c1bd" stroke-opacity=".5"/>
 <path d="M1009 358l28 9 28 -9 28 9 28 -9" fill="none" stroke="#6e969a" stroke-opacity=".18" stroke-width="2"/>
 <rect x="1010" y="263" width="12" height="12" rx="3" fill="#d3dfd4" />
 <text x="1027" y="273" font-size="12" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="850">SAT 14</text>
-<text x="1147" y="272" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">0 UNITS</text>
+<text x="1147" y="272" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">0 UNITS</text>
 <g data-load-date="2026-11-14" data-load-level="0"><title>2026-11-14: 0 observed units, yearly peak 5</title>
 <rect x="1007" y="345" width="4" height="6" rx="1" fill="#d3dfd4" />
 <rect x="1007" y="337" width="4" height="6" rx="1" fill="#d3dfd4" />
@@ -588,17 +588,17 @@
 <path d="M1080 279L1080 292" fill="none" stroke="#a8c1bd" stroke-width="2" />
 <rect x="1059" y="304" width="42" height="28" rx="4" fill="#e6f0e9" stroke="#a8c1bd" stroke-dasharray="3 3"/>
 <path d="M1068 319L1092 319" fill="none" stroke="#6e969a" stroke-width="2" />
-<text x="1080" y="351" font-size="10" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="700">IDLE LANE</text>
+<text x="1080" y="351" font-size="10" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="700">IDLE LANE</text>
 </g>
 <path d="M47 378L1155 378" fill="none" stroke="#6e969a" stroke-width="4" stroke-linecap="round"/>
 <rect x="115" y="374" width="10" height="8" rx="2" fill="#a8c1bd" />
-<rect x="275" y="374" width="10" height="8" rx="2" fill="#b8814e" />
-<g class="travelling" data-package="commit" data-day="2026-11-09" data-repo="sample-dev/harbour" data-units="4"><title>sample-dev/harbour · commit · 1 record(s), ×4 units</title><g><rect x="-8" y="-7" width="16" height="14" rx="2" fill="#53716f" /><rect x="-6" y="-5" width="12" height="10" rx="1" fill="#63d9bc" /><rect x="-6" y="-5" width="12" height="3" rx="0" fill="#b8814e" /><text x="0" y="4" font-size="9" fill="#53716f" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="900">●</text><animateMotion dur="7s" begin="0.37s" repeatCount="indefinite" path="M280 377L364 377"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.90;1" dur="7s" begin="0.37s" repeatCount="indefinite"/></g></g>
+<rect x="275" y="374" width="10" height="8" rx="2" fill="#8d572b" />
+<g class="travelling" data-package="commit" data-day="2026-11-09" data-repo="sample-dev/harbour" data-units="4"><title>sample-dev/harbour · commit · 1 record(s), ×4 units</title><g><rect x="-8" y="-7" width="16" height="14" rx="2" fill="#53716f" /><rect x="-6" y="-5" width="12" height="10" rx="1" fill="#63d9bc" /><rect x="-6" y="-5" width="12" height="3" rx="0" fill="#8d572b" /><text x="0" y="4" font-size="9" fill="#53716f" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="900">●</text><animateMotion dur="7s" begin="0.37s" repeatCount="indefinite" path="M280 377L364 377"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.90;1" dur="7s" begin="0.37s" repeatCount="indefinite"/></g></g>
 <rect x="435" y="374" width="10" height="8" rx="2" fill="#a8c1bd" />
 <rect x="595" y="374" width="10" height="8" rx="2" fill="#a8c1bd" />
 <rect x="755" y="374" width="10" height="8" rx="2" fill="#a8c1bd" />
-<rect x="915" y="374" width="10" height="8" rx="2" fill="#b8814e" />
-<g class="travelling" data-package="pr_opened" data-day="2026-11-13" data-repo="sample-dev/ember" data-units="1"><title>sample-dev/ember · pr_opened · 1 record(s), ×1 units</title><g><rect x="-8" y="-7" width="16" height="14" rx="2" fill="#53716f" /><rect x="-6" y="-5" width="12" height="10" rx="1" fill="#90b6ff" /><rect x="-6" y="-5" width="12" height="3" rx="0" fill="#b8814e" /><text x="0" y="4" font-size="9" fill="#53716f" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="900">◇</text><animateMotion dur="7s" begin="1.85s" repeatCount="indefinite" path="M920 377L1004 377"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.90;1" dur="7s" begin="1.85s" repeatCount="indefinite"/></g></g>
+<rect x="915" y="374" width="10" height="8" rx="2" fill="#8d572b" />
+<g class="travelling" data-package="pr_opened" data-day="2026-11-13" data-repo="sample-dev/ember" data-units="1"><title>sample-dev/ember · pr_opened · 1 record(s), ×1 units</title><g><rect x="-8" y="-7" width="16" height="14" rx="2" fill="#53716f" /><rect x="-6" y="-5" width="12" height="10" rx="1" fill="#90b6ff" /><rect x="-6" y="-5" width="12" height="3" rx="0" fill="#8d572b" /><text x="0" y="4" font-size="9" fill="#53716f" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="900">◇</text><animateMotion dur="7s" begin="1.85s" repeatCount="indefinite" path="M920 377L1004 377"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.90;1" dur="7s" begin="1.85s" repeatCount="indefinite"/></g></g>
 <rect x="1075" y="374" width="10" height="8" rx="2" fill="#a8c1bd" />
 <rect x="28" y="391" width="1144" height="19" rx="5" fill="#e6f0e9" />
 <rect x="43" y="395" width="12" height="10" rx="2" fill="#63d9bc" />
@@ -611,12 +611,12 @@
 <text x="732" y="404" font-size="10" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="750">INSPECT 0</text>
 <rect x="939" y="395" width="12" height="10" rx="2" fill="#c8adff" />
 <text x="956" y="404" font-size="10" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="750">DISPATCH 0</text>
-<text x="42" y="423" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" font-weight="750">DAY INTENSITY</text>
+<text x="42" y="423" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" font-weight="750">DAY INTENSITY</text>
 <rect x="147" y="414" width="12" height="10" rx="2" fill="#afd3b0" />
 <rect x="164" y="414" width="12" height="10" rx="2" fill="#83c69c" />
 <rect x="181" y="414" width="12" height="10" rx="2" fill="#51a77d" />
 <rect x="198" y="414" width="12" height="10" rx="2" fill="#2e8865" />
 <rect x="215" y="414" width="12" height="10" rx="2" fill="#16684e" />
-<text x="246" y="423" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" >1–5 observed units/day · logarithmic scale</text>
-<text x="1157" y="425" font-size="9" fill="#5d7778" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">ISOMETRIC FOUNDRY · SELECTED WEEK ONLY · NOT CI / DEPLOYMENT STATUS</text>
+<text x="246" y="423" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" >1–5 observed units/day · logarithmic scale</text>
+<text x="1157" y="425" font-size="9" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">ISOMETRIC FOUNDRY · SELECTED WEEK ONLY · NOT CI / DEPLOYMENT STATUS</text>
 </svg>

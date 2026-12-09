@@ -2,6 +2,12 @@
 
 All significant Code Factory milestones are documented here. No release version or Git tag has been published.
 
+## Under review | Accessibility and assurance follow-up, 9 December 2026
+
+- Verified successful Windows/Ubuntu CI on the initial reconciliation commit, plus the freshness of master and its preserved live snapshot.
+- Improved light-theme text/selection contrast, inline calendar accessibility semantics and narrow-screen button wrapping; regenerated deterministic artwork from unchanged data and added regression checks.
+- Recorded snapshot visibility-audit results, residual authenticated-collection visibility race, and pending browser and historical review. No licence, history or publication changes.
+
 ## Under review | Isolated reconciliation, 9 December 2026
 
 - Preserve both original branch histories and the latest verified master JSON snapshot (2,744 observed records across 42 repositories).

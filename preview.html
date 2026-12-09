@@ -7,7 +7,7 @@
 <title>Code Factory | Living contribution calendar</title>
 <style>
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark;--bg:#071923;--fg:#fbefd9;--muted:#b8cbd0;--panel:#102936;--border:#42606c;--accent:#f3bf7a}
-:root[data-theme=light]{color-scheme:light;--bg:#ebe6d9;--fg:#29454b;--muted:#5d7778;--panel:#fff8e9;--border:#a8c1bd;--accent:#b8814e}
+:root[data-theme=light]{color-scheme:light;--bg:#ebe6d9;--fg:#29454b;--muted:#4d6667;--panel:#fff8e9;--border:#a8c1bd;--accent:#8d572b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);min-height:100vh}
 main{max-width:1290px;margin:0 auto;padding:32px clamp(14px,3vw,36px) 64px}
@@ -23,7 +23,7 @@ select#week{max-width:min(100%,380px)}
 button{cursor:pointer;font-weight:700}
 button:disabled{cursor:not-allowed;opacity:.45}
 select:focus-visible,button:focus-visible,input[type=file]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.week-jump{display:flex;gap:6px;align-items:end}
+.week-jump{display:flex;flex-wrap:wrap;gap:6px;align-items:end}
 .week-jump button{min-width:44px}
 figure{margin:0;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:clamp(6px,1.3vw,14px);overflow-x:auto;overflow-y:hidden}
 #scene{width:100%;min-height:1px}
@@ -109,6 +109,8 @@ function update(){
   index=Number(week.value);
   const selected=selectedModel(data,index),w=selected.week;
   scene.innerHTML=render(data,{layout:layout.value,theme:theme.value,animated:motion.value==="animated",selectedWeek:index});
+  // Standalone SVGs are images; the inline calendar contains interactive controls.
+  scene.querySelector("svg")?.setAttribute("role","group");
   scene.dataset.zoom=zoom.value;
   const sourceText=data.source==="github"?"@"+data.user.login+" · "+(dataset.value==="account"?"scheduled":dataset.value==="uploaded"?"locally loaded":"historical")+" public snapshot · captured "+label(Date.parse(data.generated_at)):"Synthetic demo";
   $("caption").textContent="Week "+label(w.start)+" to "+label(w.start+6*86400000)+" · "+w.records+" observed events · "+layout.options[layout.selectedIndex].text+" · "+sourceText;

@@ -16,3 +16,12 @@ test("browser ES module has valid modern JavaScript syntax",()=>{
  const checked=spawnSync(process.execPath,["--check","--input-type=module"],{input:matched[1],encoding:"utf8"});
  assert.equal(checked.status,0,checked.stderr);
 });
+
+
+test("inline interactive SVG exposes its calendar controls and mobile buttons can wrap",()=>{
+ assert.match(html,/scene\.querySelector\("svg"\)\?\.setAttribute\("role","group"\)/);
+ assert.match(html,/\.week-jump\{display:flex;flex-wrap:wrap;/);
+ assert.match(html,/event\.key==="ArrowLeft"/);
+ assert.match(html,/event\.key==="ArrowRight"/);
+ assert.match(html,/role="status"/);
+});
