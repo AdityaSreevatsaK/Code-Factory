@@ -54,9 +54,27 @@ node refresh-public-activity.mjs --username octocat --output fixtures/octocat-pu
 node calendar-factory.mjs fixtures/octocat-public-activity.json output/octocat
 ```
 
-`GITHUB_TOKEN` can be set locally to improve REST rate limits, but must never be committed. The scheduled workflow supplies GitHub's built-in token through this environment variable and sets `CODE_FACTORY_LIVE_USERNAME` to the fixed showcase account; the live generator checks that the snapshot belongs to that account. The collector validates public visibility, fails closed on partial search or network failure, and writes atomically. The current default-branch version does not yet recheck repositories omitted from the owner listing; see [the coverage audit](DATA_COVERAGE_AUDIT.md) and draft PR #1. It does not gather GitHub's official contribution calendar or private repository data.
+`GITHUB_TOKEN` can be set locally for public search/listing rate limits. Repository-specific requests use anonymous access unless `CODE_FACTORY_REPO_READ_TOKEN` is explicitly supplied with public-read or narrowly repository-scoped access. Never use a broad private-repository token in the latter slot. Both workflows supply their built-in repository-scoped credential in both slots; the scheduled workflow sets `CODE_FACTORY_LIVE_USERNAME` to the fixed showcase account. The collector rejects redirects, performs final visibility and identity checks on every represented/scanned repository, fails closed on incomplete results or network/rate-limit errors, and writes atomically. Anonymous captures of larger accounts can exceed the rate limit; use an appropriately scoped credential or wait for reset. No credential is persisted. It does not gather GitHub's official contribution calendar.
 
 `--since YYYY-MM-DD` overrides the rolling one-year start. GitHub Search caps results at 1,000 per query; the collector must reject overflow rather than silently dropping records. Do not relax these safeguards to make a refresh appear successful.
+
+## Audit public coverage
+
+```powershell
+npm run audit:coverage
+```
+
+This compares the frozen public historical capture with the most recent public scheduled snapshot by source event ID, lists missing/new records by kind and repository, and flags owned repositories not present in the refreshed scan. These reports are diagnostic and do **not** establish GitHub's official contribution totals.
+
+When a previously public owned repository is absent from GitHub's user-repository listing, the public collector re-verifies its current visibility **without a token** using optional historical hints. Only a newly verified public repository is scanned. Repositories that are no longer public are excluded; public metadata errors cause an atomic, fail-closed refresh.
+
+```powershell
+node refresh-public-activity.mjs --username AdityaSreevatsaK `
+  --baseline fixtures/adityasreevatsak-public-activity.json `
+  --output output/audited-public-activity.json
+```
+
+The scheduled workflow passes the historical baseline automatically. Keep any other locally collected users' data ignored and out of commits.
 
 ## Tests
 
@@ -75,7 +93,7 @@ npm run verify:exports
 
 `npm run verify:exports`: checks all **14 historical** committed SVGs against freshly generated in-memory renderer output, normalises only line endings, verifies size and absence of executable SVG content, and fails on stale art.
 
-`.\verify.ps1`: runs native Node and Python suites and invokes the exporter CLI in temporary directories to compare all 18 files. `-Regenerate` rewrites all derived images intentionally. If a fixture or renderer changes, update the corresponding assets, verify differences and never commit a partially generated gallery.
+`.\verify.ps1`: runs the complete `npm test` Node suite, Python tests and exporter CLI in temporary directories to compare all 18 files. It uses the same Node test entry point as CI. `-Regenerate` rewrites all derived images intentionally. If a fixture or renderer changes, update the corresponding assets, verify differences and never commit a partially generated gallery.
 
 ## CI
 
@@ -83,9 +101,9 @@ The GitHub Actions workflow `.github/workflows/ci.yml` runs on pushes to `master
 
 ## State-aware development bootstrap
 
-Before a substantial change, follow the full checklist in `AGENTS.md`: inspect repository identity, `git status`, current branch and HEAD, recent history, staged/unstaged/untracked files, default-branch relationship, open PRs and current Actions checks. Preserve dirty work. If only GitHub API access is available, inspect the live tree/refs/PRs/checks and explicitly state that local worktree state is unavailable.
+Before a substantial change, follow `AGENTS.md`: inspect repository identity, `git status`, current branch and HEAD, recent history, staged/unstaged/untracked files, default-branch relationship, open PRs and current Actions checks. Preserve dirty work. If only GitHub API access is available, inspect live refs/trees/PRs/checks and state that local worktree status is unavailable.
 
-Check `docs/PROJECT_STATUS.md`, but refresh its claims against the current implementation. Do not treat an unmerged PR, old test run or previous AI summary as default-branch functionality.
+Use `docs/PROJECT_STATUS.md` as a dated starting point, then verify every relevant claim against current code, tests and workflows. Do not treat a green check on an older SHA or an unmerged PR as default-branch functionality.
 
 ## Suggested development loop
 
@@ -112,3 +130,11 @@ Check `docs/PROJECT_STATUS.md`, but refresh its claims against the current imple
 ## Review before publication
 
 No release has been approved. Discuss a source licence with the owner before accepting outside code contributions. Review security guidance, source snapshot provenance, public data count labels, accessibility, test coverage and all SVGs. A public repository by itself is not a published package or an authorised integration into anyone's GitHub profile.
+
+## Generate for arbitrary users
+
+Run `node scripts/create-factory.mjs --username LOGIN --output output/LOGIN`, or use the manual GitHub Action in a fork. The offline `--snapshot` option supports tests and reproducible builds. Generated files are isolated from `data/live-public-activity.json` and `exports/`; no profile, source or repository files are changed. Embedded image URLs are relative until the user publishes the files or supplies a verified HTTPS image directory.
+
+## Local browser preview of arbitrary accounts
+
+`preview.html` supports opening a downloaded `public-activity.json` file via the browser file picker, without editing source or making live GitHub requests. After choosing a week, style and theme, `Download still SVG` exports the self-contained SVG. The file picker validates the shared snapshot contract and caps input size at 4 MB. Files are not uploaded.

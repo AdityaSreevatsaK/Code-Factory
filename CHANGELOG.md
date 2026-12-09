@@ -2,25 +2,51 @@
 
 All significant Code Factory milestones are documented here. No release version or Git tag has been published.
 
-## Under review | Draft PR #1, public coverage and visual/reuse improvements
+## Under review | Collector security follow-up
 
-The following work is implemented on `feat/public-coverage-and-factory-density` but is **not part of `master`** until PR #1 is merged:
+- Separate public search/listing credentials from explicitly scoped repository-read credentials; keep historical metadata recovery anonymous and reject redirects.
+- Verify public visibility and canonical identity of every represented or scanned repository before returning a snapshot, with fail-closed regression tests for visibility changes and API errors.
+- Preserve existing workflow permissions, schedule, master snapshot and artwork; live workflow assurance remains pending.
 
-- Anonymous public-visibility rechecks for previously observed repositories and offline event-ID coverage audit.
-- Logarithmic activity intensity, daily load indicators, busiest-machine selection and richer source-backed stage machinery.
-- Active-day-only conveyors, moving gears/belts and reduced-motion-aware browser motion; all 18 SVGs regenerated.
-- One-command public username bundle, manual forkable workflow, local JSON preview import and static SVG download.
-- Expanded Node/Python regression tests and Windows/Ubuntu verification.
+## Under review | Accessibility and assurance follow-up, 9 December 2026
 
-See [project status](docs/PROJECT_STATUS.md) for the branch's freshness, CI evidence and merge prerequisites.
+- Verified successful Windows/Ubuntu CI on the initial reconciliation commit, plus the freshness of master and its preserved live snapshot.
+- Improved light-theme text/selection contrast, inline calendar accessibility semantics and narrow-screen button wrapping; regenerated deterministic artwork from unchanged data and added regression checks.
+- Recorded snapshot visibility-audit results, residual authenticated-collection visibility race, and pending browser and historical review. No licence, history or publication changes.
+
+## Under review | Isolated reconciliation, 9 December 2026
+
+- Preserve both original branch histories and the latest verified master JSON snapshot (2,744 observed records across 42 repositories).
+- Reproduce all 14 historical and four previous live assets with the feature renderer; regenerate the four live stills using the current master input.
+- Reconcile overlapping documentation without treating the feature as shipped. Fresh cross-platform CI, privacy and visual review remain pending; no licence, release, profile or visibility changes.
 
 ## Unreleased | State-aware documentation, 21 November 2026
 
-- Added a mandatory live Git/worktree/branch/PR/CI inspection protocol for AI agents, with evidence-based implementation-state labels.
-- Added a dated project-status matrix distinguishing `master`, draft PR #1, planned work, deferred work and retired code.
-- Updated the architecture, data contract, development, security, contributor, roadmap and handover documents against the actual repository and workflows.
-- Recorded the public-activity coverage discrepancy, known collector limits, historical technical failures and branch-freshness requirements.
-- Kept PR #1 unmerged and made no licence, release, profile or visibility changes.
+- Added mandatory live Git/worktree/branch/PR/CI inspection instructions for AI agents, with evidence-based implementation-state labels.
+- Added a dated project-status matrix and updated the handover, architecture, data contract, development, security, contributor and roadmap documentation.
+- Documented the distinction between `master` and PR #1, current snapshot drift, known data limitations and previous technical failures.
+- Recorded known coverage limitations and branch-freshness requirements; kept PR #1 unmerged without licence, release, profile or visibility changes.
+- Expanded the Windows PowerShell verifier to run the complete `npm test` suite, not only the original three test files.
+
+## Under review | Draft PR #1, public coverage, visual overhaul and reusable account bundles
+
+Implemented on `feat/public-coverage-and-factory-density`, not merged to `master`:
+
+- Anonymous public-visibility rechecks for omitted previously observed repositories and offline event-ID coverage reconciliation.
+- Logarithmic activity scale, daily load indicators, busiest-machine selection and stage-specific original machinery.
+- Active-day-only conveyors, moving gears/belts and reduced-motion-aware browser animation; all 18 SVGs regenerated.
+- Any-username bundle CLI with four static SVGs, public JSON and README Markdown; manual forkable workflow with temporary artefact output.
+- Local JSON import and static SVG download in the browser preview.
+- Expanded cross-platform tests. The pre-documentation code head passed CI run #44331190624; the current documentation and PowerShell-verifier changes still require a fresh check run. See `docs/PROJECT_STATUS.md`.
+
+## Unreleased | Public coverage and factory intensity, 18 November 2026
+
+- Audited the 1,219-to-894 public activity capture discrepancy: 457 older event IDs absent, 132 newer records, 455 missing from one omitted owned public-repository listing.
+- Added anonymous current-public metadata rechecks for previously observed repositories and fail-closed collection behaviour; never copy old events merely to inflate new totals.
+- Added reproducible offline source-coverage comparison and collector security tests.
+- Recalibrated yearly heatmap intensity logarithmically, added source-backed five-segment daily load indicators and prioritised the busiest observed groups on dense days.
+- Regenerated all 18 historical and live SVG exports for deterministic GitHub profile previews.
+- Kept unrelated concepts, private data and live GitHub profile untouched. Development remains in a review branch pending CI and visual checks.
 
 ## Unreleased | Standalone repository migration, 18 November 2026
 

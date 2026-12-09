@@ -23,16 +23,24 @@ Collector protections:
 - Restrict commit scans to publicly owned default branches.
 - Reject incomplete searches, over-limit pages, malformed API results and contradictory event ordering.
 - Write to a temporary file, then rename only after successful completion.
-- Take `GITHUB_TOKEN` from an environment variable **only**, without logging or storing it.
+- General `GITHUB_TOKEN` credentials are used for public search/listing only. Repository requests use anonymous access by default, or a separately configured `CODE_FACTORY_REPO_READ_TOKEN` with public-read or narrowly repository-scoped access. Never log or store either credential.
 - Read-only CI runs only with committed snapshots and mocks. The separate scheduled refresh job uses the built-in GitHub token with scoped `contents: write`, fetching only public activity and committing only five generated files after verification.
 
-## Current public-coverage gap
+## Handling temporarily missing public repositories
 
-The default-branch collector currently discovers repositories from GitHub's owned-repository listing. The 18 November audit found that a previously observed, still-public repository could be omitted from that listing. PR #1 proposes a mitigation that rechecks prior repository names through anonymous metadata and scans only repositories freshly confirmed public. Until that change is merged, treat the current collector as potentially incomplete; never query private repositories or copy historical activity forward to hide a gap.
+The following recovery safeguard is implemented on the feature/reconciliation branches, not on `master` until integration. The default-branch collector remains potentially incomplete.
 
-## Event-source boundary
+The collector may use historical public snapshots as **candidate repository names**, but a candidate must never gain access just because it was once public. A missing owned repository is checked through an **anonymous GitHub metadata request**, without `GITHUB_TOKEN`, and is scanned only if ownership and public visibility are verified on that fresh response. Deleted, renamed, private, ambiguous or inaccessible candidates are excluded. Unexpected public API errors fail closed. No earlier event records are copied forward merely to inflate the current total.
 
-The renderer supports a release-stage record in the v1 schema, but the built-in collector does not currently query GitHub releases. Do not imply that release events are included in a collected account snapshot.
+Historical fixtures can become sensitive if a previously public repository later becomes private or disappears. Before a public release, audit *all historical examples and Git history* for names, URLs and source details that should no longer be published. Removing a file in a later commit does **not** erase it from Git history. Seek the owner's approval before any history rewrite.
+
+### Visibility changes during collection
+
+On the reconciliation branch, general-purpose credentials are excluded from repository-specific requests. Both workflows explicitly use their repository-scoped built-in credential in the separate repository-read slot. Local users should omit that slot or supply a public-read/narrowly scoped credential, never a broad private-repository token. Historical recovery stays anonymous; redirects are not followed. Before returning a snapshot, the collector rechecks every represented or scanned repository for public visibility and canonical identity. Any unavailable, renamed, non-public or ambiguous source aborts the capture, including API/rate-limit failures. This is defence in depth, not an atomic visibility guarantee; the collector cannot independently verify the scope of a user-supplied credential or prevent visibility changes after its final check. Large anonymous captures can hit rate limits; fail closed rather than silently truncate. Live workflow validation remains pending until integration. Existing historical snapshots must be audited separately; HTTP 404 alone cannot distinguish deletion from private visibility.
+
+## Release-event coverage
+
+The renderer can display a validated `release` record, but the built-in collector currently gathers public PRs, issues and authored default-branch commits only. Do not claim the collector provides release coverage.
 
 ## Important known boundaries
 
