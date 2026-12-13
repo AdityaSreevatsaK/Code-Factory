@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-11T15:13:02Z",
+  "generated_at": "2026-12-13T04:31:55Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -106,6 +106,11 @@
       "full_name": "AdityaSreevatsaK/SmartFlow",
       "name": "SmartFlow",
       "url": "https://github.com/AdityaSreevatsaK/SmartFlow"
+    },
+    {
+      "full_name": "AdityaSreevatsaK/Suggestify-RecommendationSystems",
+      "name": "Suggestify-RecommendationSystems",
+      "url": "https://github.com/AdityaSreevatsaK/Suggestify-RecommendationSystems"
     },
     {
       "full_name": "AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
@@ -23007,26 +23012,458 @@
       "occurred_at": "2026-12-09T18:56:44Z",
       "url": "https://github.com/AdityaSreevatsaK/Code-Factory/pull/1",
       "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/100DaysOfCode_Python#91",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
+      "occurred_at": "2026-12-12T07:31:56Z",
+      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python/pull/91",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Suggestify-RecommendationSystems#1",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Suggestify-RecommendationSystems",
+      "occurred_at": "2026-12-12T07:32:02Z",
+      "url": "https://github.com/AdityaSreevatsaK/Suggestify-RecommendationSystems/pull/1",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/100DaysOfCode_Python:f2213396a8dfc6a7e24d2896f9a4aeb803c78ea7",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
+      "occurred_at": "2026-12-12T07:33:04Z",
+      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python/commit/f2213396a8dfc6a7e24d2896f9a4aeb803c78ea7",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/100DaysOfCode_Python#91",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
+      "occurred_at": "2026-12-12T07:33:05Z",
+      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python/pull/91",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Suggestify-RecommendationSystems:73b646dbd79425a1f1d3f28f67912452547c0e28",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Suggestify-RecommendationSystems",
+      "occurred_at": "2026-12-12T07:33:10Z",
+      "url": "https://github.com/AdityaSreevatsaK/Suggestify-RecommendationSystems/commit/73b646dbd79425a1f1d3f28f67912452547c0e28",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Suggestify-RecommendationSystems#1",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Suggestify-RecommendationSystems",
+      "occurred_at": "2026-12-12T07:33:11Z",
+      "url": "https://github.com/AdityaSreevatsaK/Suggestify-RecommendationSystems/pull/1",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Novel-Library#158",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-12T07:39:44Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/pull/158",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/agent-engineering-accelerator#142",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-12T09:31:58Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator/pull/142",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/agent-engineering-accelerator#143",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-12T09:37:37Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator/pull/143",
+      "count": 1
+    },
+    {
+      "id": "issue-opened:rossjrw/rossjrw#4958",
+      "kind": "issue_opened",
+      "repo_full_name": "rossjrw/rossjrw",
+      "occurred_at": "2026-12-12T09:38:56Z",
+      "url": "https://github.com/rossjrw/rossjrw/issues/4958",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/agentic-engineering-toolkit#63",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-12T09:45:39Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/pull/63",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/AdityaSreevatsaK:91cb5a5c16826c87b64222cc6758866b483a1ec5",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
+      "occurred_at": "2026-12-12T10:32:07Z",
+      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK/commit/91cb5a5c16826c87b64222cc6758866b483a1ec5",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/AdityaSreevatsaK#6",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
+      "occurred_at": "2026-12-12T10:33:32Z",
+      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK/pull/6",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/AdityaSreevatsaK#7",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
+      "occurred_at": "2026-12-12T10:34:15Z",
+      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK/pull/7",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/AdityaSreevatsaK:19e55db5f2ceaa80b4a4f50f84b186c0cb27adf7",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
+      "occurred_at": "2026-12-12T10:34:33Z",
+      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK/commit/19e55db5f2ceaa80b4a4f50f84b186c0cb27adf7",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/AdityaSreevatsaK#7",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
+      "occurred_at": "2026-12-12T10:34:33Z",
+      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK/pull/7",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/agentic-engineering-toolkit:2c31b768f101812d299e52235a52aa8196db3d00",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-12T10:51:38Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/commit/2c31b768f101812d299e52235a52aa8196db3d00",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/agent-engineering-accelerator#142",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-12T10:51:38Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator/pull/142",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/agentic-engineering-toolkit#63",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-12T10:51:38Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/pull/63",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/agent-engineering-accelerator#143",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-12T10:51:59Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator/pull/143",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/AdityaSreevatsaK:0bbecf7f9865800e497e200cfba1d75e9cc650ff",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
+      "occurred_at": "2026-12-12T10:53:37Z",
+      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK/commit/0bbecf7f9865800e497e200cfba1d75e9cc650ff",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/AdityaSreevatsaK#6",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
+      "occurred_at": "2026-12-12T10:53:38Z",
+      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK/pull/6",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/agent-engineering-accelerator#144",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-12T10:54:04Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator/pull/144",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/AdityaSreevatsaK#8",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
+      "occurred_at": "2026-12-12T10:54:24Z",
+      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK/pull/8",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/agentic-engineering-toolkit#64",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-12T10:54:54Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/pull/64",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/AdityaSreevatsaK:d3b38dac4fd2c762f6f12e15a99d48f16fb853e4",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
+      "occurred_at": "2026-12-12T10:55:12Z",
+      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK/commit/d3b38dac4fd2c762f6f12e15a99d48f16fb853e4",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/AdityaSreevatsaK#8",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
+      "occurred_at": "2026-12-12T10:55:12Z",
+      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK/pull/8",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/agentic-engineering-toolkit:34d56429f506fdbd9168e60d0f9c652cf161164b",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-12T18:14:17Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/commit/34d56429f506fdbd9168e60d0f9c652cf161164b",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/agentic-engineering-toolkit#64",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-12T18:14:17Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/pull/64",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/agent-engineering-accelerator#144",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-12T18:14:20Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator/pull/144",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/agent-engineering-accelerator#145",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-12T18:16:10Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator/pull/145",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/agentic-engineering-toolkit#65",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-12T18:17:12Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/pull/65",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Novel-Library#159",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-12T18:25:22Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/pull/159",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Novel-Library:3fb3c9c3a03524816074f71cbc577df188095652",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-12T18:29:26Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/commit/3fb3c9c3a03524816074f71cbc577df188095652",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Novel-Library#159",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-12T18:29:26Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/pull/159",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Novel-Library:f67602cf4a8244cde3a2539fd09bbf42bc4a8453",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-12T18:35:11Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/commit/f67602cf4a8244cde3a2539fd09bbf42bc4a8453",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Novel-Library#158",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-12T18:35:12Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/pull/158",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Novel-Library#160",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-12T18:38:28Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/pull/160",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/agentic-engineering-toolkit:b34f9306ee23186625d0b558b35b233aef81de07",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-12T18:44:54Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/commit/b34f9306ee23186625d0b558b35b233aef81de07",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/agentic-engineering-toolkit#65",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-12T18:44:54Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/pull/65",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Novel-Library:251c646c3db92cd8868cc2cee0f8f5bfca19045d",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-12T18:45:41Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/commit/251c646c3db92cd8868cc2cee0f8f5bfca19045d",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Novel-Library#160",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-12T18:45:42Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/pull/160",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/agentic-engineering-toolkit#66",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-12T18:47:10Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/pull/66",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/agent-engineering-accelerator#145",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-12T18:53:15Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator/pull/145",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/agent-engineering-accelerator#146",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-12T18:54:38Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator/pull/146",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/agentic-engineering-toolkit#67",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-12T19:02:29Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/pull/67",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/agentic-engineering-toolkit:5163b2132cc1412249b50be5a27aa767123f23ee",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-12T19:02:40Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/commit/5163b2132cc1412249b50be5a27aa767123f23ee",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/agentic-engineering-toolkit#66",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-12T19:02:40Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/pull/66",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Novel-Library#161",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-12T19:10:02Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/pull/161",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Taiyous-Novel-Library:d16b058e24884978a8c673b53871413a7b90634a",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-12T19:20:34Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/commit/d16b058e24884978a8c673b53871413a7b90634a",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Taiyous-Novel-Library#161",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-12T19:20:35Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/pull/161",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Taiyous-Novel-Library#162",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-12T19:23:20Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library/pull/162",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/agent-engineering-accelerator#146",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-12T19:27:42Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator/pull/146",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/agent-engineering-accelerator#147",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-12T19:29:31Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator/pull/147",
+      "count": 1
     }
   ],
   "coverage": {
     "kind": "public-observed-activity",
-    "start_utc": "2025-12-11T00:00:00.000Z",
-    "end_utc": "2026-12-11T15:13:02Z",
+    "start_utc": "2025-12-13T00:00:00.000Z",
+    "end_utc": "2026-12-13T04:31:55Z",
     "search_totals": {
-      "pr": 732,
-      "issue": 135
+      "pr": 753,
+      "issue": 136
     },
     "commit_repo_scan": {
       "first_page_repositories": 44,
       "pages": {
         "AdityaSreevatsaK/100DaysOfCode_Python": {
           "pages": 1,
-          "records": 1
+          "records": 2
         },
         "AdityaSreevatsaK/AdityaSreevatsaK": {
           "pages": 1,
-          "records": 1
+          "records": 5
         },
         "AdityaSreevatsaK/Agentic-Assembly": {
           "pages": 1,
@@ -23102,7 +23539,7 @@
         },
         "AdityaSreevatsaK/Suggestify-RecommendationSystems": {
           "pages": 1,
-          "records": 0
+          "records": 1
         },
         "AdityaSreevatsaK/Taiyou-Manga-Storage-Controller": {
           "pages": 1,
@@ -23126,7 +23563,7 @@
         },
         "AdityaSreevatsaK/Taiyous-Novel-Library": {
           "pages": 6,
-          "records": 593
+          "records": 597
         },
         "AdityaSreevatsaK/The-Neural-Nexus": {
           "pages": 1,
@@ -23146,7 +23583,7 @@
         },
         "AdityaSreevatsaK/agentic-engineering-toolkit": {
           "pages": 1,
-          "records": 52
+          "records": 56
         },
         "AdityaSreevatsaK/aiomysql": {
           "pages": 1,
