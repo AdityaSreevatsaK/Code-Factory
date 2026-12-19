@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-19T12:16:40Z",
+  "generated_at": "2026-12-19T17:11:48Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -25325,14 +25325,150 @@
       "occurred_at": "2026-12-19T09:43:44Z",
       "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/6f15062ada399bbfb4c50347bfadd16f872220fb843623c59b44d274d380c458",
       "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#1",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:08:17Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/1",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:fce398c63dd520ec5a91564082163f763391d70e9af1c56792b1c88fffea002a",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:09:48Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/fce398c63dd520ec5a91564082163f763391d70e9af1c56792b1c88fffea002a",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#2",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:09:53Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/2",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/PCC-Health-Connect#1",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/PCC-Health-Connect",
+      "occurred_at": "2026-12-19T16:09:57Z",
+      "url": "https://github.com/AdityaSreevatsaK/PCC-Health-Connect/pull/1",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/PCC-Health-Connect:17909061669bc6b5075f1d3f653e4706a32f9432bc8fe260ea7fd29b44d2b980",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/PCC-Health-Connect",
+      "occurred_at": "2026-12-19T16:10:11Z",
+      "url": "https://github.com/AdityaSreevatsaK/PCC-Health-Connect/commit/17909061669bc6b5075f1d3f653e4706a32f9432bc8fe260ea7fd29b44d2b980",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/PCC-Health-Connect#1",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/PCC-Health-Connect",
+      "occurred_at": "2026-12-19T16:10:11Z",
+      "url": "https://github.com/AdityaSreevatsaK/PCC-Health-Connect/pull/1",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:4cca7a386666612d294d3795d970c372be854c27ca6e357017afeacbfe48e769",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:11:06Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/4cca7a386666612d294d3795d970c372be854c27ca6e357017afeacbfe48e769",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:7cb9d2c4cc4f7bb286fb131082c0277571e4b7a0e307391fb5883ac3e38da0c4",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:13:26Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/7cb9d2c4cc4f7bb286fb131082c0277571e4b7a0e307391fb5883ac3e38da0c4",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#2",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:13:27Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/2",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#1",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:13:46Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/1",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#3",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:34:41Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/3",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:80b60dde985071542961db30a889192685a4a378bcc6bd331d8fec3ddd3032ee",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:35:31Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/80b60dde985071542961db30a889192685a4a378bcc6bd331d8fec3ddd3032ee",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#4",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:35:36Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/4",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:f3929ba86b74ae1f82c2afaebc4ecc6b0cb1627653a470c9933b7f030e3874e4",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:37:55Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/f3929ba86b74ae1f82c2afaebc4ecc6b0cb1627653a470c9933b7f030e3874e4",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#4",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:37:56Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/4",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#3",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:38:16Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/3",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#5",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-19T16:40:10Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/5",
+      "count": 1
     }
   ],
   "coverage": {
     "kind": "public-observed-activity",
     "start_utc": "2025-12-19T00:00:00.000Z",
-    "end_utc": "2026-12-19T12:16:40Z",
+    "end_utc": "2026-12-19T17:11:48Z",
     "search_totals": {
-      "pr": 777,
+      "pr": 783,
       "issue": 136
     },
     "commit_repo_scan": {
@@ -25404,7 +25540,7 @@
         },
         "AdityaSreevatsaK/PCC-Health-Connect": {
           "pages": 1,
-          "records": 9
+          "records": 10
         },
         "AdityaSreevatsaK/PCC-Integrations": {
           "pages": 1,
@@ -25416,7 +25552,7 @@
         },
         "AdityaSreevatsaK/Personal-Command-Centre": {
           "pages": 2,
-          "records": 132
+          "records": 137
         },
         "AdityaSreevatsaK/PySpark-Pipeline": {
           "pages": 1,
