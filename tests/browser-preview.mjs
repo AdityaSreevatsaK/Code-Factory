@@ -57,6 +57,16 @@ async function screenshot(name){
  const png=Buffer.from(result.data,"base64");assert.ok(png.length>1000,"empty screenshot");
  await writeFile(join(evidence,name+".png"),png);
 }
+async function verifyLabelSpacing(){
+ const result=await evaluate("(()=>{const labels=[...document.querySelectorAll('#scene .machine-label')];return {count:labels.length,wide:labels.filter(t=>t.getBBox().width>59).length,overlaps:labels.some((a,i)=>labels.slice(i+1).some(b=>{const x=a.getBBox(),y=b.getBBox();return x.x<y.x+y.width&&y.x<x.x+x.width&&x.y<y.y+y.height&&y.y<x.y+x.height}))};})()");
+ assert.ok(result.count>0,"Expected visible machine labels");
+ assert.equal(result.wide,0,"Machine label exceeds its allocated slot");
+ assert.equal(result.overlaps,false,"Adjacent machine labels overlap");
+}
+async function screenshotArtwork(name){
+ await evaluate("document.querySelector('figure').scrollIntoView({block:'start'});document.querySelector('figure').scrollLeft=0");
+ await screenshot(name);
+}
 async function viewport(width,height,mobile=false){
  await send("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile,screenWidth:width,screenHeight:height});
  await send("Emulation.setTouchEmulationEnabled",{enabled:mobile});
@@ -99,7 +109,9 @@ try{
  assert.equal(await evaluate("document.querySelectorAll('#scene [data-week-index]').length"),53);
  assert.equal(await evaluate("document.getElementById('motion').value"),"still");
  let g=await geometry();assert.ok(g.page<=g.viewport+1,"desktop page overflow");
+ await verifyLabelSpacing();
  await screenshot("desktop-live-isometric-dark");
+ await select("layout","pixel");await verifyLabelSpacing();await select("layout","isometric");
  const ax=await send("Accessibility.getFullAXTree");
  assert.ok(ax.nodes.some(n=>!n.ignored&&n.role?.value==="button"&&n.name?.value?.startsWith("Week beginning ")),"Calendar week buttons must be exposed");
  assert.ok(ax.nodes.some(n=>!n.ignored&&n.name?.value==="Choose week to magnify"),"Week select must be named");
@@ -128,11 +140,13 @@ try{
  for(const width of [390,320]){
   await viewport(width,844,true);await select("zoom","fit");g=await geometry();
   assert.ok(g.page<=g.viewport+1,"mobile fit page overflow: "+JSON.stringify(g));assert.ok(g.svgWidth<=g.figureWidth+1,"fit SVG exceeds figure");
-  await screenshot("mobile-"+width+"-fit");
+  await evaluate("window.scrollTo(0,0)");
+  await screenshot("mobile-"+width+"-controls");
+  await screenshotArtwork("mobile-"+width+"-fit");
   await select("zoom","detail");g=await geometry();
   assert.ok(g.page<=g.viewport+1,"detail zoom must not overflow the whole page");
   assert.ok(g.figureScroll>g.figureWidth&&g.svgWidth>=1199,"detail zoom must scroll within the figure");
-  await screenshot("mobile-"+width+"-detail");
+  await screenshotArtwork("mobile-"+width+"-detail");
  }
  assert.deepEqual(exceptions,[],"Unexpected browser script exceptions");
  console.log("Chromium checks passed: live/demo, AX tree, keyboard, themes, reduced motion, still download, local file, 390/320px fit/detail.");

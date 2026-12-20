@@ -13,7 +13,8 @@
 | Live snapshot size | **3,229 observed records** across **49 represented repositories** |
 | Last successful refresh | [Run #50584228564](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50584228564) |
 | Integrated development | [PR #2](https://github.com/AdityaSreevatsaK/Code-Factory/pull/2), merge commit `b86a0a0d314770f43ba2f07c15eb99194649be04`; PR #1 automatically marked merged |
-| Current review | Browser assurance and documentation follow-up; not yet on master at this checkpoint |
+| Integrated browser assurance | [PR #3](https://github.com/AdityaSreevatsaK/Code-Factory/pull/3), merge commit `9d4e37034d1cb8c35dba26c1f5b6530684c79c33`; all three CI jobs passed |
+| Current review | Dense-label spacing and mobile screenshot follow-up |
 | Licence/releases | No `LICENSE` file, no selected source licence, no published GitHub release. `package.json` is `private: true` and `UNLICENSED`. |
 
 The live record count is the number of observed event/stage records in that snapshot. It is not GitHub's official contribution total and will change with each refresh.
@@ -77,6 +78,10 @@ The reconciliation branch separates general-purpose search/listing credentials f
 - The current live snapshot was collected at 05:07:36 UTC and contains 3,229 observed records across 49 represented repositories. No new collection or generated-asset changes are needed for the browser follow-up.
 - On the follow-up branch, a Node 22/Chromium CDP browser job tests the actual preview DOM, accessibility tree, keyboard navigation, reduced motion, still download, local file input and 320/390px responsive layouts; screenshots are uploaded as short-lived CI evidence. Native Node 20/Python jobs remain unchanged. Mobile control constraints prevent intrinsic input widths from overflowing. Browser CI and manual screenshot/screen-reader acceptance remain pending; no claim of visual acceptance is made.
 - Local checkout was unavailable because GitHub DNS resolution failed. Repository refs and source were read via the connector; the new browser job must execute in GitHub Actions. Historical Git privacy review remains open, and no history rewrite, licence, profile or release change has been made.
+
+## Browser acceptance follow-up
+
+PR #3 passed [CI #50600837418](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50600837418), including native Chromium and screenshot upload, and was merged. Desktop evidence revealed potentially overlapping long repository labels; mobile evidence captured controls but did not fully show the factory. This follow-up bounds machine-label advances to 58 SVG units (adjacent centres are 67 units apart), preserves full repository identity in titles and metadata, expands mobile source/week controls, and captures separate controls and artwork views. Browser checks measure label boxes in both layouts. All 18 exports are regenerated from unchanged inputs. Fresh CI and screenshot acceptance remain required; manual screen-reader and historical Git privacy reviews are outstanding.
 
 ## Planned, deferred and retired
 
