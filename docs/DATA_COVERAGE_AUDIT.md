@@ -50,7 +50,7 @@ The live image used fewer observed source records, making many active days appea
 - No previous-public repository may be scanned merely because it appears in a historical fixture. It must pass a fresh, **unauthenticated public-visibility verification**.
 - A future capture may still contain fewer records for legitimate reasons. The audit identifies where counts changed; it cannot assert which unobserved events occurred.
 
-Re-run the report locally on the feature or reconciliation branch (the audit command is not available on `master` until integration):
+Re-run the report locally on master (the audit command was integrated through PR #2):
 
 ```powershell
 npm run audit:coverage

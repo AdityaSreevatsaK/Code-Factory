@@ -138,3 +138,7 @@ Run `node scripts/create-factory.mjs --username LOGIN --output output/LOGIN`, or
 ## Local browser preview of arbitrary accounts
 
 `preview.html` supports opening a downloaded `public-activity.json` file via the browser file picker, without editing source or making live GitHub requests. After choosing a week, style and theme, `Download still SVG` exports the self-contained SVG. The file picker validates the shared snapshot contract and caps input size at 4 MB. Files are not uploaded.
+
+## Chromium browser assurance (follow-up branch)
+
+The CI Chromium job uses Node.js 22 and the runner's installed Google Chrome, with no npm dependencies or live GitHub requests. Run locally with Node 22 and Chrome installed: set `CHROME_BIN` to the browser executable (or leave the default `google-chrome`), then run `node tests/browser-preview.mjs`. Evidence defaults to ignored `output/browser-evidence/`. The job checks keyboard interaction, accessibility-tree exposure, local imports/downloads, reduced motion and fit/detail zoom at 320 and 390px; CI uploads screenshots for manual review. Automated accessibility-tree checks do not substitute for screen-reader acceptance.

@@ -48,7 +48,7 @@ The frozen historical snapshot captured on 17 November 2026 contains **1,219 obs
 
 **455 of the 457 missing records** were associated with `AdityaSreevatsaK/Taiyous-Personal-Library`: 373 commits, 43 PR openings, 38 merges and one issue. The repository was absent from the first refresh's public-owned repository listing, although GitHub identified it as public during the later audit. The exact cause of the earlier omission is not proven. The other two missing records were PR-opening events. This was a repository-discovery/visibility-timing problem, not evidence that the source events had been deleted.
 
-The review branch adds a safeguard: previous public repository names are only candidate hints; each missing repository is rechecked through anonymous GitHub metadata, and it is scanned only when current ownership and public visibility are confirmed. Private, missing or ambiguous candidates are excluded. Public API failures abort the refresh. The historical baseline is never copied into new activity. An offline ID audit helps explain differences. These changes do not make the public collector complete or authoritative.
+The integrated collector adds a safeguard: previous public repository names are only candidate hints; each missing repository is rechecked through anonymous GitHub metadata, and it is scanned only when current ownership and public visibility are confirmed. Private, missing or ambiguous candidates are excluded. Public API failures abort the refresh. The historical baseline is never copied into new activity. An offline ID audit helps explain differences. These changes do not make the public collector complete or authoritative.
 
 The current default-branch snapshot is newer than the PR branch snapshot. See `docs/PROJECT_STATUS.md` for the exact generated timestamps and counts. Never compare counts without considering snapshot windows, event IDs and coverage metadata.
 
@@ -66,7 +66,7 @@ The current default-branch snapshot is newer than the PR branch snapshot. See `d
 
 - **Disconnected factory concept:** visually attractive but not source-driven. Replaced with selected-week-to-seven-lanes model. Never regress to decorative, fabricated machinery.
 - **Public repository discovery gap:** one omitted repository accounted for 455 missing historical events. A successful API response is not proof that repository discovery was complete. Reconcile IDs and verify omitted repositories independently.
-- **Heatmap saturation:** an absolute threshold made 11 and 100 units look alike. The review branch calibrates intensity logarithmically against observed peak units and ranks the two visible machine groups by actual units.
+- **Heatmap saturation:** an absolute threshold made 11 and 100 units look alike. The integrated renderer calibrates intensity logarithmically against observed peak units and ranks the two visible machine groups by actual units.
 - **SVG finish integration:** an initial isometric SVG markup matcher failed to decorate the isometric machines. The matcher was made tolerant of whitespace/attribute variation and the exports were regenerated. Always test both art directions, not only pixel output.
 - **SVG size budget:** detailed machinery exceeded the old 150 KB limit. The test budget was raised to 180 KB while retaining a hard bound.
 - **Windows command handling:** relying on shell wildcard expansion for Node tests was unreliable on Windows. Keep test file paths explicit in `package.json`; use the same `npm test` entry point from PowerShell.
@@ -86,12 +86,12 @@ npm run verify:live
 python -m http.server 8000
 ```
 
-The browser preview is `http://localhost:8000/preview.html`. Use a separate output folder when rendering a user snapshot. On the review branch, also inspect `npm run audit:coverage`, `npm run create` and the manual any-user workflow; those features are not on `master` until PR #1 merges.
+The browser preview is `http://localhost:8000/preview.html`. Use a separate output folder when rendering a user snapshot. Also inspect `npm run audit:coverage`, `npm run create` and the manual any-user workflow, now integrated through PR #2.
 
 ## Current workstreams and ownership gates
 
 - **Default branch:** scheduled public showcase and baseline renderer/collector are active.
-- **PR #1:** data-coverage safeguards, adaptive intensity, richer stage machinery, any-username bundle, manual workflow and local snapshot preview are under review, not shipped.
+- **PR #1 and #2:** merged; data-coverage safeguards, adaptive intensity, richer stage machinery, any-username bundle, manual workflow and local snapshot preview are integrated. Review current refs for new work.
 - **Before merge:** synchronise the live snapshot/assets, run current CI, inspect desktop/mobile visuals, and review historical fixture plus Git history for privacy.
 - **Next:** accessibility and visual regression evidence, high-density readability, robust error UX and contributor onboarding.
 - **Deferred:** GitHub profile integration, GIF generation and first stable release until data and visual work are substantially improved.

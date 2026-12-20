@@ -28,7 +28,7 @@ Collector protections:
 
 ## Handling temporarily missing public repositories
 
-The following recovery safeguard is implemented on the feature/reconciliation branches, not on `master` until integration. The default-branch collector remains potentially incomplete.
+The recovery safeguard was integrated through PR #2. The collector remains a partial observation of public activity.
 
 The collector may use historical public snapshots as **candidate repository names**, but a candidate must never gain access just because it was once public. A missing owned repository is checked through an **anonymous GitHub metadata request**, without `GITHUB_TOKEN`, and is scanned only if ownership and public visibility are verified on that fresh response. Deleted, renamed, private, ambiguous or inaccessible candidates are excluded. Unexpected public API errors fail closed. No earlier event records are copied forward merely to inflate the current total.
 
@@ -36,7 +36,7 @@ Historical fixtures can become sensitive if a previously public repository later
 
 ### Visibility changes during collection
 
-On the reconciliation branch, general-purpose credentials are excluded from repository-specific requests. Both workflows explicitly use their repository-scoped built-in credential in the separate repository-read slot. Local users should omit that slot or supply a public-read/narrowly scoped credential, never a broad private-repository token. Historical recovery stays anonymous; redirects are not followed. Before returning a snapshot, the collector rechecks every represented or scanned repository for public visibility and canonical identity. Any unavailable, renamed, non-public or ambiguous source aborts the capture, including API/rate-limit failures. This is defence in depth, not an atomic visibility guarantee; the collector cannot independently verify the scope of a user-supplied credential or prevent visibility changes after its final check. Large anonymous captures can hit rate limits; fail closed rather than silently truncate. Live workflow validation remains pending until integration. Existing historical snapshots must be audited separately; HTTP 404 alone cannot distinguish deletion from private visibility.
+General-purpose credentials are excluded from repository-specific requests. Both workflows explicitly use their repository-scoped built-in credential in the separate repository-read slot. Local users should omit that slot or supply a public-read/narrowly scoped credential, never a broad private-repository token. Historical recovery stays anonymous; redirects are not followed. Before returning a snapshot, the collector rechecks every represented or scanned repository for public visibility and canonical identity. Any unavailable, renamed, non-public or ambiguous source aborts the capture, including API/rate-limit failures. This is defence in depth, not an atomic visibility guarantee; the collector cannot independently verify the scope of a user-supplied credential or prevent visibility changes after its final check. Large anonymous captures can hit rate limits; fail closed rather than silently truncate. Production refreshes have succeeded with these safeguards; an HTTP 403 on 14 December stopped publication as designed, and subsequent refreshes recovered. A 403 is ambiguous and must not be treated as proof of deletion or permission to bypass anonymous checks. Existing historical snapshots must be audited separately; HTTP 404 alone cannot distinguish deletion from private visibility.
 
 ## Release-event coverage
 

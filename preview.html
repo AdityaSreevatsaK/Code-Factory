@@ -17,8 +17,9 @@ p{color:var(--muted);line-height:1.55}
 .kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.17em;color:var(--accent);font-weight:800;margin-bottom:10px}
 .deck{max-width:870px;margin-top:8px}
 .controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:24px 0 12px}
-label{display:grid;gap:6px;font-size:.82rem;font-weight:700}
+label{display:grid;gap:6px;font-size:.82rem;font-weight:700;min-width:0;max-width:100%}
 select,button,input[type=file]{border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--fg);padding:10px 12px;font:inherit;min-height:42px}
+select,input[type=file]{min-width:0;max-width:100%}
 select#week{max-width:min(100%,380px)}
 button{cursor:pointer;font-weight:700}
 button:disabled{cursor:not-allowed;opacity:.45}

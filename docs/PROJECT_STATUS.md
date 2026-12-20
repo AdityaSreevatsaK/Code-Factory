@@ -1,6 +1,6 @@
 # Project status and implementation matrix
 
-> Verified on **9 December 2026** against the GitHub repository tree, default branch, open PR, commit comparison, live snapshot and Actions records. This is a dated checkpoint, not a substitute for the live-state bootstrap in `AGENTS.md`.
+> Verified on **20 December 2026** against the GitHub repository tree, default branch, open PR, commit comparison, live snapshot and Actions records. This is a dated checkpoint, not a substitute for the live-state bootstrap in `AGENTS.md`.
 
 ## Repository state
 
@@ -8,12 +8,12 @@
 | --- | --- |
 | Repository | [AdityaSreevatsaK/Code-Factory](https://github.com/AdityaSreevatsaK/Code-Factory), public |
 | Default branch | `master` |
-| Latest live-data refresh commit | `1a6cf9d77012e6cb4c7e22d7fc8043802a927e0b`, latest verified master, 9 Dec 2026 IST |
-| Latest live snapshot | `2026-12-09T11:30:33Z` |
-| Live snapshot size | **2,777 observed records** across **43 represented repositories** |
-| Last successful refresh | [Run #48292047460](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48292047460) |
-| Open development PR | [Draft PR #1](https://github.com/AdityaSreevatsaK/Code-Factory/pull/1), `feat/public-coverage-and-factory-density` |
-| Isolated reconciliation | `reconcile/public-coverage-and-factory-density`; no merge into master or update to original draft PR authorised |
+| Latest live-data refresh commit | `822eef58b87bad007583e5ebf71b72269ded2656`, latest verified master, 20 Dec 2026 IST |
+| Latest live snapshot | `2026-12-20T05:07:36Z` |
+| Live snapshot size | **3,229 observed records** across **49 represented repositories** |
+| Last successful refresh | [Run #50584228564](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50584228564) |
+| Integrated development | [PR #2](https://github.com/AdityaSreevatsaK/Code-Factory/pull/2), merge commit `b86a0a0d314770f43ba2f07c15eb99194649be04`; PR #1 automatically marked merged |
+| Current review | Browser assurance and documentation follow-up; not yet on master at this checkpoint |
 | Licence/releases | No `LICENSE` file, no selected source licence, no published GitHub release. `package.json` is `private: true` and `UNLICENSED`. |
 
 The live record count is the number of observed event/stage records in that snapshot. It is not GitHub's official contribution total and will change with each refresh.
@@ -29,9 +29,9 @@ The live record count is the number of observed event/stage records in that snap
 - Offline Node and Python tests, exact historical/live SVG verification, native PowerShell verifier and Ubuntu/Windows CI.
 - Generic use is possible as a two-step process: collect a public user's JSON snapshot, then render that snapshot to a separate directory.
 
-## Implemented on the review branch only
+## Further capabilities now implemented on master
 
-[Draft PR #1](https://github.com/AdityaSreevatsaK/Code-Factory/pull/1) contains the following work. None of it is on `master` until the PR is merged.
+PR #2 integrated the following capabilities from PR #1 and the reconciliation branch.
 
 - Public coverage recovery: use previous public repository names only as hints, recheck omitted repositories through anonymous metadata, and scan only if current ownership and public visibility are confirmed.
 - Offline event-ID coverage audit and a report of the 1,219-to-894 discrepancy.
@@ -40,6 +40,10 @@ The live record count is the number of observed event/stage records in that snap
 - One-command username bundle: four still SVGs, public snapshot and `README-embed.md`; optional offline `--snapshot` input and validated HTTPS asset base URL.
 - Manual, forkable GitHub Actions workflow that uploads temporary artefacts only. It does not commit files, host assets or edit a profile.
 - Local JSON snapshot import and still-SVG download in the browser preview.
+
+## Historical engineering checkpoints (pre-integration)
+
+The following paragraphs describe the state at their original checkpoints, not current PR status.
 
 ### Reconciliation checkpoint, 9 December 2026
 
@@ -65,11 +69,20 @@ Master advanced by one scheduled refresh commit (`1a6cf9d77012e6cb4c7e22d7fc8043
 
 The reconciliation branch separates general-purpose search/listing credentials from explicit repository-read credentials, rejects redirects, validates owned repository paths and rechecks every represented or scanned repository for canonical identity and public visibility before returning a capture. Both workflow definitions explicitly supply their existing built-in repository-scoped token for the repository-read slot; permissions and schedules are unchanged. Local large captures may need a separately scoped credential. New mock regressions cover credential isolation, redirect rejection, visibility/identity changes, upstream search-only sources, malformed paths and rate-limit failure. Native CI and live operational validation remain pending on this change. No live capture, release or master update was performed. A visibility race cannot be eliminated atomically and the scope of a user-supplied credential cannot be independently verified. Historical fixture/history and browser assurance gates remain open.
 
+## Post-integration operations, 20 December 2026
+
+- Both PRs are merged. The final review head passed Ubuntu/Windows [CI #48378615901](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48378615901).
+- The first post-merge [refresh #48379939561](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48379939561) passed. The 14 most recent scheduled refreshes were successful; the latest completed offline regression, collection, generation, all export checks and five-file publication.
+- [Refresh #49306320667](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/49306320667) failed with HTTP 403 during an anonymous historical-repository metadata check. No new snapshot or artwork was published. Later runs succeeded. The exact reason for the 403 is not established; fail-closed behaviour remains unchanged.
+- The current live snapshot was collected at 05:07:36 UTC and contains 3,229 observed records across 49 represented repositories. No new collection or generated-asset changes are needed for the browser follow-up.
+- On the follow-up branch, a Node 22/Chromium CDP browser job tests the actual preview DOM, accessibility tree, keyboard navigation, reduced motion, still download, local file input and 320/390px responsive layouts; screenshots are uploaded as short-lived CI evidence. Native Node 20/Python jobs remain unchanged. Mobile control constraints prevent intrinsic input widths from overflowing. Browser CI and manual screenshot/screen-reader acceptance remain pending; no claim of visual acceptance is made.
+- Local checkout was unavailable because GitHub DNS resolution failed. Repository refs and source were read via the connector; the new browser job must execute in GitHub Actions. Historical Git privacy review remains open, and no history rewrite, licence, profile or release change has been made.
+
 ## Planned, deferred and retired
 
 | Status | Work |
 | --- | --- |
-| Next | Desktop/mobile visual inspection at real GitHub README scale; dense-day and label legibility; keyboard/screen-reader and contrast review; offline visual screenshot regression. |
+| In review | Chromium integration and screenshot evidence; inspect screenshots at realistic README scale and complete manual assistive-technology acceptance. |
 | Next | Recheck historical public fixture and Git history for repositories that may no longer be public. Do not rewrite history without explicit approval. |
 | Planned | Improve contributor onboarding, issue triage, accessibility evidence, error messages and release documentation. |
 | Deferred | Profile README integration, animated GIF output and first stable release. Revisit only after data accuracy and visual quality are accepted. |
