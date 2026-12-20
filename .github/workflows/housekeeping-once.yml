@@ -1,0 +1,42 @@
+name: One-time Code Factory artefact housekeeping
+
+on:
+  push:
+    branches: [chore/actions-housekeeping-20261220]
+    paths: ['.github/workflows/housekeeping-once.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  reclaim:
+    if: github.repository == 'AdityaSreevatsaK/Code-Factory' && github.ref == 'refs/heads/chore/actions-housekeeping-20261220'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Remove only pre-reviewed redundant browser artefacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo='AdityaSreevatsaK/Code-Factory'
+          bytes=0
+          count=0
+          while read -r id run sha expected; do
+            item=$(gh api "repos/$repo/actions/artifacts/$id")
+            actual=$(jq -r '.size_in_bytes' <<< "$item")
+            jq -e --argjson id "$id" --argjson run "$run" --arg sha "$sha" --argjson size "$expected" '.id == $id and .name == "code-factory-browser-evidence" and .workflow_run.id == $run and .workflow_run.head_sha == $sha and .size_in_bytes == $size' <<< "$item" >/dev/null
+            gh api --method DELETE "repos/$repo/actions/artifacts/$id"
+            bytes=$((bytes + actual))
+            count=$((count + 1))
+            printf 'Deleted artefact %s (%s bytes)\n' "$id" "$actual"
+          done <<'CANDIDATES'
+          17358540897 50607129293 c542791466851e9a5767c8eca15ed638fa08cd01 1019499
+          17358222586 50606888036 b6cde880fa10d69db26ab3ffb16e1c859103d860 1019285
+          17356375071 50601452315 9d4e37034d1cb8c35dba26c1f5b6530684c79c33 800660
+          CANDIDATES
+          printf 'Deleted %s artefacts; reclaimed logical bytes: %s\n' "$count" "$bytes"
+          gh api --paginate "repos/$repo/actions/caches?per_page=100" --jq '.actions_caches[] | {id, size_in_bytes, last_accessed_at, ref, key}' | jq -s '{count:length,bytes:([.[].size_in_bytes]|add // 0),entries:.}'
