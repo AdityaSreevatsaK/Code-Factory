@@ -64,3 +64,7 @@ A GitHub README image is a **static** SVG. Treat animated output as local-browse
 There are no npm runtime dependencies; Node and Python standard libraries only. GitHub Actions CI is read-only; the separate approved refresh workflow has scoped write access for public generated files. No separate server, external collector service or paid API is required.
 
 Source code is currently **unlicensed pending an explicit owner decision**. Do not treat public GitHub repository visibility as permission to redistribute or reuse third-party code; ensure introduced material is appropriately licensed if/when the project itself is licensed.
+
+### Historical snapshot review, 20 December 2026
+
+See the aggregate checkpoint in `docs/PROJECT_STATUS.md`. Current metadata identified two historical identities requiring owner review (one now private, one unavailable). Neither is present in the current live capture. Historical copies may remain accessible even if visibility changes; deleting current files does not erase Git history. No private repository contents were accessed and no history remediation has been authorised.

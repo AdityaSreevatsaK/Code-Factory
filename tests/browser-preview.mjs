@@ -105,7 +105,7 @@ try{
  await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
  await send("Page.navigate",{url:origin+"/preview.html"});
  await until(()=>evaluate("document.querySelector('#scene svg')?.getAttribute('role')==='group' && document.getElementById('week').options.length===53 && !document.getElementById('downloadSvg').disabled"),"live preview");
- assert.equal(await evaluate("document.querySelectorAll('#events li').length"),7);
+ assert.equal(await evaluate("document.querySelectorAll('#events > li').length"),7);
  assert.equal(await evaluate("document.querySelectorAll('#scene [data-week-index]').length"),53);
  assert.equal(await evaluate("document.getElementById('motion').value"),"still");
  let g=await geometry();assert.ok(g.page<=g.viewport+1,"desktop page overflow");
@@ -121,6 +121,24 @@ try{
  await send("Input.dispatchKeyEvent",{type:"keyUp",key:"ArrowLeft",code:"ArrowLeft",windowsVirtualKeyCode:37,nativeVirtualKeyCode:37});
  assert.equal(Number(await evaluate("document.getElementById('week').value")),Math.max(0,original-1));
  assert.equal(await evaluate("document.activeElement.getAttribute('data-week-index')"),String(Math.max(0,original-1)));
+ // Stable historical fixture has more than four groups on several days.
+ await select("dataset","historical");
+ await until(()=>evaluate("document.getElementById('noteSource').textContent==='HISTORICAL PUBLIC SNAPSHOT' && !document.getElementById('week').disabled"),"historical snapshot");
+ await select("week","51");
+ const ledger=await evaluate("(async()=>{const {selectedModel,dayMachines,TYPES}=await import('./calendar-factory.mjs');const data=await (await fetch('./fixtures/adityasreevatsak-public-activity.json')).json();const model=selectedModel(data,51);const cards=[...document.querySelectorAll('#events > li')];return {expected:model.week.days.map(d=>dayMachines(d).map(g=>g.repo+': '+TYPES[g.kind].verb+' ×'+g.count+' ('+g.records+' record'+(g.records===1?'':'s')+')')),actual:cards.map(card=>[...card.querySelectorAll('.stage-list > li')].map(x=>x.textContent)),overflow:cards.filter(card=>card.querySelector('details.stage-overflow')).length};})()");
+ assert.deepEqual(ledger.actual,ledger.expected,"Every source-backed machine group must be represented");
+ assert.ok(ledger.overflow>0,"Stable historical week must exercise overflow");
+ const disclosure=await evaluate("(()=>{const s=document.querySelector('#events details.stage-overflow summary');s.focus();return {name:s.textContent,hidden:s.parentElement.querySelector('.stage-list > li').textContent,open:s.parentElement.open};})()");
+ assert.equal(disclosure.open,false);
+ await send("Input.dispatchKeyEvent",{type:"keyDown",key:" ",code:"Space",windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
+ await send("Input.dispatchKeyEvent",{type:"keyUp",key:" ",code:"Space",windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
+ await until(()=>evaluate("document.querySelector('#events details.stage-overflow').open"),"keyboard disclosure");
+ const ledgerAX=await send("Accessibility.getFullAXTree");
+ assert.ok(ledgerAX.nodes.some(n=>!n.ignored&&n.name?.value===disclosure.name),"Disclosure must have an accessible name");
+ assert.ok(ledgerAX.nodes.some(n=>!n.ignored&&n.name?.value===disclosure.hidden),"Expanded group must be exposed");
+ await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
+ await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
+ await until(()=>evaluate("!document.querySelector('#events details.stage-overflow').open"),"keyboard collapse");
  await select("dataset","demo");
  await until(()=>evaluate("document.getElementById('noteSource').textContent==='SYNTHETIC DEMO' && !document.getElementById('week').disabled"),"demo");
  await select("layout","pixel");await select("theme","light");

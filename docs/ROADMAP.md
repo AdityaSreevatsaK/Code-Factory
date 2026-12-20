@@ -24,9 +24,9 @@ These capabilities are now on master:
 
 ## Remaining assurance work
 
-1. Review the new Chromium desktop/mobile CI evidence and inspect the artwork at realistic GitHub README scale.
-2. Complete manual screen-reader acceptance and dense-day readability review.
-3. Review the historical fixture and Git history for privacy and current public visibility. File deletion alone does not remove Git history.
+1. Complete manual screen-reader acceptance; Chromium desktop/mobile and label-spacing checks are integrated through PR #4.
+2. Complete CI on the full accessible day ledger.
+3. Obtain the owner's decision on the historical privacy findings. File deletion alone does not remove Git history; no history rewriting without explicit approval.
 4. Preserve scheduled refresh operation; investigate recurrent failures without bypassing public visibility checks.
 
 ## After the data and visual milestone

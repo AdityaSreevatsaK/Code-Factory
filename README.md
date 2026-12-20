@@ -109,7 +109,7 @@ npm run verify:live
 python -m http.server 8000
 ```
 
-Visit **http://localhost:8000/preview.html**. Never open the preview using a `file://` URL; ES modules and fixture fetches need an HTTP server. You can select weeks by clicking the calendar, by keyboard, or with the week dropdown. Two themes, two art styles, mobile detail zoom and optional local-browser animation are available.
+Visit **http://localhost:8000/preview.html**. Never open the preview using a `file://` URL; ES modules and fixture fetches need an HTTP server. You can select weeks by clicking the calendar, by keyboard, or with the week dropdown. Two themes, two art styles, mobile detail zoom and optional local-browser animation are available. The day-by-day ledger exposes every repository/stage group, including groups omitted from the artwork, through expandable disclosures.
 
 ### Generate a public snapshot
 

@@ -14,7 +14,8 @@
 | Last successful refresh | [Run #50584228564](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50584228564) |
 | Integrated development | [PR #2](https://github.com/AdityaSreevatsaK/Code-Factory/pull/2), merge commit `b86a0a0d314770f43ba2f07c15eb99194649be04`; PR #1 automatically marked merged |
 | Integrated browser assurance | [PR #3](https://github.com/AdityaSreevatsaK/Code-Factory/pull/3), merge commit `9d4e37034d1cb8c35dba26c1f5b6530684c79c33`; all three CI jobs passed |
-| Current review | Dense-label spacing and mobile screenshot follow-up |
+| Integrated visual fixes | [PR #4](https://github.com/AdityaSreevatsaK/Code-Factory/pull/4), merge commit `8ba6ae643f1afd64324c83c783d3c9f674f7e749`; all three post-merge CI jobs passed |
+| Current review | Complete accessible ledger and historical privacy checkpoint |
 | Licence/releases | No `LICENSE` file, no selected source licence, no published GitHub release. `package.json` is `private: true` and `UNLICENSED`. |
 
 The live record count is the number of observed event/stage records in that snapshot. It is not GitHub's official contribution total and will change with each refresh.
@@ -83,12 +84,20 @@ The reconciliation branch separates general-purpose search/listing credentials f
 
 PR #3 passed [CI #50600837418](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50600837418), including native Chromium and screenshot upload, and was merged. Desktop evidence revealed potentially overlapping long repository labels; mobile evidence captured controls but did not fully show the factory. This follow-up bounds machine-label advances to 58 SVG units (adjacent centres are 67 units apart), preserves full repository identity in titles and metadata, expands mobile source/week controls, and captures separate controls and artwork views. Browser checks measure label boxes in both layouts. All 18 exports are regenerated from unchanged inputs. Fresh CI and screenshot acceptance remain required; manual screen-reader and historical Git privacy reviews are outstanding.
 
+## Post-merge accessibility and privacy checkpoint
+
+PR #4 passed [CI #50601642584](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50601642584) and [post-merge CI #50604408773](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50604408773). Desktop/mobile evidence confirmed improved dense-label spacing and mobile artwork visibility. Manual screen-reader acceptance remains unverified.
+
+A bounded snapshot-history audit inspected 58 master path-history snapshot references, the original PR #1 head and the frozen historical fixture (60 references). The original feature branch's path-history commits were contained in the master result. Every reviewed event had a GitHub source URL and a matching repository entry. Of 52 distinct repository identities, 49 are directly public, one is renamed and matched to its current public repository ID, one is now private, and one returns HTTP 404. This is not a complete all-file Git-history or secret scan and does not establish visibility at collection time. The current 3,229-record live snapshot contains neither exceptional identity. Older live snapshots contain the now-private identity, and the frozen fixture has two records for the unavailable identity. Only metadata and already-committed snapshots were inspected; no private repository content was fetched. Avoid introducing these identifiers in new public documentation. Frozen fixture changes and history remediation require a specific owner decision.
+
+The follow-up exposes all source-backed groups through native day-ledger disclosures. Browser tests compare the complete ledger with the fixed historical model, expand/collapse with Space/Enter and inspect the accessibility tree. Renderer, snapshots, generated artwork, collection and schedule are unchanged. Fresh CI is required.
+
 ## Planned, deferred and retired
 
 | Status | Work |
 | --- | --- |
-| In review | Chromium integration and screenshot evidence; inspect screenshots at realistic README scale and complete manual assistive-technology acceptance. |
-| Next | Recheck historical public fixture and Git history for repositories that may no longer be public. Do not rewrite history without explicit approval. |
+| In review | Full ledger disclosure and browser accessibility tests; manual screen-reader acceptance remains outstanding. |
+| Owner decision | Snapshot-history review found one now-private and one unavailable identity. Confirm whether to redact historical public references or undertake history remediation. No history rewriting without explicit approval. |
 | Planned | Improve contributor onboarding, issue triage, accessibility evidence, error messages and release documentation. |
 | Deferred | Profile README integration, animated GIF output and first stable release. Revisit only after data accuracy and visual quality are accepted. |
 | Approval-gated | Licence selection, version/tag strategy, package publication, hosted preview, profile changes, visibility changes and new publication targets. |

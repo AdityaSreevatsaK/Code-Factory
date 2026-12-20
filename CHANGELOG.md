@@ -2,7 +2,12 @@
 
 All significant Code Factory milestones are documented here. No release version or Git tag has been published.
 
-## Under review | Dense-label and mobile evidence follow-up
+## Under review | Accessible complete ledger and historical privacy checkpoint
+
+- Expose every source-backed repository/stage group through compact, native keyboard-operable disclosures, with Chromium and accessibility-tree regression coverage.
+- Record aggregate historical privacy findings and the outstanding owner decision; preserve snapshots, artwork and Git history.
+
+## Integrated via PR #4 | Dense-label and mobile evidence follow-up
 
 - Bound machine label advances within adjacent station slots without losing source identity; regenerate all 18 exports from unchanged inputs.
 - Expand narrow-screen controls; measure real label boxes and capture separate mobile control and artwork screenshots.

@@ -142,3 +142,5 @@ Run `node scripts/create-factory.mjs --username LOGIN --output output/LOGIN`, or
 ## Chromium browser assurance
 
 The CI Chromium job uses Node.js 22 and the runner's installed Google Chrome, with no npm dependencies or live GitHub requests. Run locally with Node 22 and Chrome installed: set `CHROME_BIN` to the browser executable (or leave the default `google-chrome`), then run `node tests/browser-preview.mjs`. Evidence defaults to ignored `output/browser-evidence/`. The job checks keyboard interaction, accessibility-tree exposure, local imports/downloads, reduced motion and fit/detail zoom at 320 and 390px; CI uploads screenshots for manual review. Automated accessibility-tree checks do not substitute for screen-reader acceptance.
+
+The follow-up browser regression compares all ledger groups with the fixed historical model and verifies Space/Enter disclosure controls and expanded accessibility-tree exposure. This does not replace manual screen-reader testing.
