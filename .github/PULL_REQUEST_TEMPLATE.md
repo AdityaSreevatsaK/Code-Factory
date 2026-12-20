@@ -19,14 +19,18 @@ Describe the user-visible Code Factory change and why it is needed.
 
 - [ ] `npm test`
 - [ ] `python -m unittest discover -s tests -v`
-- [ ] `npm run verify:exports`
-- [ ] Browser preview or screenshot checks where UI changed
+- [ ] `npm run verify:exports` and `npm run verify:live`
+- [ ] Exact-head native Ubuntu/Windows CI and Chromium CI checked
+- [ ] Browser geometry, keyboard/accessibility and actual screenshots where UI changed (manual AT verification separately labelled)
+- [ ] Latest master snapshot preserved; no stale generated assets
 
 ## Assets and documentation
 
 - [ ] Derived SVGs deliberately regenerated and diff reviewed if needed
 - [ ] README, docs and `AGENTS.md` or handover updated if interfaces changed
 - [ ] Windows and Linux compatibility considered
+
+- [ ] Material changes recorded in owner-authorised private coordination records, or sync blocker reported privately
 
 ## Known limits
 

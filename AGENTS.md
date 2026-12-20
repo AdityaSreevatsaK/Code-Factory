@@ -31,8 +31,9 @@
    ```
    If a remote fetch is unavailable, say so and work from the refs that can be verified.
 4. Inspect the actual current default branch, open PRs, PR base/head SHAs, changed files, latest Actions runs and conclusions. A feature branch is not part of `master` until merged. Do not infer merge status from a previous conversation or a green run on another SHA.
-5. Inspect the current `package.json`, workflows, relevant source modules, tests, fixtures and generated assets. Verify that every command and claimed capability in the documentation exists in this checkout.
-6. Classify each relevant capability as **implemented on this checkout**, **partially implemented**, **planned**, **deprecated/retired**, or **unverified**. Cite the code, tests, workflow or GitHub state that supports the classification. A checkbox or earlier AI statement is not proof.
+5. Inspect operational publication as well: enabled workflow definitions, latest successful and failed refresh runs, job logs on failure, current live snapshot timestamp/coverage, generated asset paths, release/tag and hosting evidence where applicable. Do not confuse a green PR with published assets or a successful deployment. If permission or evidence is unavailable, mark that check unknown.
+6. Inspect the current `package.json`, workflows, relevant source modules, tests, fixtures and generated assets. Verify that every command and claimed capability in the documentation exists in this checkout.
+7. Classify each relevant capability as **implemented on this checkout**, **verified** (with exact test/runtime evidence), **partially implemented**, **under review**, **planned**, **deprecated/retired**, or **unverified**. Cite the code, tests, workflow or GitHub state that supports the classification. A checkbox or earlier AI statement is not proof.
 
 If no local shell is available, use the GitHub repository API to inspect the default branch, current branch, tree, recent commits, PRs and Actions. Explicitly state that local worktree status and uncommitted changes could not be inspected. Never claim to have run local Git commands or tests that were not run.
 
@@ -43,6 +44,8 @@ If no local shell is available, use the GitHub repository API to inspect the def
 Code Factory turns validated, source-backed GitHub activity into a contribution-style 53-week calendar and seven miniature factory lanes for a selected week. Each machine and parcel must be explained by an actual event, date, repository and event stage. The factory is not a random simulation.
 
 This is a standalone project, migrated from `AdityaSreevatsaK/GitHub-Activity-Studio`, branch `concept/code-factory`, historical draft PR #5. Do not modify that repository or sibling concepts such as Developer World or Open Source Metro as part of Code Factory work.
+
+Before changes, inspect the owner-authorised private Engineering Control Centre through the authenticated account, its current instructions and the relevant project records. It coordinates independent repositories; it does not grant access or override this repository's merge/publication gates. Never copy private coordination links, policies, restricted details or credentials into public files, PRs, logs or artefacts.
 
 The owner prefers British English, concise technical communication and accurate claims. Do not name the owner's employer in public project copy. Do not merge PRs, publish packages/releases, create tags, change repository visibility/licensing, or edit the owner's GitHub profile without explicit approval.
 
@@ -92,7 +95,8 @@ The owner prefers British English, concise technical communication and accurate 
 | `verify.ps1` | Native Windows test and all-18-export verifier |
 | `legacy/factory.py`, `tests/test_factory.py` | Retained pre-calendar Python prototype and its tests; not the current renderer |
 | `tests/` | Node regression/collector tests and Python XML/legacy tests |
-| `.github/workflows/ci.yml` | Read-only Ubuntu/Windows CI |
+| `tests/browser-preview.mjs` | Node 22 + Chromium CDP integration, keyboard and accessibility tree, responsive geometry and screenshot evidence |
+| `.github/workflows/ci.yml` | Read-only Ubuntu/Windows Node/Python and separate Ubuntu Chromium CI |
 | `.github/workflows/refresh-activity.yml` | Approved six-hour public snapshot refresh and five-file publication |
 | `docs/PROJECT_STATUS.md` | Dated status record for default branch, review branches, tests and open gaps |
 | `docs/` | Architecture, design, data contract, development, history, security and roadmap |
@@ -125,6 +129,7 @@ The preview is at `http://localhost:8000/preview.html`. The collector and one-co
 - `.\verify.ps1`: Windows native Node/Python tests and comparison of all 18 SVGs. `-Regenerate` intentionally rewrites derived assets; inspect every diff.
 - `npm run render:live`: regenerate the four live SVGs from the current committed live snapshot. It does not collect data.
 - `npm run audit:coverage`: compare the frozen public capture with the latest live snapshot by event ID.
+- `node tests/browser-preview.mjs`: Node 22 and installed Chrome/Chromium (`CHROME_BIN`), local-only browser integration; screenshots in ignored `output/browser-evidence/`. Automated accessibility checks are not manual screen-reader acceptance.
 
 Do not claim a command or test ran unless its actual exit status/result was observed. Report missing runtimes and unverified checks precisely.
 
@@ -139,11 +144,13 @@ Do not claim a command or test ran unless its actual exit status/result was obse
 7. Update `docs/PROJECT_STATUS.md`, `CHANGELOG.md`, `AGENTS.md` and the relevant technical docs when implementation or status changes. Keep history and plans separate from shipped capabilities.
 8. Review the complete diff, secrets, public fixture provenance and generated outputs before committing. Use a focused branch and preserve existing user work.
 9. Report exact commits, paths, tests, current PR/merge state and remaining unverified work.
+10. Synchronise the private Engineering Control Centre after material changes: read its live refs, coordination/security rules and open PRs; update only this project's curated passport/group/registry records as applicable, with exact source SHA, PR, CI, operational evidence, dependencies, blockers and next action. Distinguish branch-only, merged and verified states. Use a separate scoped PR, validate the central registry and tests, and record its commit/PR at handover. Do not alter unrelated records, counts, generated monitoring artefacts or private data. Routine scheduled five-file refreshes need no manual record churn; material operational incidents and capability/contract changes do. If access or approval is blocked, report the pending sync instead of claiming completion.
 
 ## 7. Status and roadmap discipline
 
 Use these meanings consistently:
-- **Implemented:** present on the current branch and backed by code/tests/workflow.
+- **Implemented:** present on the named branch and backed by code/tests/workflow; this does not itself establish successful execution.
+- **Verified:** actual evidence for a specified capability and ref/environment, including test/run IDs or operational artefact. Separate automated, visual and manual acceptance.
 - **Partially implemented:** only part of the end-to-end user journey exists.
 - **Under review:** implemented on a named unmerged branch/PR, not shipped on the default branch.
 - **Planned:** agreed future work without an implementation.
@@ -152,7 +159,7 @@ Use these meanings consistently:
 
 Do not mark a PR-only feature as shipped on `master`. Do not mark a task complete because a previous agent said it was done. Refresh `docs/PROJECT_STATUS.md` after meaningful work and verify all status claims against GitHub.
 
-Current priorities and release gates are in `docs/PROJECT_STATUS.md` and `docs/ROADMAP.md`. Desktop/mobile visual review, historical-fixture privacy review and a licence decision remain important. Profile integration, GIF output and the first release are deferred until the data and visual work is accepted.
+Current priorities and release gates are in `docs/PROJECT_STATUS.md` and `docs/ROADMAP.md`. Use the most recent verified checkpoint in `docs/AI_AGENT_HANDOVER.md` when the status file is being updated in another PR. Manual assistive-technology acceptance, historical privacy remediation decisions and a licence decision remain important. Profile integration, GIF output and the first release are deferred until the data and visual work is accepted.
 
 ## 8. Completion checklist
 
@@ -163,4 +170,6 @@ Current priorities and release gates are in `docs/PROJECT_STATUS.md` and `docs/R
 - [ ] Tests and all affected SVG exports verified
 - [ ] Windows/Linux and accessibility implications reviewed
 - [ ] Status, handover, roadmap and technical docs updated where needed
+- [ ] Current publication evidence and exact CI head checked; outstanding manual verification labelled
+- [ ] Private coordination records synchronised or blocker explicitly reported
 - [ ] No unapproved merge, release, tag, licence, visibility or profile change

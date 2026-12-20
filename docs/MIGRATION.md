@@ -46,3 +46,7 @@ The synthetic fixture is unchanged. The public account snapshot remains the date
 - [x] The original draft PR #5 was closed **without merging** on 18 November 2026, with a comment linking to this repository and the migration baseline. The original source branch remains intact.
 
 **Source history note:** This is a clean standalone repository history with an explicit trace to the original SHA/PR. Git commit ancestry was not automatically transplanted across repositories. The source branch preserves the earlier development history.
+
+## Subsequent evolution (not part of the original migration)
+
+PR #2 integrated the coverage/visual/generic-generation work of PR #1 and hardened credential/visibility checks while preserving both branch histories and latest public snapshot. PR #3 integrated real Chromium CI and operational documentation. PR #4 integrated dense label spacing and mobile screenshot improvements. The original 14 transferred SVG blobs describe migration-time identity only; subsequent renderer changes intentionally regenerated all 18 assets from their corresponding inputs. For detailed evidence and unresolved risks see [AI_AGENT_HANDOVER.md](AI_AGENT_HANDOVER.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md).

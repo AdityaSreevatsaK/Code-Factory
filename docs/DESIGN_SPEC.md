@@ -85,3 +85,7 @@ Do not develop Developer World, Open Source Metro, snake, alternate profile sect
 7. Complete deterministic SVG tests, including hostile input and dense-account cases.
 
 A pretty image that fails point 2 or 3 is **not** a successful Code Factory design.
+
+## Verified visual constraints
+
+Machine-label advance is capped at 58 SVG units, with adjacent station centres 67 units apart. Use full canonical identity in tooltips/metadata and ledger; abbreviations are presentation only. Preserve the existing 1200 × 430 composition. Browser CI measures label bounding boxes in both layouts, checks 320/390px fit and horizontal figure-only detail scrolling, and records separate mobile controls/artwork screenshots. Visual acceptance requires actual screenshot inspection; accessibility-tree checks do not replace manual screen-reader testing. See the dated handover and status evidence for current scope.

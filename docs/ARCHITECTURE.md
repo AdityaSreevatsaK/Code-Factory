@@ -42,7 +42,7 @@ flowchart TD
 - `.github/workflows/generate-any-user.yml`: optional user-triggered workflow in a fork, storing output as a short-lived artefact with no commits or profile edits.
 - `.github/workflows/refresh-activity.yml`: public-only collection, validation and scoped publication every six hours.
 - `exports/`: the committed SVG deliverables. They are build outputs whose correctness is checked against the exact source renderer.
-- `tests/`: Node model, collector and Python XML integrity/legacy tests.
+- `tests/`: Node model, collector and Python XML integrity/legacy tests; `tests/browser-preview.mjs` drives installed Chromium using Node 22 WebSocket/CDP against a loopback HTTP server. No external browsing, npm packages or live API collection.
 - `scripts/verify-exports.mjs`: validates exact committed image reproduction cross-platform.
 - `legacy/factory.py`: original pre-calendar Python design, kept separate for historical comparison.
 
@@ -85,9 +85,13 @@ The calendar model stores `peakUnits` across all visible days. The renderer's `c
 
 ## Browser architecture
 
-`preview.html` is intentionally framework-free. It imports `calendar-factory.mjs`, fetches only **same-repository JSON fixtures or a user-selected local JSON file**, and embeds the freshly rendered SVG into the page. Users can switch between the dated account dataset and the synthetic demo, choose a week with chart clicks or keyboard, inspect a seven-day ledger, change layout/theme/motion and zoom horizontally on mobile.
+`preview.html` is intentionally framework-free. It imports `calendar-factory.mjs`, fetches only **same-repository JSON fixtures or a user-selected local JSON file**, and embeds the freshly rendered SVG into the page. Users can switch between the live public snapshot, frozen historical account snapshot and synthetic demo, choose a week with chart clicks or keyboard, inspect a seven-day ledger, change layout/theme/motion and zoom horizontally on mobile.
 
-Never require a live GitHub token in the browser. Launch through a local HTTP server, not `file://`.
+The default-branch ledger shows the first four grouped stages per day and reports the remainder. Full native disclosure is a separate review feature until merged. Machine-label text advances are bounded to 58 SVG units against 67-unit adjacent station spacing; source identity is preserved in full metadata/tooltips. At 320px controls stack, while detail zoom scrolls within the figure. Never require a live GitHub token in the browser. Launch through a local HTTP server, not `file://`.
+
+## Publication and verification boundaries
+
+There is no required hosted app, database, package registry or profile integration. The approved canonical refresh publishes only the snapshot and four live stills on master, using a non-cancelling concurrency group and scoped write job; CI is read-only. The manual any-username workflow uploads a 14-day artefact and never pushes. The browser CI uploads seven-day screenshot evidence; inspect screenshots rather than equating geometry tests with visual acceptance. The scheduled refresh uses Node 20; CI also tests Windows/Python 3.11 and native PowerShell. A concurrent refresh can advance the base ref; preserve the current master snapshot and use a fresh branch/merge check, not a force push.
 
 ## Asset matrix and provenance
 
