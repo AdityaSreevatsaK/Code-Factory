@@ -10,9 +10,9 @@ Use the status labels below instead of treating a checked box in an old document
 - Approved six-hour public account refresh with scoped writes to one JSON snapshot and four live SVGs.
 - Offline Node/Python tests and Ubuntu/Windows CI.
 
-## Under review in draft PR #1
+## Integrated through PR #2
 
-These capabilities are implemented on `feat/public-coverage-and-factory-density`, but are **not shipped on `master`**:
+These capabilities are now on master:
 
 - Anonymous public-visibility rechecks for previously observed repositories omitted from the owned-repository listing.
 - Exact event-ID coverage audit and the 1,219-to-894 discrepancy report.
@@ -22,14 +22,12 @@ These capabilities are implemented on `feat/public-coverage-and-factory-density`
 - Manual forkable workflow producing temporary artefacts without commits or profile edits.
 - Browser import of local public snapshots and still-SVG download.
 
-## Merge-readiness work
+## Remaining assurance work
 
-1. Bring PR #1 up to date with `master`. The branch was six commits behind at the audit checkpoint; those master commits contain refreshed public data and four live SVGs.
-2. Regenerate live SVGs with the PR branch renderer from the latest snapshot. Do not reuse stale 18 November exports.
-3. Re-run all Node tests, Python tests, historical/live asset checks and both Windows/Ubuntu CI jobs on the current head.
-4. Inspect isometric and pixel artwork in desktop and mobile browsers at realistic GitHub README scale.
-5. Review historical fixture and Git history for privacy and current public visibility. File deletion alone does not remove Git history.
-6. Keep the PR in review until the evidence and owner approval are available. Do not merge it automatically.
+1. Review the new Chromium desktop/mobile CI evidence and inspect the artwork at realistic GitHub README scale.
+2. Complete manual screen-reader acceptance and dense-day readability review.
+3. Review the historical fixture and Git history for privacy and current public visibility. File deletion alone does not remove Git history.
+4. Preserve scheduled refresh operation; investigate recurrent failures without bypassing public visibility checks.
 
 ## After the data and visual milestone
 

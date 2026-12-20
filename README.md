@@ -26,11 +26,11 @@ The original [17 November 2026 historical public snapshot](fixtures/adityasreeva
 
 ## Data accuracy and calibrated activity
 
-The improvements described in this section are under review in [draft PR #1](https://github.com/AdityaSreevatsaK/Code-Factory/pull/1); they are not yet part of the default branch.
+The improvements described here were integrated into the default branch through [PR #2](https://github.com/AdityaSreevatsaK/Code-Factory/pull/2), incorporating PR #1.
 
 The first scheduled capture contained fewer observed events than the frozen historical example. An [exact public-data audit](docs/DATA_COVERAGE_AUDIT.md) traced **455 missing records to one owned repository absent from the earlier public-repository listing**. The account's public status was verified during the audit, but the reason for the earlier listing omission is not conclusively known.
 
-The collector changes in **draft PR #1** re-verify previously public owned repositories **without using an authentication token** before excluding them from a new capture. This safeguard is on the review branch, not yet on `master`. It does not retain or scan repositories that are no longer publicly accessible. API failures stop publication rather than producing a misleading update.
+The collector re-verifies previously public owned repositories **without using an authentication token** before excluding them from a new capture. It also rechecks every represented or scanned repository before returning the snapshot. It does not retain or scan repositories that are no longer publicly accessible. API failures stop publication rather than producing a misleading update.
 
 The heatmap also uses a **calibrated logarithmic five-level activity scale** based on the year's observed peak. A single event is visually different from dozens or hundreds. Five small load indicators in each daily workshop show the corresponding day’s intensity, and busy days prioritise the two most active real repository stages while disclosing the remainder.
 
@@ -43,9 +43,9 @@ npm run verify:exports
 npm run verify:live
 ```
 
-These are **observed source-event units**, not GitHub's official contribution totals. See the [draft improvement PR](https://github.com/AdityaSreevatsaK/Code-Factory/pull/1) for the visual changes and verification status.
+These are **observed source-event units**, not GitHub's official contribution totals. See the [merged improvement PR](https://github.com/AdityaSreevatsaK/Code-Factory/pull/2) for the visual changes and verification status.
 
-### Working factory artwork (review branch)
+### Working factory artwork
 
 Each observed machine now has stage-specific details, calibrated work lights and a short conveyor for its active day. Browser animation adds moving gears, belts and electrical feeds. Static profile SVGs retain the detail without relying on animation; idle days remain idle.
 

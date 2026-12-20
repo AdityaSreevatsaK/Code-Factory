@@ -68,7 +68,7 @@ The owner prefers British English, concise technical communication and accurate 
 - `GITHUB_TOKEN` is used only for public search/listing rate limits. Repository-specific requests are anonymous unless `CODE_FACTORY_REPO_READ_TOKEN` is explicitly supplied; use only a public-read or narrowly repository-scoped credential. Historical recovery is always anonymous. Revalidate public visibility and canonical identity before returning a snapshot; fail closed on ambiguity. Never log, persist, commit, upload or embed credentials.
 - The approved six-hour workflow on `master` updates only `data/live-public-activity.json` and four `exports/live-*-still.svg` files after tests and verification. Do not add publication targets or change the schedule without approval.
 - `fixtures/adityasreevatsak-public-activity.json` is a frozen historical public snapshot. The scheduled live snapshot is separate. Other usernames' local snapshots are ignored by default; never commit them without provenance and privacy review.
-- Reconciliation work must preserve the latest verified master snapshot and regenerate live SVGs from that exact input. Never replace it with an older review-branch capture. The first refresh omitted a previously observed public repository. The exact audit is in `docs/DATA_COVERAGE_AUDIT.md`. The current `master` collector does not yet contain the proposed anonymous recovery safeguard; PR #1 adds it. Never silently treat a missing repository as zero activity.
+- Reconciliation work must preserve the latest verified master snapshot and regenerate live SVGs from that exact input. Never replace it with an older review-branch capture. The first refresh omitted a previously observed public repository. The exact audit is in `docs/DATA_COVERAGE_AUDIT.md`. The anonymous recovery and final visibility safeguards are integrated through PR #2. Never silently treat a missing repository as zero activity.
 - Repository visibility is public, but there is no `LICENSE` file or reuse licence. `package.json` is private and declares `UNLICENSED`. Do not choose a licence or claim the code is open-source without owner approval.
 
 ## 4. Architecture and current file contracts
@@ -101,7 +101,7 @@ Check `package.json` and the actual tree before relying on this map. Feature-bra
 
 ## 5. Verification commands
 
-The feature-only commands in this section apply to the review/reconciliation branches until the implementation is integrated. Check `docs/PROJECT_STATUS.md` and live refs before using them.
+The core commands below are implemented on master. Check `docs/PROJECT_STATUS.md` and live refs for new review-branch work before using it.
 
 Requires Node.js 20+. Python 3.11+ is used for XML integrity and legacy tests. No `npm install` or runtime dependency installation is required.
 

@@ -2,7 +2,13 @@
 
 All significant Code Factory milestones are documented here. No release version or Git tag has been published.
 
-## Under review | Collector security follow-up
+## Under review | Browser assurance and operational-state reconciliation, 20 December 2026
+
+- Add dependency-free Chromium integration checks and short-lived screenshot evidence to CI; constrain mobile control widths.
+- Reconcile documentation against merged PRs and successful post-integration production refreshes; retain fail-closed behaviour after the isolated 403.
+- No renderer, live snapshot, generated SVG, refresh schedule, workflow permission, licence or profile change.
+
+## Integrated via PR #2 | Collector security follow-up
 
 - Separate public search/listing credentials from explicitly scoped repository-read credentials; keep historical metadata recovery anonymous and reject redirects.
 - Verify public visibility and canonical identity of every represented or scanned repository before returning a snapshot, with fail-closed regression tests for visibility changes and API errors.
