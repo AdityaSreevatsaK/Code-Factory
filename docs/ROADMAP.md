@@ -1,54 +1,23 @@
 # Roadmap and open decisions
 
-Use the status labels below instead of treating a checked box in an old document as proof that a feature shipped. The evidence-backed current state is in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+[PROJECT_STATUS.md](PROJECT_STATUS.md) owns shipped state and exact PR/CI evidence. This roadmap prioritises future work; it never overrides live implementation.
 
-## Completed on the default branch
+## Immediate
 
-- Standalone migration from GitHub Activity Studio.
-- Calendar-first renderer, two visual layouts, two themes, local interactive preview and 18 deterministic SVG exports.
-- Public-only GitHub collector and atomic snapshot generation.
-- Approved six-hour public account refresh with scoped writes to one JSON snapshot and four live SVGs.
-- Offline Node/Python tests and Ubuntu/Windows CI.
+| Priority | Outcome / acceptance |
+| --- | --- |
+| P0 | Complete review branch's accessible ledger and browser-test correction. All groups reachable; keyboard/AX checks and exact-head CI pass; merge only with approval. |
+| P0 | Historical privacy decision: now-private identity in older live captures and unavailable identity in frozen history. Current live data unaffected. Agree whether to retain dated evidence, redact current historical references/regenerate affected assets, or separately authorise history remediation. No deletion/rewriting by default. |
+| P1 | Manual screen-reader acceptance (e.g. Windows NVDA or equivalent): week selection, dynamic status, disclosures, download; record evidence and limits. |
+| P1 | Preserve production reliability; examine recurrent failures and generated-asset drift without weakening public checks. Validate normal post-integration refresh when relevant. |
 
-## Integrated through PR #2
+## Subsequent enhancements
 
-These capabilities are now on master:
+- More complete public collection only with source integrity and rate-limit/visibility constraints: date-window pagination, explicit upstream/feature-branch limits, actual release-event collector if approved. A different source requires documented provenance; no official-total claims.
+- Improve dense-day legibility and accessibility using real browser evidence, realistic README dimensions and actual assistive technology. Keep all groups accessible without cramming the miniature.
+- Improve any-user onboarding, error messages/rate-limit guidance and real manual-workflow acceptance. Preserve isolated output.
+- Maintain contributor guides, issue triage, reproducible tests and privacy audit process; consider full all-file history/secret scan as separately scoped assurance.
 
-- Anonymous public-visibility rechecks for previously observed repositories omitted from the owned-repository listing.
-- Exact event-ID coverage audit and the 1,219-to-894 discrepancy report.
-- Logarithmic heatmap intensity, source-backed daily load meters and deterministic high-volume machine prioritisation.
-- Stage-specific machinery details, active-only conveyors and reduced-motion-aware motion.
-- One-command public username-to-factory bundle, static SVGs, snapshot and Markdown embed.
-- Manual forkable workflow producing temporary artefacts without commits or profile edits.
-- Browser import of local public snapshots and still-SVG download.
+## Deferred / approval-gated
 
-## Remaining assurance work
-
-1. Complete manual screen-reader acceptance; Chromium desktop/mobile and label-spacing checks are integrated through PR #4.
-2. Complete CI on the full accessible day ledger.
-3. Obtain the owner's decision on the historical privacy findings. File deletion alone does not remove Git history; no history rewriting without explicit approval.
-4. Preserve scheduled refresh operation; investigate recurrent failures without bypassing public visibility checks.
-
-## After the data and visual milestone
-
-- Improve high-density day legibility and expose overflow activity accessibly.
-- Add offline browser screenshot/visual regression checks and accessibility tests.
-- Refine keyboard and screen-reader experience, contrast and responsive layout.
-- Improve public-username collection error reporting, rate-limit guidance and reproducibility.
-- Improve contributor onboarding and issue/PR templates based on actual external use.
-
-## Deferred and approval-gated
-
-- GitHub profile README integration and automated profile changes.
-- Animated GIF generation. GitHub profile embeds should continue to use static SVGs.
-- First stable release, tags, package publication or hosted deployment.
-- Source licence selection. The repository is public but currently unlicensed; `package.json` is `private: true` and `UNLICENSED`.
-- New scheduled accounts, new publication targets, repository visibility changes or Git history rewriting.
-
-## Non-goals
-
-No private repository collection, invented contributions, fake build/deployment events, paid API dependency, mandatory cloud service, or merging unrelated Activity Studio concepts into this repository.
-
-## Definition of done
-
-A milestone is complete only when the code is present on the intended branch, tests cover the behaviour, generated SVGs reproduce, CI passes on the current commit, documentation reflects the actual implementation, privacy and accessibility implications are reviewed, and any approval-gated decision has explicit owner approval.
+First stable release, source licence, version/tag/package strategy, hosted preview, profile installation, GIF export and additional publication destinations. Static SVG remains supported. No mandatory hosted service, private data collection, invented counts, copyrighted artwork, unrelated concept work or unapproved history rewriting. Completion requires implementation, tests, integration evidence and docs to agree.

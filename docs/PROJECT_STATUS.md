@@ -1,111 +1,56 @@
 # Project status and implementation matrix
 
-> Verified on **20 December 2026** against the GitHub repository tree, default branch, open PR, commit comparison, live snapshot and Actions records. This is a dated checkpoint, not a substitute for the live-state bootstrap in `AGENTS.md`.
+> Checkpoint: **20 December 2026**. Pinned evidence, not a live status service. Follow [AGENTS.md](../AGENTS.md) before relying on this page.
 
-## Repository state
+## Verified repository and operations
 
-| Item | Verified state |
+| Item | Evidence at checkpoint |
 | --- | --- |
-| Repository | [AdityaSreevatsaK/Code-Factory](https://github.com/AdityaSreevatsaK/Code-Factory), public |
-| Default branch | `master` |
-| Latest live-data refresh commit | `822eef58b87bad007583e5ebf71b72269ded2656`, latest verified master, 20 Dec 2026 IST |
-| Latest live snapshot | `2026-12-20T05:07:36Z` |
-| Live snapshot size | **3,229 observed records** across **49 represented repositories** |
-| Last successful refresh | [Run #50584228564](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50584228564) |
-| Integrated development | [PR #2](https://github.com/AdityaSreevatsaK/Code-Factory/pull/2), merge commit `b86a0a0d314770f43ba2f07c15eb99194649be04`; PR #1 automatically marked merged |
-| Integrated browser assurance | [PR #3](https://github.com/AdityaSreevatsaK/Code-Factory/pull/3), merge commit `9d4e37034d1cb8c35dba26c1f5b6530684c79c33`; all three CI jobs passed |
-| Integrated visual fixes | [PR #4](https://github.com/AdityaSreevatsaK/Code-Factory/pull/4), merge commit `8ba6ae643f1afd64324c83c783d3c9f674f7e749`; all three post-merge CI jobs passed |
-| Current review | Complete accessible ledger and historical privacy checkpoint |
-| Licence/releases | No `LICENSE` file, no selected source licence, no published GitHub release. `package.json` is `private: true` and `UNLICENSED`. |
+| Canonical repository | [Code-Factory](https://github.com/AdityaSreevatsaK/Code-Factory), public, default branch master |
+| Master | `8ba6ae643f1afd64324c83c783d3c9f674f7e749` (PR #4 merge) |
+| Integrated PRs | [#1](https://github.com/AdityaSreevatsaK/Code-Factory/pull/1), [#2](https://github.com/AdityaSreevatsaK/Code-Factory/pull/2), [#3](https://github.com/AdityaSreevatsaK/Code-Factory/pull/3), [#4](https://github.com/AdityaSreevatsaK/Code-Factory/pull/4) |
+| Master CI | [#50604408773](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50604408773), success on exact master SHA |
+| Open work | [PR #5](https://github.com/AdityaSreevatsaK/Code-Factory/pull/5), `feat/accessible-complete-ledger`; review branch only |
+| PR #5 initial CI | [#50605834304](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50605834304), head `2f891bf3f247fed2d09b1b379b6b380ba4377876`: Ubuntu/Windows passed, Chromium timed out during Enter-key collapse. Revised test requires fresh CI. |
+| Latest published live snapshot | 20 Dec 2026 05:07:36 UTC; **3,229 observed records**, **49 represented repositories**; publication commit `822eef58b87bad007583e5ebf71b72269ded2656` |
+| Latest successful refresh | [#50584228564](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50584228564), all stages passed |
+| Releases/licence | No published release returned by API; no LICENSE in master tree; package private, version 0.0.0, UNLICENSED. Tag inventory not independently verified here. |
+| Open issues | None returned, excluding PRs |
 
-The live record count is the number of observed event/stage records in that snapshot. It is not GitHub's official contribution total and will change with each refresh.
+The review branch preserves master snapshots and all 18 SVGs. Ledger, test correction and documentation refresh are not shipped until merged. PR #5 was mergeable at bootstrap, but the previous red check prevents safe integration. Recheck head/base and native CI. The historical count is 1,219 records across 26 repositories; neither count is an official contribution total.
 
-## Implemented on `master`
+## Capability matrix
 
-- Standalone 53-week Sunday-start calendar with a selected week driving seven source-backed daily factory lanes.
-- Isometric and pixel-art layouts, dark/light themes, still and optional local-browser animated SVG variants.
-- Five renderer event kinds: commit, PR opened, PR merged, issue opened and release. The built-in collector currently collects commits, PRs and issues only.
-- Public-only GitHub REST collector for PRs/issues and authored commits on public owned default branches; normalised v1 snapshots and atomic output.
-- Interactive local browser preview, synthetic demo and frozen historical account fixture.
-- Four static account SVGs refreshed approximately every six hours by the approved `master` workflow. Refresh publication is limited to the JSON snapshot and four live SVGs.
-- Offline Node and Python tests, exact historical/live SVG verification, native PowerShell verifier and Ubuntu/Windows CI.
-- Generic use is possible as a two-step process: collect a public user's JSON snapshot, then render that snapshot to a separate directory.
+| Capability | Implementation | Verification / limitation |
+| --- | --- | --- |
+| 53-week calendar, selected-week seven lanes, five event kinds, source grouping | Master | Native model and SVG tests |
+| Isometric/pixel, light/dark, still/browser motion, adaptive heatmap, stage details | Master | 18 reproducible SVGs; reduced-motion and dense-label checks |
+| Public REST collection, anonymous recovery, final visibility checks | Master | Mock tests and successful production refreshes; no atomic visibility guarantee |
+| Six-hour public showcase | Master, operational | Last successful workflow above; schedule approximate |
+| Any-public-username CLI and offline bundle | Master | Node tests; manual artefact workflow exists, end-to-end dispatch not independently verified here |
+| Local preview, import/download, keyboard weeks, mobile zoom | Master | Chromium CI and screenshot review through PR #4 |
+| Complete per-day repo/stage ledger | PR #5 only | Master lists four groups and overflow count; review adds native disclosures; revised browser test pending |
+| Actual screen-reader acceptance | Unverified | Chromium AX-tree/keyboard tests are not NVDA, JAWS or VoiceOver testing |
+| Public activity completeness | Partial by design | REST search/default-branch scope, 1,000-result ceiling, no release collection or official GraphQL totals |
+| Historical privacy review | Partial audit completed | Owner remediation decision outstanding, below |
+| Hosted app, automatic profile installation, GIF export, licence/release | Deferred / approval-gated | Not shipped; no Pages or package deployment claimed |
 
-## Further capabilities now implemented on master
+## Incidents and resolutions
 
-PR #2 integrated the following capabilities from PR #1 and the reconciliation branch.
+- 18 November: first refresh 894 vs historical 1,219 records; 455 missing IDs tied to one omitted owned repository. See [coverage audit](DATA_COVERAGE_AUDIT.md). Recovery and calibrated artwork integrated via PR #2.
+- 9 December: reconciliation preserved original histories, current master JSON and generated artwork; further refresh drift required regeneration from the exact latest master input. Security changes passed [CI #48378615901](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48378615901); first post-merge [refresh #48379939561](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48379939561) passed.
+- 14 December: [refresh #49306320667](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/49306320667) failed HTTP 403 on anonymous historical metadata. No publication; next 14 scheduled runs succeeded by checkpoint. Exact cause unproven; retain fail-closed behaviour.
+- 20 December: PR #3 added real Chromium tests; [#50600837418](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50600837418) passed and produced screenshots. PR #4 corrected dense labels/mobile coverage; [#50601642584](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50601642584) and master CI passed. Screenshot review confirmed improved spacing/artwork visibility. PR #5 first browser run failed at Enter collapse, not collection or renderer verification.
 
-- Public coverage recovery: use previous public repository names only as hints, recheck omitted repositories through anonymous metadata, and scan only if current ownership and public visibility are confirmed.
-- Offline event-ID coverage audit and a report of the 1,219-to-894 discrepancy.
-- Logarithmic yearly activity intensity, daily source-backed load meters and selection of the two highest-volume machine groups on crowded days.
-- Five distinct stage-specific machinery details, active-day-only conveyors, animated gears/belts and reduced-motion-aware motion.
-- One-command username bundle: four still SVGs, public snapshot and `README-embed.md`; optional offline `--snapshot` input and validated HTTPS asset base URL.
-- Manual, forkable GitHub Actions workflow that uploads temporary artefacts only. It does not commit files, host assets or edit a profile.
-- Local JSON snapshot import and still-SVG download in the browser preview.
+## Historical privacy checkpoint
 
-## Historical engineering checkpoints (pre-integration)
+Reviewed 58 live snapshot path-history references reachable from master, original PR #1 head and frozen fixture (60 references). Every inspected event had a GitHub URL and matching repo entry. Of 52 distinct repository identities: 49 directly public, one verified public rename via repo ID, one now private, one unavailable (404). Live snapshot contains neither exceptional identity. Older live snapshots contain the now-private identity; frozen fixture contains two records for the unavailable identity. No private contents fetched. This is bounded snapshot-history/current metadata review, not a full all-file history/secret scan or proof of past visibility. Do not republish exceptional identities. No historical data changes/history rewrite authorised. Seek explicit decision before remediation. See [security](../SECURITY.md).
 
-The following paragraphs describe the state at their original checkpoints, not current PR status.
+## Immediate next actions
 
-### Reconciliation checkpoint, 9 December 2026
+1. Verify revised PR #5 native CI; inspect failure logs if any; integrate only with explicit approval and fresh mergeability checks.
+2. Obtain historical-reference decision; do not treat 404 as proof of privacy/deletion or silently modify fixtures/history.
+3. Complete manual screen-reader acceptance; automated accessibility and screenshot checks do not establish full conformance.
+4. Monitor normal scheduled publication and validate a subsequent refresh after latest integration. Do not repeat completed checks unnecessarily.
 
-The original draft branch (`f267ed07de76208541edc28be62017dabfa50d37`) was 37 commits ahead and 41 behind `master` (`a783232af42b8c6494bf337bd68199ddbed6d5a0`); the common ancestor was `becd89cff09b59846d6c68fc71058cc6005f483a`. GitHub reported the draft as dirty. Both original refs are preserved. The separate reconciliation tree retains the feature implementation and both histories; its initial live JSON was the exact master blob `04cf4021dd0db0a6d54c86bd2badfcb71607666a` (2,744 records, 42 represented repositories). The older feature snapshot had 894 records across 32 repositories. No collection was performed or older records copied into the master snapshot.
-
-All 14 historical SVGs and all four original feature live SVGs reproduced exactly in an isolated JavaScript evaluation of the pure renderer and live generation functions (normalising only CRLF). The four replacement live SVGs were generated from the preserved master snapshot with the same renderer; the selected week is 52 with 82 observed records. Native Node/Python/PowerShell tests, both export verifiers and Ubuntu/Windows CI subsequently passed on reconciliation commit `a215a47b6f139b0f3fce68b1211cebe61888dfc8`: [run #48266363112](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48266363112). The follow-up accessibility changes below require a new exact-head CI run. The previous passing CI [run #44331190624](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/44331190624) applies to the older feature head only.
-
-The reconciliation retains feature versions of overlapping documentation after comparing them with master, retains master-specific status warnings, and updates the changelog and this checkpoint. The original draft PR remains unmerged. Recheck the live master head and snapshot before any integration; obtain owner approval before updating PR #1 or merging. Visual/accessibility and historical public-visibility review remain release gates.
-
-### Post-CI assurance, 9 December 2026
-
-- Draft PR #2 was mergeable and zero commits behind master at the review checkpoint; the master snapshot and original draft PR #1 remain unchanged.
-- Checked metadata for all 44 unique repository identifiers in the live and historical fixtures using the authenticated repository connector: 42 directly public, one historical rename verified by matching the redirect repository ID to its public canonical repository, and one historical identifier returned 404 (two historical records, zero live records). A 404 does not establish whether the repository is deleted or private. Historical fixtures and Git history were not rewritten; full Git-history review remains pending.
-- Source review confirmed labelled native controls, a keyboard-selectable calendar, local-only uploads, reduced-motion defaults and detail zoom. The light palette was adjusted for 4.5:1 contrast against the principal light backgrounds; the inline SVG now exposes group semantics while exported still SVGs retain image semantics. Mobile control wrapping was added. All 18 derived exports are rendered from the unchanged inputs. New regression checks cover contrast and inline semantics; native Ubuntu/Windows CI passed on `ad220c9c32dac759f2d17f801c929cfaf7429a04` ([run #48268879160](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48268879160)).
-- Actual desktop/mobile Chromium rendering and assistive-technology testing remain unverified: the execution environment has Chromium but cannot resolve GitHub, and the connector does not provide a checkout. Source inspection is not equivalent to visual acceptance.
-- The collector's public visibility checks do not eliminate a time-of-check/time-of-use race when authenticated commit requests can read a repository that becomes private mid-collection. Use only a public-read or repository-scoped credential, not a broad private-repository token. A stricter credential strategy and rate-limit-aware final visibility check require separate operational validation before release. No collection or credential-policy change was made during this review.
-
-### Scheduled-refresh reconciliation, 9 December 2026
-
-Master advanced by one scheduled refresh commit (`1a6cf9d77012e6cb4c7e22d7fc8043802a927e0b`). Only the live snapshot and four generated live stills changed on master since the previous common ancestor. This reconciliation preserves the exact new master JSON blob `b7aca9df00390f1e8044a54134b2350ed64b0c41` (2,777 observed records, 43 repositories, captured `2026-12-09T11:30:33Z`), and regenerates the four live SVGs using the accessibility-enhanced review renderer (selected week 52, 115 observed records). Two pure-render evaluations matched exactly; the historical SVGs, renderer, accessibility changes and original PR #1 remain untouched. No new collection was performed. Native CI passed on merge head `d3c20e5cbb637bf782cc997e69d5d9eb1e4a4800` ([run #48376530387](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48376530387)); both Ubuntu and Windows succeeded. Recheck master freshness before integration; the remaining security, historical privacy and browser assurance gates are unchanged.
-
-### Collector security follow-up
-
-The reconciliation branch separates general-purpose search/listing credentials from explicit repository-read credentials, rejects redirects, validates owned repository paths and rechecks every represented or scanned repository for canonical identity and public visibility before returning a capture. Both workflow definitions explicitly supply their existing built-in repository-scoped token for the repository-read slot; permissions and schedules are unchanged. Local large captures may need a separately scoped credential. New mock regressions cover credential isolation, redirect rejection, visibility/identity changes, upstream search-only sources, malformed paths and rate-limit failure. Native CI and live operational validation remain pending on this change. No live capture, release or master update was performed. A visibility race cannot be eliminated atomically and the scope of a user-supplied credential cannot be independently verified. Historical fixture/history and browser assurance gates remain open.
-
-## Post-integration operations, 20 December 2026
-
-- Both PRs are merged. The final review head passed Ubuntu/Windows [CI #48378615901](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48378615901).
-- The first post-merge [refresh #48379939561](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/48379939561) passed. The 14 most recent scheduled refreshes were successful; the latest completed offline regression, collection, generation, all export checks and five-file publication.
-- [Refresh #49306320667](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/49306320667) failed with HTTP 403 during an anonymous historical-repository metadata check. No new snapshot or artwork was published. Later runs succeeded. The exact reason for the 403 is not established; fail-closed behaviour remains unchanged.
-- The current live snapshot was collected at 05:07:36 UTC and contains 3,229 observed records across 49 represented repositories. No new collection or generated-asset changes are needed for the browser follow-up.
-- On the follow-up branch, a Node 22/Chromium CDP browser job tests the actual preview DOM, accessibility tree, keyboard navigation, reduced motion, still download, local file input and 320/390px responsive layouts; screenshots are uploaded as short-lived CI evidence. Native Node 20/Python jobs remain unchanged. Mobile control constraints prevent intrinsic input widths from overflowing. Browser CI and manual screenshot/screen-reader acceptance remain pending; no claim of visual acceptance is made.
-- Local checkout was unavailable because GitHub DNS resolution failed. Repository refs and source were read via the connector; the new browser job must execute in GitHub Actions. Historical Git privacy review remains open, and no history rewrite, licence, profile or release change has been made.
-
-## Browser acceptance follow-up
-
-PR #3 passed [CI #50600837418](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50600837418), including native Chromium and screenshot upload, and was merged. Desktop evidence revealed potentially overlapping long repository labels; mobile evidence captured controls but did not fully show the factory. This follow-up bounds machine-label advances to 58 SVG units (adjacent centres are 67 units apart), preserves full repository identity in titles and metadata, expands mobile source/week controls, and captures separate controls and artwork views. Browser checks measure label boxes in both layouts. All 18 exports are regenerated from unchanged inputs. Fresh CI and screenshot acceptance remain required; manual screen-reader and historical Git privacy reviews are outstanding.
-
-## Post-merge accessibility and privacy checkpoint
-
-PR #4 passed [CI #50601642584](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50601642584) and [post-merge CI #50604408773](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50604408773). Desktop/mobile evidence confirmed improved dense-label spacing and mobile artwork visibility. Manual screen-reader acceptance remains unverified.
-
-A bounded snapshot-history audit inspected 58 master path-history snapshot references, the original PR #1 head and the frozen historical fixture (60 references). The original feature branch's path-history commits were contained in the master result. Every reviewed event had a GitHub source URL and a matching repository entry. Of 52 distinct repository identities, 49 are directly public, one is renamed and matched to its current public repository ID, one is now private, and one returns HTTP 404. This is not a complete all-file Git-history or secret scan and does not establish visibility at collection time. The current 3,229-record live snapshot contains neither exceptional identity. Older live snapshots contain the now-private identity, and the frozen fixture has two records for the unavailable identity. Only metadata and already-committed snapshots were inspected; no private repository content was fetched. Avoid introducing these identifiers in new public documentation. Frozen fixture changes and history remediation require a specific owner decision.
-
-The follow-up exposes all source-backed groups through native day-ledger disclosures. Browser tests compare the complete ledger with the fixed historical model, expand/collapse with Space/Enter and inspect the accessibility tree. Renderer, snapshots, generated artwork, collection and schedule are unchanged. Fresh CI is required.
-
-## Planned, deferred and retired
-
-| Status | Work |
-| --- | --- |
-| In review | Full ledger disclosure and browser accessibility tests; manual screen-reader acceptance remains outstanding. |
-| Owner decision | Snapshot-history review found one now-private and one unavailable identity. Confirm whether to redact historical public references or undertake history remediation. No history rewriting without explicit approval. |
-| Planned | Improve contributor onboarding, issue triage, accessibility evidence, error messages and release documentation. |
-| Deferred | Profile README integration, animated GIF output and first stable release. Revisit only after data accuracy and visual quality are accepted. |
-| Approval-gated | Licence selection, version/tag strategy, package publication, hosted preview, profile changes, visibility changes and new publication targets. |
-| Retired | Original pre-calendar Python artwork is preserved in `legacy/`; it is not the active renderer. Unrelated Activity Studio concepts remain separate. |
-
-## Status maintenance rules
-
-- Re-check the GitHub default branch, branch heads, PR merge state, recent commits and Actions checks before every substantial task.
-- Update this file when implementation or review status changes. Record the commit/branch and evidence, not an AI assertion.
-- Distinguish the default branch from open PRs. A green check on a PR SHA does not prove that the same code is on `master`.
-- Keep current snapshot timestamps and counts here, not duplicated across several handover documents.
+See [roadmap](ROADMAP.md) and [handover](AI_AGENT_HANDOVER.md). Review used live GitHub refs, source, historical PRs/commits and run records. Local worktree and native local execution unavailable through repository connector.
