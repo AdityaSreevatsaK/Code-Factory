@@ -32,7 +32,7 @@ The recovery safeguard was integrated through PR #2. The collector remains a par
 
 The collector may use historical public snapshots as **candidate repository names**, but a candidate must never gain access just because it was once public. A missing owned repository is checked through an **anonymous GitHub metadata request**, without `GITHUB_TOKEN`, and is scanned only if ownership and public visibility are verified on that fresh response. Deleted, renamed, private, ambiguous or inaccessible candidates are excluded. Unexpected public API errors fail closed. No earlier event records are copied forward merely to inflate the current total.
 
-Historical fixtures can become sensitive if a previously public repository later becomes private or disappears. Before a public release, audit *all historical examples and Git history* for names, URLs and source details that should no longer be published. Removing a file in a later commit does **not** erase it from Git history. Seek the owner's approval before any history rewrite.
+Historical fixtures can become sensitive if a previously public repository later becomes private or disappears. Before a broad public release, review historical examples and Git history for names, URLs and source details that should no longer be published. The bounded snapshot-history audit is documented in PROJECT_STATUS; it is not an all-file history or secret scan. Removing a file in a later commit does **not** erase it from Git history. Seek the owner's approval before any history rewrite.
 
 ### Visibility changes during collection
 
@@ -46,7 +46,7 @@ The renderer can display a validated `release` record, but the built-in collecto
 
 The public REST strategy is **not equivalent to GitHub's official contribution calendar**. Do not represent blanks as authenticated zeroes, PR merges as deployments, or observed event units as GitHub's contribution totals.
 
-The browser preview loads local JSON and imports a local ES module. Run it through a local HTTP server. Do not add a direct authenticated GitHub call, persistent cookies, user login or third-party telemetry without a documented threat model and consent.
+The browser preview loads local JSON and imports a local ES module. Local uploaded snapshots are not sent to a server; their schema/source labels alone do not prove the data is public. Users must not publish private snapshots or derived images. Run it through a local HTTP server. Do not add a direct authenticated GitHub call, persistent cookies, user login or third-party telemetry without a documented threat model and consent.
 
 A GitHub README image is a **static** SVG. Treat animated output as local-browser-only; no executable SVG is intended for README embedding.
 
@@ -54,7 +54,7 @@ A GitHub README image is a **static** SVG. Treat animated output as local-browse
 
 - Try malicious repo names, event IDs, Unicode controls, malformed timestamps and duplicate events.
 - Ensure filenames and the username CLI option reject traversal.
-- Confirm private repositories are never queried, even when a token has broad permissions.
+- Confirm general-purpose tokens are isolated, anonymous historical verification remains anonymous, and repository-specific credentials are public-read/narrowly scoped; reject private/ambiguous final metadata. Do not test with broad private-repository access.
 - Confirm API errors never overwrite existing known-good snapshots.
 - Review `git diff` for accidental `.env`, token values, private file names, shell histories or captured screenshots.
 - Check exported SVGs with the cross-platform verifier and XML parser tests.

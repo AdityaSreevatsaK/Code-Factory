@@ -14,7 +14,7 @@ Work related to the Code Factory renderer, public-only collector, static and ani
 4. Create a focused branch from current `master`; do not overwrite historical fixtures or gallery assets just to make tests pass.
 5. Add or update deterministic tests, including event source lineage and hostile-input cases where relevant.
 6. Run `npm test`, `python -m unittest discover -s tests -v`, `npm run verify:exports`, `npm run verify:live` and `npm run audit:coverage`. On Windows run `.\verify.ps1`.
-7. Regenerate SVGs **only if necessary** and provide before/after screenshots or links when changing visual details.
+7. For preview, layout or accessibility changes run the Node 22/Chromium integration documented in [DEVELOPMENT.md](docs/DEVELOPMENT.md), inspect actual screenshots and distinguish AX-tree tests from manual screen-reader acceptance. Regenerate SVGs **only if necessary**, preserve newest master snapshot and provide before/after evidence.
 8. Ensure new fixtures are synthetic or genuinely public with documented provenance. No private repo data, credentials or tokens.
 9. Write a PR that states intent, scope, exact test results, visual impacts, coverage caveats and any unverified checks.
 
@@ -32,4 +32,4 @@ Keep feedback specific, technical and respectful. Prefer evidence and reproducib
 
 ## Project ownership
 
-The owner decides licence, visibility, release tags, accepted contributions, merges and any change to their live GitHub profile. Agent-initiated work is welcome as scoped code changes but should not silently alter these release/publication decisions.
+The owner decides licence, visibility, release tags, accepted contributions, merges, historical-data/history remediation and changes to their live GitHub profile. Follow [OPERATIONS.md](docs/OPERATIONS.md) for publication and incident recovery. Agent-initiated work is welcome as scoped code changes but should not silently alter these release/publication decisions.

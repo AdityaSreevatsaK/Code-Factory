@@ -10,7 +10,7 @@ Code Factory has two independent pipelines:
 ```mermaid
 flowchart TD
   GitHub[Public GitHub REST endpoints] -->|optional refresh only| Collect[refresh-public-activity.mjs]
-  Collect -->|validated, atomic write| Snapshot[fixtures/username-public-activity.json]
+  Collect -->|validated, atomic write| Snapshot[Normalised local or live JSON]
   Demo[fixtures/demo-activity.json] --> Model[calendar-factory.mjs validation + calendarModel]
   Snapshot --> Model
   Model --> Week[selectedModel: selected week 0..52]
@@ -42,7 +42,7 @@ flowchart TD
 - `.github/workflows/generate-any-user.yml`: optional user-triggered workflow in a fork, storing output as a short-lived artefact with no commits or profile edits.
 - `.github/workflows/refresh-activity.yml`: public-only collection, validation and scoped publication every six hours.
 - `exports/`: the committed SVG deliverables. They are build outputs whose correctness is checked against the exact source renderer.
-- `tests/`: Node model, collector and Python XML integrity/legacy tests.
+- `tests/`: seven explicit Node suites, Python XML integrity/legacy tests and Node 22 CDP/Chromium browser integration with screenshot evidence.
 - `scripts/verify-exports.mjs`: validates exact committed image reproduction cross-platform.
 - `legacy/factory.py`: original pre-calendar Python design, kept separate for historical comparison.
 
@@ -73,7 +73,7 @@ It handles GitHub search limits, page boundaries, malformed responses and API fa
 
 ### Exclusions and coverage limits
 
-This public-REST strategy does **not** obtain GitHub's authoritative per-day contribution count. It generally misses commits only on feature branches, some external organisation/upstream work, restricted activity and private data. A PR open and merge are independent observed stages even when GitHub credits them differently. Document these omissions prominently.
+This public-REST strategy does **not** obtain GitHub's authoritative per-day contribution count. It generally misses commits only on feature branches, some external organisation/upstream work, restricted activity and private data. A PR open and merge are independent observed stages even when GitHub credits them differently. PR/issue search filters by creation date, so merges of PRs created before the search window may be missed. The collector defaults to a rolling 365-day start; the renderer uses a 53-week window and reports filtered records. Document these omissions prominently.
 
 ## Coverage reconciliation and adaptive activity
 
@@ -85,7 +85,7 @@ The calendar model stores `peakUnits` across all visible days. The renderer's `c
 
 ## Browser architecture
 
-`preview.html` is intentionally framework-free. It imports `calendar-factory.mjs`, fetches only **same-repository JSON fixtures or a user-selected local JSON file**, and embeds the freshly rendered SVG into the page. Users can switch between the dated account dataset and the synthetic demo, choose a week with chart clicks or keyboard, inspect a seven-day ledger, change layout/theme/motion and zoom horizontally on mobile.
+`preview.html` is intentionally framework-free. It imports `calendar-factory.mjs`, fetches only **same-repository JSON fixtures or a user-selected local JSON file**, and embeds the freshly rendered SVG into the page. Users can switch between scheduled live, frozen historical, synthetic demo and locally uploaded public snapshots. A request serial prevents stale asynchronous source responses from replacing the selected dataset. The inline SVG exposes group semantics and calendar buttons; standalone SVGs retain image semantics. Users select weeks by keyboard or click, change layout/theme/motion, zoom, inspect the ledger and download a still SVG via a local Blob. Master exposes four groups/day and overflow count; complete expandable groups are PR #5 review work until merged (see PROJECT_STATUS).
 
 Never require a live GitHub token in the browser. Launch through a local HTTP server, not `file://`.
 
@@ -101,8 +101,10 @@ Never require a live GitHub token in the browser. Launch through a local HTTP se
 
 ## Performance model and constraints
 
-Validation is bounded to at most 5,000 repositories and 10,000 event records per snapshot. Event `count` is an integer of 1..100,000. Rendering avoids one graphic machine per raw event and groups per day. The SVG dimensions are 1200 × 430, with an 180 KB per-file test budget (measured on output bytes) for detailed real-account artwork. Future optimisation must retain data integrity and a readable, recognisable calendar.
+Validation is bounded to at most 5,000 repositories and 10,000 event records per snapshot. Event `count` is an integer of 1..100,000. Rendering avoids one graphic machine per raw event and groups per day. The SVG dimensions are 1200 × 430, with an 180 KB per-file test budget (the Node verifiers check string length; inspect actual UTF-8 byte size separately where needed) for detailed real-account artwork. Future optimisation must retain data integrity and a readable, recognisable calendar.
 
 ## Compatibility and extensibility
 
 The v1 JSON contract is intentionally independent of any collector implementation. A future alternative source can produce a compatible snapshot, but its provenance and semantics must be explicitly documented. Do not couple UI state to API calls, do not change the contract silently, and do not move this code into another Activity Studio visualisation. First-party Node APIs and standalone SVG are the baseline; new runtime dependencies require a design justification and tests.
+
+For workflow permissions, credentials, publication and incident recovery, see [OPERATIONS.md](OPERATIONS.md). For durable history and rationale, see [AI_AGENT_HANDOVER.md](AI_AGENT_HANDOVER.md).

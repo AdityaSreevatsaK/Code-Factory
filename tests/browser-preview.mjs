@@ -136,7 +136,10 @@ try{
  const ledgerAX=await send("Accessibility.getFullAXTree");
  assert.ok(ledgerAX.nodes.some(n=>!n.ignored&&n.name?.value===disclosure.name),"Disclosure must have an accessible name");
  assert.ok(ledgerAX.nodes.some(n=>!n.ignored&&n.name?.value===disclosure.hidden),"Expanded group must be exposed");
- await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
+ // Native summary activation on Enter needs the printable keydown text in CDP.
+ await evaluate("document.querySelector('#events details.stage-overflow summary').focus()");
+ assert.equal(await evaluate("document.activeElement===document.querySelector('#events details.stage-overflow summary')"),true);
+ await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:"\r",unmodifiedText:"\r"});
  await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
  await until(()=>evaluate("!document.querySelector('#events details.stage-overflow').open"),"keyboard collapse");
  await select("dataset","demo");

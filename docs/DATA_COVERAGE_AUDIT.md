@@ -31,11 +31,11 @@ The other two missing historical records were public PR-opening events previousl
 
 The live image used fewer observed source records, making many active days appear less busy even though the historical snapshot held valid public evidence. A fresh snapshot can legitimately differ when the measurement window advances or repository visibility changes. The renderer must not silently fill missing events with invented values, and the collector must not access private repositories to resolve them.
 
-### Safeguards implemented on the proposed branch
+### Safeguards implemented (subsequently integrated via PR #2)
 
 1. The public collector accepts repository hints from the preceding snapshot and an optional frozen historical baseline.
 2. If the public-owner repository listing omits a known owned repository, the collector checks its GitHub repository metadata **without credentials**. Only an explicitly public repository owned by the requested username may then be scanned.
-3. An unavailable/private repository is excluded from the next snapshot. No private name or historical event is retained in the generated public output. Public API errors fail the refresh before publication.
+3. A missing historical hint that no longer passes anonymous verification is excluded. Unexpected API errors abort publication. Subsequent PR #2 security work added final visibility/identity checks for represented/scanned repositories and credential isolation; a source changing visibility during collection invalidates the capture.
 4. The refresh workflow passes the frozen historical snapshot as a baseline, alongside the prior live snapshot. The baseline is **not** copied into new output; it is merely a list of candidates requiring independent public verification.
 5. The offline `npm run audit:coverage` command reconciles old/new event IDs and highlights omitted repository scans for investigation.
 6. Automated tests cover an omitted-but-still-public repository, an unavailable/private repository, a public metadata API failure, and deterministic ordering and data lineage.
@@ -59,4 +59,4 @@ npm run verify:exports
 npm run verify:live
 ```
 
-On the proposed branch, expect the four live SVG assets and fourteen historical assets to change due to the separate, intentionally improved adaptive heatmap renderer. Keep the repository changes in a reviewable pull request, without modifying any unrelated GitHub projects or the owner's profile.
+This is a dated audit, not a statement of present snapshot size or branch status. The adaptive heatmap artwork and safeguards were subsequently integrated in PR #2; later label/preview work was integrated in PRs #3 and #4. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for current counts and [OPERATIONS.md](OPERATIONS.md) for recovery. The original repository identity in this dated report was later verified as a public rename. Do not infer old visibility from today's metadata.

@@ -4,6 +4,7 @@
 
 - **Node.js 20+**, no third-party Node dependencies. `package.json` defines scripts only.
 - **Python 3.11+**, standard library only, for legacy rendering and committed SVG XML checks.
+- **Node.js 22 + installed Chromium/Google Chrome** for optional local browser integration; CI runs it as a separate job, not part of npm test or verify.ps1.
 - **Windows PowerShell** is the primary contributor workflow. CI also verifies Windows and Ubuntu.
 - Rendering, preview, tests and read-only CI work offline. The separately authorised six-hour GitHub Actions refresh collects public data over the network.
 
@@ -17,6 +18,7 @@ python --version
 npm test
 python -m unittest discover -s tests -v
 npm run verify:exports
+npm run verify:live
 ```
 
 Do not assume native tests passed merely because the earlier migration's isolated JavaScript harness passed. Always check the current GitHub Actions results and local exit codes. No `npm install` is required.
@@ -91,13 +93,13 @@ npm run verify:exports
 
 `npm run verify:live` checks the four automatically refreshed profile SVGs against `data/live-public-activity.json`.
 
-`npm run verify:exports`: checks all **14 historical** committed SVGs against freshly generated in-memory renderer output, normalises only line endings, verifies size and absence of executable SVG content, and fails on stale art.
+`npm run verify:exports`: checks all **14 historical** committed SVGs against freshly generated in-memory renderer output, normalises only line endings, checks string-length budget and disallowed script/foreignObject markup, and fails on stale art.
 
 `.\verify.ps1`: runs the complete `npm test` Node suite, Python tests and exporter CLI in temporary directories to compare all 18 files. It uses the same Node test entry point as CI. `-Regenerate` rewrites all derived images intentionally. If a fixture or renderer changes, update the corresponding assets, verify differences and never commit a partially generated gallery.
 
 ## CI
 
-The GitHub Actions workflow `.github/workflows/ci.yml` runs on pushes to `master`, pull requests and manual dispatch, on Ubuntu and Windows with Node 20 and Python 3.11. It requests **contents: read** only and does not collect live GitHub data, install npm dependencies, spend on APIs, or require a secret. The separately approved `.github/workflows/refresh-activity.yml` runs every six hours, scoped to the public account and five generated paths. CI remains read-only and offline.
+The [CI workflow](../.github/workflows/ci.yml) runs on master pushes, PRs and manual dispatch: Ubuntu/Windows Node 20 + Python 3.11 plus separate Ubuntu Node 22/Chromium. It has contents: read only; tests use committed inputs/mocks and local HTTP, not live GitHub API calls. See [OPERATIONS.md](OPERATIONS.md) for workflow inventory, credentials, permissions, schedule and incident recovery.
 
 ## State-aware development bootstrap
 
@@ -119,9 +121,9 @@ Use `docs/PROJECT_STATUS.md` as a dated starting point, then verify every releva
 ## Troubleshooting
 
 - **ES modules or JSON fetch fail in browser:** start a local HTTP server at repository root; ensure `preview.html` paths reference `fixtures/`.
-- **SVGs appear stale:** run `npm run verify:exports`; then regenerate deliberately with `.\verify.ps1 -Regenerate` or `node calendar-factory.mjs` and inspect Git diff.
+- **SVGs appear stale:** run both export verifiers. For all 18 use `.\verify.ps1 -Regenerate` on Windows; `node calendar-factory.mjs` alone generates only the eight primary demo variants. For live-only regeneration use `npm run render:live`. Inspect the diff and never replace snapshots simply to pass a check.
 - **Windows CRLF mismatch:** committed SVGs use LF via `.gitattributes`, and verifiers normalise CRLF/LF only.
-- **GitHub API 403/429:** check public API rate limit, optional local token and resume later; **do not** substitute fake data.
+- **GitHub API 403/429:** see [operations](OPERATIONS.md). Do not authenticate around anonymous historical metadata checks, substitute invented data or overwrite last-good output.
 - **API 1,000 result cap:** narrow `--since` or implement tested date-window pagination that preserves all events; never truncate silently.
 - **Current week shows incomplete activity:** future days after snapshot are explicitly future, not proven inactivity.
 - **No generated private user image:** collector rejects private data by design. Do not work around this constraint.
@@ -143,4 +145,4 @@ Run `node scripts/create-factory.mjs --username LOGIN --output output/LOGIN`, or
 
 The CI Chromium job uses Node.js 22 and the runner's installed Google Chrome, with no npm dependencies or live GitHub requests. Run locally with Node 22 and Chrome installed: set `CHROME_BIN` to the browser executable (or leave the default `google-chrome`), then run `node tests/browser-preview.mjs`. Evidence defaults to ignored `output/browser-evidence/`. The job checks keyboard interaction, accessibility-tree exposure, local imports/downloads, reduced motion and fit/detail zoom at 320 and 390px; CI uploads screenshots for manual review. Automated accessibility-tree checks do not substitute for screen-reader acceptance.
 
-The follow-up browser regression compares all ledger groups with the fixed historical model and verifies Space/Enter disclosure controls and expanded accessibility-tree exposure. This does not replace manual screen-reader testing.
+PR #5 adds a fixed historical-week regression comparing every ledger group with source model, native Space/Enter disclosure activation and expanded accessibility-tree exposure. Check exact-head CI before calling it verified. This does not replace manual screen-reader testing.

@@ -38,7 +38,7 @@ Colour is supplemental: source event type also appears in text/shape and machine
 - A Friday `pr_opened` on `owner/b`, count 1, powers only Friday's assembly machine.
 - No observed event on Wednesday means an idle Wednesday lane, irrespective of whether the user's GitHub profile has unobserved private contributions.
 - Two commit records for the same repository/day/stage combine in one machine, with the correct record count and summed units.
-- More than two distinct machine groups on one day show two representative groups and a truthful overflow count; the heatmap and ledger retain all groups. Do not imply the hidden work did not occur.
+- More than two distinct groups show the two highest-unit groups and a truthful overflow count. All groups remain in the model/heatmap. The complete nonvisual ledger is an accessibility requirement: master shows four groups plus overflow; the PR #5 review adds native disclosures for every additional group. See PROJECT_STATUS before claiming it shipped.
 
 The dated real showcase contains significantly denser activity than the synthetic fixture. New design work must be judged against **both**, especially for overlapping labels, low/high intensity discrimination and overflow.
 
@@ -59,8 +59,8 @@ The factory now has five stage-specific original machinery details: forge vents,
 - The selected week is represented by one focusable calendar group, with `role="button"` and `aria-pressed` state.
 - Keyboard: Enter/Space select; Left/Right move by week; Home/End jump to endpoints.
 - HTML controls: source selector, layout, theme, motion, week, zoom, Previous, Next and Replay; each control must actually update the output.
-- Keep an accessible day-by-day event ledger as a nonvisual explanation of why a lane runs.
-- Every standalone SVG needs a meaningful `<title>` and `<desc>`. Machine and cargo titles should retain source identity and counts.
+- Keep a nonvisual day ledger with full canonical repository names, event-stage labels, record counts and units; all omitted groups must be reachable through native keyboard-operable disclosures. Verify actual keyboard and AX-tree state; manual screen-reader acceptance is separate.
+- Every standalone SVG needs a meaningful `<title>` and `<desc>`. Machine/cargo titles retain full source identity and counts. Adjacent machine centres are 67 SVG units apart; label advance is bounded to 58 units with ellipsis as needed. Test real bounding boxes in both layouts, not only character count.
 - Honour `prefers-reduced-motion`. The **still** image must fully communicate the factory without animation.
 - Animated parcels must be tied to recorded events and fade at loop boundaries, not teleport visibly.
 

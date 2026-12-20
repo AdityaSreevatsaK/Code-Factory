@@ -36,7 +36,7 @@ Added `AGENTS.md`, `docs/AI_AGENT_HANDOVER.md`, architecture, design, contract, 
 
 The synthetic fixture is unchanged. The public account snapshot remains the dated, previously observed **1,219-record** capture, not an authoritative GitHub contribution count. No private data or GitHub tokens were migrated. The personal artwork remains static for README rendering and the optional animated variants remain local-browser resources.
 
-## Validation checkpoints
+## Historical validation checklist (at migration)
 
 - Verify the source and destination SVG asset hashes match where no artwork changes were intended.
 - Run native `npm test` and Python `unittest` after updating relative paths.
@@ -46,3 +46,5 @@ The synthetic fixture is unchanged. The public account snapshot remains the date
 - [x] The original draft PR #5 was closed **without merging** on 18 November 2026, with a comment linking to this repository and the migration baseline. The original source branch remains intact.
 
 **Source history note:** This is a clean standalone repository history with an explicit trace to the original SHA/PR. Git commit ancestry was not automatically transplanted across repositories. The source branch preserves the earlier development history.
+
+This record describes the November migration, not current verification or the later export count. The active repository now has separate live stills and native browser CI; consult [PROJECT_STATUS.md](PROJECT_STATUS.md) for current evidence and [AI_AGENT_HANDOVER.md](AI_AGENT_HANDOVER.md) for subsequent milestones.

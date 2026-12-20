@@ -47,13 +47,13 @@ This example is illustrative; it is **not** a GitHub official contributions reco
 | `repositories[].full_name` | Canonical `owner/name`, unique, non-empty, up to 240 chars. Never group by short name alone |
 | `repositories[].name` | Optional display name, defaults to segment after slash |
 | `activity` | Array of at most 10,000 event records, referencing known repository `full_name` |
-| `activity[].id` | Unique logical source ID (up to 240 chars). Identical duplicate records deduplicate, conflicting IDs raise an error |
+| `activity[].id` | Unique logical source ID (up to 240 chars). Duplicate records with identical normalised id, kind, repo, count and UTC instant deduplicate; conflicting normalised IDs raise an error |
 | `activity[].kind` | One of `commit`, `pr_opened`, `pr_merged`, `issue_opened`, `release` |
 | `activity[].occurred_at` | Strict UTC timestamp, like `generated_at` |
 | `activity[].count` | Safe integer 1..100,000; activity **units** from source, not universally GitHub contributions |
 | `activity[].repo_full_name` | Must exist in `repositories`; do not infer ownership |
-| `activity[].url` | Source provenance URL, optional to the renderer but required by the public collector's own output |
-| `coverage`, `provenance` | Optional source notes; recommended for incomplete GitHub captures. No tokens or private metadata |
+| `activity[].url` | Source provenance URL, optional to renderer; live generator requires each event URL to start with https://github.com/ |
+| `coverage`, `provenance` | Optional to renderer; live generation requires coverage.kind = public-observed-activity. No tokens or private metadata |
 
 ## Event and UI semantics
 
@@ -73,7 +73,7 @@ Week 0 begins on a Sunday approximately 52 weeks before the snapshot-generated c
 
 `validSnapshot` rejects invalid sources, dates, types, counts, unknown repository references, conflicting duplicate IDs, XML-illegal control characters, malformed or unpaired Unicode and dangerous directional overrides. Rendered text is XML escaped. Keep validation in the renderer even if a collector already validates its upstream API responses.
 
-Do not store an access token in `user`, `provenance`, `coverage`, `repositories` or `activity`. Never interpret a public source as evidence of zero private contributions.
+Do not store an access token in `user`, `provenance`, `coverage`, `repositories` or `activity`. Never interpret a public source as evidence of zero private contributions. `source: github`, a GitHub-looking URL and schema validation do not independently attest public visibility; the offline bundle/preview trust caller-supplied provenance. Live collection performs separate metadata checks. Renderer repository names are validated structurally, not looked up against GitHub.
 
 ## Source fixture rules
 

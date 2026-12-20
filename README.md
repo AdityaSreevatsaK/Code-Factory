@@ -109,7 +109,7 @@ npm run verify:live
 python -m http.server 8000
 ```
 
-Visit **http://localhost:8000/preview.html**. Never open the preview using a `file://` URL; ES modules and fixture fetches need an HTTP server. You can select weeks by clicking the calendar, by keyboard, or with the week dropdown. Two themes, two art styles, mobile detail zoom and optional local-browser animation are available. The day-by-day ledger exposes every repository/stage group, including groups omitted from the artwork, through expandable disclosures.
+Visit **http://localhost:8000/preview.html**. Never open the preview using a `file://` URL; ES modules and fixture fetches need an HTTP server. You can select weeks by clicking the calendar, by keyboard, or with the week dropdown. Two themes, two art styles, mobile detail zoom and optional local-browser animation are available. The day-by-day ledger describes observed repository stages, including overflow. The complete expandable ledger is part of PR #5; see [project status](docs/PROJECT_STATUS.md) to distinguish review-branch functionality from shipped code.
 
 ### Generate a public snapshot
 
@@ -152,7 +152,8 @@ The script runs Node and Python tests, verifies all **18** committed SVGs: fourt
 | `scripts/audit-coverage.mjs` | Offline public snapshot comparison |
 | `docs/` | Architecture, design, contract, development, handover, metadata and roadmap |
 | `AGENTS.md` | **Start here for AI coding agents**, then follow `docs/AI_AGENT_HANDOVER.md` |
-| `.github/workflows/ci.yml` | Offline deterministic CI, no paid APIs or network-dependent tests |
+| `.github/workflows/ci.yml` | Offline Node/Python and real Chromium preview CI, no paid APIs or live-data collection |
+| `tests/browser-preview.mjs` | Native Chromium keyboard, AX-tree, layout and screenshot verification (Node 22) |
 
 ## Data principles
 
@@ -166,7 +167,7 @@ The script runs Node and Python tests, verifies all **18** committed SVGs: fourt
 
 ## Documentation
 
-Start with the [live project status](docs/PROJECT_STATUS.md) for default-branch versus review-branch implementation state. Read [Architecture](docs/ARCHITECTURE.md), [Data contract](docs/DATA_CONTRACT.md), [Design specification](docs/DESIGN_SPEC.md), [Development and testing](docs/DEVELOPMENT.md), [Security](SECURITY.md), [Contribution guide](CONTRIBUTING.md) and the [AI agent handover](docs/AI_AGENT_HANDOVER.md).
+Start with the [live project status](docs/PROJECT_STATUS.md) for default-branch versus review-branch implementation state. Read [Architecture](docs/ARCHITECTURE.md), [Data contract](docs/DATA_CONTRACT.md), [Design specification](docs/DESIGN_SPEC.md), [Development and testing](docs/DEVELOPMENT.md), [Operations and troubleshooting](docs/OPERATIONS.md), [Security](SECURITY.md), [Contribution guide](CONTRIBUTING.md) and the [AI agent handover](docs/AI_AGENT_HANDOVER.md).
 
 **Project status:** active experimental prototype, not yet a released library or officially verified GitHub-contributions replacement. Public repository visibility does not itself grant a licence to reuse the code. A source licence will be chosen before inviting third-party code contributions or publishing a stable release. No automated modification of anyone's GitHub profile is performed.
 
