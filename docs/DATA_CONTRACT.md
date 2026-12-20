@@ -63,7 +63,7 @@ This example is illustrative; it is **not** a GitHub official contributions reco
 - `issue_opened`: inspection lens. Issue creation does not prove a defect.
 - `release`: dispatch crane. Only actual recorded release events may trigger it. The current built-in GitHub collector does not harvest releases; this kind is available to snapshots produced by another explicitly documented source.
 
-A day may contain several records; `dayMachines` combines identical repository + kind combinations into one station, totalling their recorded units. It draws no more than two distinct stations per day; the remainder is disclosed in the artwork and complete in the data model.
+A day may contain several records; `dayMachines` combines identical repository + kind combinations into one station, totalling their recorded units. The renderer draws no more than two distinct stations per day; the remainder is disclosed in the artwork and complete in the data model. Display abbreviations and bounded SVG text advances must never change canonical identity, source IDs or units. The current preview ledger samples four groups per day; complete disclosure is review-only until verified on master.
 
 ## Time and filtering
 

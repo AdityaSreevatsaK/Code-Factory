@@ -14,9 +14,10 @@ Work related to the Code Factory renderer, public-only collector, static and ani
 4. Create a focused branch from current `master`; do not overwrite historical fixtures or gallery assets just to make tests pass.
 5. Add or update deterministic tests, including event source lineage and hostile-input cases where relevant.
 6. Run `npm test`, `python -m unittest discover -s tests -v`, `npm run verify:exports`, `npm run verify:live` and `npm run audit:coverage`. On Windows run `.\verify.ps1`.
-7. Regenerate SVGs **only if necessary** and provide before/after screenshots or links when changing visual details.
-8. Ensure new fixtures are synthetic or genuinely public with documented provenance. No private repo data, credentials or tokens.
-9. Write a PR that states intent, scope, exact test results, visual impacts, coverage caveats and any unverified checks.
+7. For browser or artwork changes run `node tests/browser-preview.mjs` with Node 22 and installed Chromium (`CHROME_BIN`); inspect CI screenshot evidence. Automated accessibility-tree checks are not manual screen-reader acceptance.
+8. Regenerate SVGs **only if necessary** and provide before/after screenshots or links when changing visual details.
+9. Ensure new fixtures are synthetic or genuinely public with documented provenance. No private repo data, credentials or tokens.
+10. Write a PR that states intent, scope, exact test results, visual impacts, coverage caveats and any unverified checks.
 
 To verify generic use locally, try `node scripts/create-factory.mjs --snapshot fixtures/adityasreevatsak-public-activity.json --output output/test`. Never commit a generated person's activity snapshot without confirming public provenance and their consent where appropriate. The manual workflow only uploads temporary artefacts, not Git commits.
 
