@@ -67,6 +67,14 @@ function calendarIntensity(units,peak){
   return Math.max(1,Math.min(5,1+Math.floor(4*Math.log(units)/Math.log(peak))));
 }
 
+// Two adjacent machines are 67 SVG units apart. Bound the actual glyph
+// advance to 58 units independently of platform font metrics. Full identity
+// is still present in the machine tooltip, source metadata and preview ledger.
+function machineLabel(x,y,name,p){
+  const label=truncated(name,12),width=Math.min(58,Math.max(6,[...label].length*6));
+  return txt(x,y,label,10,p.ink,`class="machine-label" font-weight="700" text-anchor="middle" textLength="${width}" lengthAdjust="spacingAndGlyphs"`);
+}
+
 function machineArt(x,y,kind,repoName,count,p,style,records=1,fullName=repoName){const col=TYPES[kind].colour,o=[];const c=(dx,dy,w,hh,f,r=0,extra="")=>rect(x+dx,y+dy,w,hh,f,r,extra);const l=(dx,dy,ex,ey,f,sw=2,extra="")=>line(x+dx,y+dy,x+ex,y+ey,f,sw,extra);
 if(style==="isometric"){o.push(pathShape(`M${x-33} ${y+24}l29 -13 36 15 -30 15z`,p.shadow,'opacity=".45"'));o.push(pathShape(`M${x-27} ${y+11}l22 -9 31 12 -22 10z`,p.metal2));o.push(pathShape(`M${x-27} ${y+11}l31 13v13l-31 -13z`,p.metal));o.push(pathShape(`M${x+4} ${y+24}l22 -10v13l-22 10z`,p.shadow));o.push(pathShape(`M${x-19} ${y+19}l13 5v7l-13 -5z`,col));o.push(pathShape(`M${x-4} ${y+26}l5 2v4l-5 -2z`,p.accent));}else{o.push(c(-29,9,57,26,p.shadow,1));o.push(c(-27,11,53,22,p.metal,1));o.push(c(-22,16,18,13,p.panel2,1));o.push(c(-20,18,14,9,col));o.push(c(1,16,18,5,col));o.push(c(2,24,5,5,p.shadow));o.push(c(11,24,5,5,p.shadow));} 
 if(kind==="commit"){o.push(c(-18,-1,20,10,p.shadow,2));o.push(c(-14,1,12,6,col,1));o.push(c(4,-4,8,15,p.metal2,1));o.push(c(3,-6,11,3,p.accent));o.push(l(9,-8,12,-13,col,1));o.push(l(2,-10,3,-16,col,1));}
@@ -76,7 +84,7 @@ if(kind==="issue_opened"){o.push(`<circle cx="${x+1}" cy="${y-8}" r="10" stroke=
 if(kind==="release"){o.push(c(-15,-6,5,18,p.metal2));o.push(l(-13,-5,14,-5,col,4));o.push(l(14,-5,14,8,p.metal2,2));o.push(c(7,8,15,12,col,1));o.push(c(11,8,4,12,p.accent));}
 for(let i=0;i<5;i++)o.push(c(-17+i*8,-18,5,3,i<level(count)?col:p.empty,1));
 o.push(`<title>${h(`${fullName} · ${kind} · ${records} record${records===1?"":"s"} · ${count} recorded unit${count===1?"":"s"}`)}</title>`);
-return `<g class="machine ${style}" ${style==="pixel"?'shape-rendering="crispEdges"':""}><g class="machine-part">${o.join("")}</g>${txt(x,y+48,truncated(repoName,12),10,p.ink,'font-weight="700" text-anchor="middle"')}${txt(x,y-21,`×${count}`,9,p.ink,'font-weight="800" text-anchor="middle"')}</g>`;
+return `<g class="machine ${style}" ${style==="pixel"?'shape-rendering="crispEdges"':""}><g class="machine-part">${o.join("")}</g>${machineLabel(x,y+48,repoName,p)}${txt(x,y-21,`×${count}`,9,p.ink,'font-weight="800" text-anchor="middle"')}</g>`;
 }
 
 function render(input,{layout="isometric",theme="dark",animated=false,selectedWeek}={}){if(!["isometric","pixel"].includes(layout)||!Object.prototype.hasOwnProperty.call(PALETTE,theme)||typeof animated!=="boolean")throw Error("invalid render options");const m=selectedModel(input,selectedWeek),p=PALETTE[theme],w=m.week,v=[],W=1200,H=430,source=m.source==="demo"?"SYNTHETIC DEMO":"PUBLIC GITHUB SNAPSHOT",x0=154,pitch=18.4,cy=118,dy=12.2,cell=11.3,dayNames=["SUN","MON","TUE","WED","THU","FRI","SAT"];
@@ -100,7 +108,7 @@ const laneWidth=158, spacing=2, laneStart=41;for(let dayIndex=0;dayIndex<7;dayIn
 const laneLevel=calendarIntensity(d.units,m.peakUnits);
 v.push(`<g data-load-date="${d.date}" data-load-level="${laneLevel}"><title>${d.date}: ${d.units} observed units, yearly peak ${m.peakUnits}</title>`);
 for(let q=0;q<5;q++)v.push(rect(x+6,345-q*8,4,6,q<laneLevel?p.grid[q+1]:p.empty,1));
-v.push(`</g>`);v.push(line(c,279,c,292,d.units?p.accent:p.line,2,d.units?'stroke-dasharray="3 3"':""));if(d.units){const grouped=dayMachines(d),visible=grouped.slice(0,2),xs=visible.length===1?[c]:[x+43,x+110];for(let k=0;k<visible.length;k++){const e=visible[k],repo=m.repos.get(e.repo),duplicates=[...m.activeRepos].filter(other=>m.repos.get(other).name===repo.name).sort(),name=duplicates.length>1?`${truncated(repo.name,8)} #${duplicates.indexOf(e.repo)+1}`:repo.name;v.push(`<g class="active" data-repo="${h(e.repo)}" data-kind="${e.kind}" data-records="${e.records}" data-units="${e.count}">`+machineArt(xs[k],312,e.kind,name,e.count,p,layout,e.records,e.repo)+`</g>`);}if(grouped.length>2){const hidden=grouped.slice(2),hiddenRecords=hidden.reduce((n,g)=>n+g.records,0);v.push(txt(c,368,`+${hiddenRecords} more records (${hidden.length} stages)`,9,p.ink,'text-anchor="middle" font-weight="700"'));}else v.push(txt(c,368,grouped.map(e=>TYPES[e.kind].name).join(" · "),9,p.muted,'text-anchor="middle"'));}else{v.push(rect(c-21,304,42,28,p.panel2,4,`stroke="${p.line}" stroke-dasharray="3 3"`));v.push(line(c-12,319,c+12,319,p.line2,2));v.push(txt(c,351,d.future?"NOT YET RECORDED":"IDLE LANE",10,p.muted,'text-anchor="middle" font-weight="700"'));}v.push(`</g>`);}
+v.push(`</g>`);v.push(line(c,279,c,292,d.units?p.accent:p.line,2,d.units?'stroke-dasharray="3 3"':""));if(d.units){const grouped=dayMachines(d),visible=grouped.slice(0,2),xs=visible.length===1?[c]:[x+43,x+110];for(let k=0;k<visible.length;k++){const e=visible[k],repo=m.repos.get(e.repo),duplicates=[...m.activeRepos].filter(other=>m.repos.get(other).name===repo.name).sort(),name=duplicates.length>1?`${truncated(repo.name,Math.max(1,11-String(duplicates.indexOf(e.repo)+1).length-2))} #${duplicates.indexOf(e.repo)+1}`:repo.name;v.push(`<g class="active" data-repo="${h(e.repo)}" data-kind="${e.kind}" data-records="${e.records}" data-units="${e.count}">`+machineArt(xs[k],312,e.kind,name,e.count,p,layout,e.records,e.repo)+`</g>`);}if(grouped.length>2){const hidden=grouped.slice(2),hiddenRecords=hidden.reduce((n,g)=>n+g.records,0);v.push(txt(c,368,`+${hiddenRecords} more records (${hidden.length} stages)`,9,p.ink,'text-anchor="middle" font-weight="700"'));}else v.push(txt(c,368,grouped.map(e=>TYPES[e.kind].name).join(" · "),9,p.muted,'text-anchor="middle"'));}else{v.push(rect(c-21,304,42,28,p.panel2,4,`stroke="${p.line}" stroke-dasharray="3 3"`));v.push(line(c-12,319,c+12,319,p.line2,2));v.push(txt(c,351,d.future?"NOT YET RECORDED":"IDLE LANE",10,p.muted,'text-anchor="middle" font-weight="700"'));}v.push(`</g>`);}
 v.push(line(47,378,1155,378,p.line2,4,'stroke-linecap="round"'));
 for(let i=0;i<7;i++){
   const day=w.days[i],cx=laneStart+i*(laneWidth+spacing)+laneWidth/2;

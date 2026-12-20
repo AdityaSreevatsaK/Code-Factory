@@ -362,3 +362,17 @@ test("light-theme text and selection contrast meet 4.5:1 on the rendered backgro
  for(const foreground of [muted,accent])for(const surface of [background,panel])assert.ok(contrast(foreground,surface)>=4.5,foreground+" on "+surface);
  assert.match(svg,/role="img" aria-labelledby=/,"standalone export retains image semantics");
 });
+
+
+test("dense machine labels are bounded without losing source identity",()=>{
+ const data=clone(fixture);
+ data.repositories.find(r=>r.full_name==="sample-dev/harbour").name="WWWWWWWWWWWWWWWWWWWW";
+ for(const layout of ["isometric","pixel"]){
+  const svg=render(data,{layout,selectedWeek:51});
+  const widths=[...svg.matchAll(/class="machine-label"[^>]*textLength="(\d+)" lengthAdjust="spacingAndGlyphs"/g)].map(m=>Number(m[1]));
+  assert.ok(widths.length>0);
+  assert.ok(widths.every(w=>w>0&&w<=58));
+  assert.match(svg,/WWWWWWWWWWW…/);
+  assert.match(svg,/sample-dev\/harbour/);
+ }
+});

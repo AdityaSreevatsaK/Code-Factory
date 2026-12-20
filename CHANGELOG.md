@@ -2,7 +2,12 @@
 
 All significant Code Factory milestones are documented here. No release version or Git tag has been published.
 
-## Under review | Browser assurance and operational-state reconciliation, 20 December 2026
+## Under review | Dense-label and mobile evidence follow-up
+
+- Bound machine label advances within adjacent station slots without losing source identity; regenerate all 18 exports from unchanged inputs.
+- Expand narrow-screen controls; measure real label boxes and capture separate mobile control and artwork screenshots.
+
+## Integrated via PR #3 | Browser assurance and operational-state reconciliation, 20 December 2026
 
 - Add dependency-free Chromium integration checks and short-lived screenshot evidence to CI; constrain mobile control widths.
 - Reconcile documentation against merged PRs and successful post-integration production refreshes; retain fail-closed behaviour after the isolated 403.
