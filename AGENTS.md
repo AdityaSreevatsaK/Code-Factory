@@ -161,6 +161,12 @@ Do not mark a PR-only feature as shipped on `master`. Do not mark a task complet
 
 Current priorities and release gates are in `docs/PROJECT_STATUS.md` and `docs/ROADMAP.md`. Use the most recent verified checkpoint in `docs/AI_AGENT_HANDOVER.md` when the status file is being updated in another PR. Manual assistive-technology acceptance, historical privacy remediation decisions and a licence decision remain important. Profile integration, GIF output and the first release are deferred until the data and visual work is accepted.
 
+## GitHub Actions housekeeping and cost control
+
+Read [the Actions housekeeping runbook](docs/ACTIONS_HOUSEKEEPING.md) before changing workflows or handling storage incidents. Maintain zero-cost operation: no paid runners, storage, services or increased budgets. Inspect enabled and historical workflows, paginated run/artefact/cache inventory, actual consumers, retention, CI triggers and concurrency at each material workflow change and periodically during maintenance. Prefer logs over uploads; use one day for routine visual-review evidence, seven days for useful failure diagnostics and requested generated deliverables, longer only with documented owner-approved need. Do not add redundant dependency caching. Keep the core tests, read-only CI, canonical non-cancelling publication and manual generation intact. Preserve exact-head validation, necessary recovery/rollback evidence, active PR evidence and incident history.
+
+Delete only confirmed expired, superseded or redundant data after verifying exact IDs and relevance; never indiscriminately delete runs, unique deliverables, active evidence, branches or Git history. Use normal repository-scoped permissions; if deletion access is absent, report it or use a reviewed, explicitly authorised one-time scoped maintenance job, never a permanent broad privilege. Re-read inventory after cleanup, record observed bytes removed (not account billing), deletion IDs and remaining items, remove temporary workflow source before integration, and synchronise material results privately with the Control Centre. Optional diagnostic upload failures do not make successful tests fail or constitute proof of visual acceptance; never suppress a failing validation or mandatory deliverable upload.
+
 ## 8. Completion checklist
 
 - [ ] Correct repository, branch, HEAD, worktree and PR state inspected

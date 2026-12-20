@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -32,6 +34,6 @@ jobs:
           name: code-factory-generated
           path: generated/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7
 
 # Manual, public-only, no push, no private data collection or profile edits.
