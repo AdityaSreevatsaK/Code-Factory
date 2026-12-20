@@ -5,6 +5,11 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+    inputs:
+      screenshots:
+        description: 'Retain successful browser screenshots for review (one day)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -17,25 +22,32 @@ jobs:
   offline-verification:
     name: ${{ matrix.os }} / Node 20 / Python 3.11
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      # Windows verify.ps1 runs Node, Python, and live verification itself.
       - name: Node regression tests
+        if: runner.os != 'Windows'
         run: npm test
       - name: Python legacy and SVG integrity tests
+        if: runner.os != 'Windows'
         run: python -m unittest discover -s tests -v
       - name: Reproduce fourteen historical SVGs
         run: npm run verify:exports
       - name: Verify four current live SVGs
+        if: runner.os != 'Windows'
         run: npm run verify:live
       - name: Exercise native PowerShell verifier
         if: runner.os == 'Windows'
@@ -48,18 +60,46 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Determine whether PR changes visual inputs
+        id: evidence
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # PR checkout is the synthetic merge commit; first parent is its base.
+          # On unusual checkout history, retain evidence rather than silently omit it.
+          if ! changed=$(git diff --name-only HEAD^1 HEAD); then
+            echo 'capture=true' >> "$GITHUB_OUTPUT"
+          elif grep -Eq '^(preview\.html|calendar-factory\.mjs|factory-finish\.mjs|tests/browser-preview\.mjs|\.github/workflows/ci\.yml|fixtures/|data/|exports/)' <<< "$changed"; then
+            echo 'capture=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'capture=false' >> "$GITHUB_OUTPUT"
+          fi
       - name: Run offline browser integration
         env:
           CHROME_BIN: google-chrome
         run: node tests/browser-preview.mjs "${{ runner.temp }}/code-factory-browser"
-      - name: Upload screenshot evidence
-        if: always()
+      - name: Upload visual-review evidence
+        if: success() && (steps.evidence.outputs.capture == 'true' || (github.event_name == 'workflow_dispatch' && inputs.screenshots))
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: code-factory-browser-evidence
+          path: ${{ runner.temp }}/code-factory-browser/
+          if-no-files-found: ignore
+          retention-days: 1
+      - name: Upload browser failure diagnostics
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: code-factory-browser-diagnostics
           path: ${{ runner.temp }}/code-factory-browser/
           if-no-files-found: ignore
           retention-days: 7
