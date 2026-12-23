@@ -48,7 +48,7 @@ The public REST strategy is **not equivalent to GitHub's official contribution c
 
 The browser preview loads local JSON and imports a local ES module. Run it through a local HTTP server. Do not add a direct authenticated GitHub call, persistent cookies, user login or third-party telemetry without a documented threat model and consent.
 
-A GitHub README image is a **static** SVG. Treat animated output as local-browser-only; no executable SVG is intended for README embedding.
+README images are still or CSS-animated SVGs. No executable SVG is intended for README embedding: no scripts, `foreignObject` or external references.
 
 ## Mandatory checks before accepting public inputs
 

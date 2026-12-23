@@ -46,7 +46,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Reproduce fourteen historical SVGs
         run: npm run verify:exports
-      - name: Verify four current live SVGs
+      - name: Verify eight current live SVGs
         if: runner.os != 'Windows'
         run: npm run verify:live
       - name: Exercise native PowerShell verifier

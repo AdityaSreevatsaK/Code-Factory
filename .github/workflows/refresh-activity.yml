@@ -53,7 +53,7 @@ jobs:
             --baseline fixtures/adityasreevatsak-public-activity.json \
             --output data/live-public-activity.json
 
-      - name: Generate the four latest-week static SVGs
+      - name: Generate the latest-week still and animated SVGs
         run: node scripts/generate-live.mjs
 
       - name: Verify all historical and live exports
@@ -61,7 +61,7 @@ jobs:
           npm run verify:exports
           npm run verify:live
 
-      - name: Commit only the generated public data and four SVGs
+      - name: Commit only the generated public data and eight SVGs
         shell: bash
         run: |
           set -euo pipefail
@@ -69,7 +69,11 @@ jobs:
             exports/live-isometric-dark-still.svg \
             exports/live-isometric-light-still.svg \
             exports/live-pixel-dark-still.svg \
-            exports/live-pixel-light-still.svg
+            exports/live-pixel-light-still.svg \
+            exports/live-isometric-dark.svg \
+            exports/live-isometric-light.svg \
+            exports/live-pixel-dark.svg \
+            exports/live-pixel-light.svg
           if git diff --cached --quiet; then
             echo "No changes to publish."
             exit 0

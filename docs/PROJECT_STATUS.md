@@ -26,7 +26,7 @@ The live record count is the number of observed event/stage records in that snap
 - Five renderer event kinds: commit, PR opened, PR merged, issue opened and release. The built-in collector currently collects commits, PRs and issues only.
 - Public-only GitHub REST collector for PRs/issues and authored commits on public owned default branches; normalised v1 snapshots and atomic output.
 - Interactive local browser preview, synthetic demo and frozen historical account fixture.
-- Four static account SVGs refreshed approximately every six hours by the approved `master` workflow. Refresh publication is limited to the JSON snapshot and four live SVGs.
+- Four static account SVGs refreshed approximately every six hours by the approved `master` workflow. Refresh publication is limited to the JSON snapshot and four live SVGs. **Under review** on `feature/animated-live-factory`: four animated versions, published alongside the stills.
 - Offline Node and Python tests, exact historical/live SVG verification, native PowerShell verifier and Ubuntu/Windows CI.
 - Generic use is possible as a two-step process: collect a public user's JSON snapshot, then render that snapshot to a separate directory.
 

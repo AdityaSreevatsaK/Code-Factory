@@ -5,9 +5,9 @@ Use the status labels below instead of treating a checked box in an old document
 ## Completed on the default branch
 
 - Standalone migration from GitHub Activity Studio.
-- Calendar-first renderer, two visual layouts, two themes, local interactive preview and 18 deterministic SVG exports.
+- Calendar-first renderer, two visual layouts, two themes, local interactive preview and 22 deterministic SVG exports.
 - Public-only GitHub collector and atomic snapshot generation.
-- Approved six-hour public account refresh with scoped writes to one JSON snapshot and four live SVGs.
+- Approved six-hour public account refresh with scoped writes to one JSON snapshot and eight live SVGs.
 - Offline Node/Python tests and Ubuntu/Windows CI.
 
 ## Integrated through PR #2
@@ -40,7 +40,7 @@ These capabilities are now on master:
 ## Deferred and approval-gated
 
 - GitHub profile README integration and automated profile changes.
-- Animated GIF generation. GitHub profile embeds should continue to use static SVGs.
+- Animated GIF generation. README embeds use the animated live SVGs, with the static SVGs for readers who prefer reduced motion.
 - First stable release, tags, package publication or hosted deployment.
 - Source licence selection. The repository is public but currently unlicensed; `package.json` is `private: true` and `UNLICENSED`.
 - New scheduled accounts, new publication targets, repository visibility changes or Git history rewriting.

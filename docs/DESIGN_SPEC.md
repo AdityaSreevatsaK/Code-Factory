@@ -6,13 +6,13 @@
 
 ## Composition and responsive behaviour
 
-- Canonical artwork: **1200 × 430 SVG**, embedded full width in a GitHub README as a still image.
+- Canonical artwork: **1200 × 430 SVG**, embedded full width in a GitHub README, animated, with a still for reduced motion.
 - Upper region: a 53-week, Sunday-to-Saturday heatmap, year/month cues, weekday legend, 53 independently targetable week groups and a clear selection highlight.
 - Middle: seven visible, activity-intensity-coloured signal links joining the selected week conceptually to each day's factory lane.
 - Lower region: seven adjacent miniature workshops with weekday/day labels, source-backed machinery, event packages, counts, repo labels, and an honest overflow indication.
 - Summary/legend: selected time range, recorded event/stage counts, event-type vocabulary and a clear DEMO vs PUBLIC label.
 - On narrow screens the browser offers *Readable detail* zoom with horizontal scrolling; do not omit accessible controls or move the art outside the view.
-- The browser is interactive; a GitHub README image is not. Always commit a suitable still SVG.
+- The browser is interactive; a GitHub README image is not. Always commit a suitable still SVG beside any animated one.
 
 ## Two distinctive visual identities
 
@@ -52,7 +52,7 @@ The activity legend states the observed daily unit range and the logarithmic nat
 
 ## Working factory finish (visual pass 2)
 
-The factory now has five stage-specific original machinery details: forge vents, assembly joints, sealing press, inspection optics and dispatch crane. Five calibrated work lights reflect recorded per-machine units relative to the observed annual peak. Short working conveyors appear only for days with genuine recorded activity, never for idle or future days. Animated browser SVGs add rolling gears, belts and a pulsing selected-week power feed, with reduced-motion support. Still SVGs preserve the artwork without motion. The pure `factory-finish.mjs` transformer is deterministic, source-backed and used on all 18 reproducible exports.
+The factory now has five stage-specific original machinery details: forge vents, assembly joints, sealing press, inspection optics and dispatch crane. Five calibrated work lights reflect recorded per-machine units relative to the observed annual peak. Short working conveyors appear only for days with genuine recorded activity, never for idle or future days. Animated SVGs add travelling parcels, turning gears, running belts and a selected-week power feed that reaches only days with recorded work. Under reduced motion everything stops and every parcel stays visible beside its machine. Nothing may flash more than three times a second. Still SVGs preserve the artwork without motion. The pure `factory-finish.mjs` transformer is deterministic, source-backed and used on all 22 reproducible exports.
 
 ## Interactivity and accessibility
 
@@ -88,4 +88,4 @@ A pretty image that fails point 2 or 3 is **not** a successful Code Factory desi
 
 ## Verified visual constraints
 
-Machine-label advance is capped at 58 SVG units, with adjacent station centres 67 units apart. Use full canonical identity in tooltips/metadata and ledger; abbreviations are presentation only. Preserve the existing 1200 × 430 composition. Browser CI measures label bounding boxes in both layouts, checks 320/390px fit and horizontal figure-only detail scrolling, and records separate mobile controls/artwork screenshots. Visual acceptance requires actual screenshot inspection; accessibility-tree checks do not replace manual screen-reader testing. See the dated handover and status evidence for current scope.
+Machine-label advance is capped at 72 SVG units, with adjacent station centres 76 units apart; long names wrap once at a separator. When every machine drawn on a lane belongs to one repository, a single lane-wide label of at most 146 units is used. The smallest text is 11 units. Use full canonical identity in tooltips/metadata and ledger; abbreviations are presentation only. Preserve the existing 1200 × 430 composition. Browser CI measures label bounding boxes in both layouts, checks 320/390px fit and horizontal figure-only detail scrolling, and records separate mobile controls/artwork screenshots. Visual acceptance requires actual screenshot inspection; accessibility-tree checks do not replace manual screen-reader testing. See the dated handover and status evidence for current scope.

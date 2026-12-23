@@ -77,6 +77,23 @@ class TestCalendarExports(unittest.TestCase):
                 self.assertNotIn("animateMotion", text)
                 self.assertNotIn("<style>", text)
                 self.assertNotIn('class="travelling"', text)
+                self.assertNotIn("<animate", text)
+                self.assertNotIn("@keyframes", text)
+
+    def test_live_exports_are_exactly_four_stills_and_four_animations(self):
+        pairs = [f"live-{layout}-{theme}" for layout in ("isometric", "pixel") for theme in ("dark", "light")]
+        self.assertEqual(
+            sorted(file.name for file in EXPORTS.glob("live-*")),
+            sorted([f"{name}.svg" for name in pairs] + [f"{name}-still.svg" for name in pairs]),
+        )
+        for name in pairs:
+            with self.subTest(name=name):
+                file = EXPORTS / f"{name}.svg"
+                root = ET.parse(file).getroot()
+                self.assertFalse(list(root.iter(f"{NS}script")))
+                self.assertFalse(list(root.iter(f"{NS}foreignObject")))
+                self.assertLess(file.stat().st_size, 180_000)
+                self.assertIn("prefers-reduced-motion:reduce", file.read_text(encoding="utf-8"))
 
     def test_latest_week_machines_match_shared_demo(self):
         svg = (EXPORTS / "isometric-dark-still.svg").read_text(encoding="utf-8")

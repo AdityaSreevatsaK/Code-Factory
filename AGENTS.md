@@ -59,7 +59,7 @@ The owner prefers British English, concise technical communication and accurate 
 6. **Repository identity:** group by canonical `owner/name`, never short name alone. Repeated same-repository/same-stage/day records may share a station, preserving record count and summed units.
 7. **Time:** use UTC timestamps and the snapshot's `generated_at` cutoff. Do not count future or out-of-window events silently.
 8. **Determinism:** same input and render options must produce byte-identical SVG. No random IDs, render-time clock reads, external image/font fetches or network calls.
-9. **GitHub compatibility:** provide complete still SVGs for README embedding. Optional motion is a local-browser enhancement; do not claim GitHub renders SVG animation. Respect reduced-motion preferences.
+9. **GitHub compatibility:** provide complete still SVGs, and animated versions of the live SVGs for README embedding. Animation is CSS or SMIL only, must work inside an `<img>`, must never suggest activity that is not in the data, and must not flash more than three times a second. The README must offer the still to readers who prefer reduced motion.
 10. **Visual identity:** preserve distinct Isometric Foundry and Pixel Works layouts, dark/light themes, readable labels and the 1200 × 430 landscape canvas. Do not sacrifice the calendar-to-factory connection for decoration.
 
 ## 3. Privacy, security and data coverage
@@ -69,7 +69,7 @@ The owner prefers British English, concise technical communication and accurate 
 - GitHub search is paginated and has a 1,000-result ceiling per query. Incomplete, malformed, truncated or ambiguous collection must fail closed and preserve the previous good snapshot.
 - Treat all JSON, API responses, labels, repository names, IDs, URLs and timestamps as untrusted. Validate schema and bounds, escape XML, reject dangerous controls, and prevent SVG scripting, XSS, path traversal and token leakage.
 - `GITHUB_TOKEN` is used only for public search/listing rate limits. Repository-specific requests are anonymous unless `CODE_FACTORY_REPO_READ_TOKEN` is explicitly supplied; use only a public-read or narrowly repository-scoped credential. Historical recovery is always anonymous. Revalidate public visibility and canonical identity before returning a snapshot; fail closed on ambiguity. Never log, persist, commit, upload or embed credentials.
-- The approved six-hour workflow on `master` updates only `data/live-public-activity.json` and four `exports/live-*-still.svg` files after tests and verification. Do not add publication targets or change the schedule without approval.
+- The approved six-hour workflow on `master` updates only `data/live-public-activity.json`, four `exports/live-*-still.svg` files and their four animated versions (`exports/live-{isometric,pixel}-{dark,light}.svg`) after tests and verification. Do not add publication targets or change the schedule without approval.
 - `fixtures/adityasreevatsak-public-activity.json` is a frozen historical public snapshot. The scheduled live snapshot is separate. Other usernames' local snapshots are ignored by default; never commit them without provenance and privacy review.
 - Reconciliation work must preserve the latest verified master snapshot and regenerate live SVGs from that exact input. Never replace it with an older review-branch capture. The first refresh omitted a previously observed public repository. The exact audit is in `docs/DATA_COVERAGE_AUDIT.md`. The anonymous recovery and final visibility safeguards are integrated through PR #2. Never silently treat a missing repository as zero activity.
 - Repository visibility is public, but there is no `LICENSE` file or reuse licence. `package.json` is private and declares `UNLICENSED`. Do not choose a licence or claim the code is open-source without owner approval.
@@ -87,17 +87,17 @@ The owner prefers British English, concise technical communication and accurate 
 | `fixtures/demo-activity.json` | Stable synthetic regression fixture |
 | `fixtures/adityasreevatsak-public-activity.json` | Frozen historical public capture |
 | `data/live-public-activity.json` | Approved scheduled public account snapshot |
-| `exports/` | 14 historical/demo SVGs plus four scheduled live still SVGs |
-| `scripts/generate-live.mjs`, `scripts/verify-live.mjs` | Generate and verify four live static SVGs |
+| `exports/` | 14 historical/demo SVGs plus eight scheduled live SVGs (four still, four animated) |
+| `scripts/generate-live.mjs`, `scripts/verify-live.mjs` | Generate and verify four live stills and four animated live SVGs |
 | `.github/workflows/generate-any-user.yml` | Manual public-only workflow that uploads a temporary artefact; no commit or profile edits |
 | `tests/test_coverage_audit.mjs`, `tests/test_factory_finish.mjs`, `tests/test_create_factory.mjs`, `tests/test_preview.mjs` | Coverage, artwork, generic bundle and local-preview regressions |
 | `scripts/verify-exports.mjs` | Byte-for-byte verification of 14 historical exports |
-| `verify.ps1` | Native Windows test and all-18-export verifier |
+| `verify.ps1` | Native Windows test and all-22-export verifier |
 | `legacy/factory.py`, `tests/test_factory.py` | Retained pre-calendar Python prototype and its tests; not the current renderer |
 | `tests/` | Node regression/collector tests and Python XML/legacy tests |
 | `tests/browser-preview.mjs` | Node 22 + Chromium CDP integration, keyboard and accessibility tree, responsive geometry and screenshot evidence |
 | `.github/workflows/ci.yml` | Read-only Ubuntu/Windows Node/Python and separate Ubuntu Chromium CI |
-| `.github/workflows/refresh-activity.yml` | Approved six-hour public snapshot refresh and five-file publication |
+| `.github/workflows/refresh-activity.yml` | Approved six-hour public snapshot refresh and nine-file publication |
 | `docs/PROJECT_STATUS.md` | Dated status record for default branch, review branches, tests and open gaps |
 | `docs/` | Architecture, design, data contract, development, history, security and roadmap |
 
@@ -125,9 +125,9 @@ The preview is at `http://localhost:8000/preview.html`. The collector and one-co
 
 - `npm test`: the Node suites listed explicitly in `package.json`.
 - `npm run verify:exports`: 14 frozen historical/demo SVGs.
-- `npm run verify:live`: four live SVGs against the committed live snapshot.
-- `.\verify.ps1`: Windows native Node/Python tests and comparison of all 18 SVGs. `-Regenerate` intentionally rewrites derived assets; inspect every diff.
-- `npm run render:live`: regenerate the four live SVGs from the current committed live snapshot. It does not collect data.
+- `npm run verify:live`: eight live SVGs against the committed live snapshot.
+- `.\verify.ps1`: Windows native Node/Python tests and comparison of all 22 SVGs. `-Regenerate` intentionally rewrites derived assets; inspect every diff.
+- `npm run render:live`: regenerate the eight live SVGs from the current committed live snapshot. It does not collect data.
 - `npm run audit:coverage`: compare the frozen public capture with the latest live snapshot by event ID.
 - `node tests/browser-preview.mjs`: Node 22 and installed Chrome/Chromium (`CHROME_BIN`), local-only browser integration; screenshots in ignored `output/browser-evidence/`. Automated accessibility checks are not manual screen-reader acceptance.
 
@@ -144,7 +144,7 @@ Do not claim a command or test ran unless its actual exit status/result was obse
 7. Update `docs/PROJECT_STATUS.md`, `CHANGELOG.md`, `AGENTS.md` and the relevant technical docs when implementation or status changes. Keep history and plans separate from shipped capabilities.
 8. Review the complete diff, secrets, public fixture provenance and generated outputs before committing. Use a focused branch and preserve existing user work.
 9. Report exact commits, paths, tests, current PR/merge state and remaining unverified work.
-10. Synchronise the private Engineering Control Centre after material changes: read its live refs, coordination/security rules and open PRs; update only this project's curated passport/group/registry records as applicable, with exact source SHA, PR, CI, operational evidence, dependencies, blockers and next action. Distinguish branch-only, merged and verified states. Use a separate scoped PR, validate the central registry and tests, and record its commit/PR at handover. Do not alter unrelated records, counts, generated monitoring artefacts or private data. Routine scheduled five-file refreshes need no manual record churn; material operational incidents and capability/contract changes do. If access or approval is blocked, report the pending sync instead of claiming completion.
+10. Synchronise the private Engineering Control Centre after material changes: read its live refs, coordination/security rules and open PRs; update only this project's curated passport/group/registry records as applicable, with exact source SHA, PR, CI, operational evidence, dependencies, blockers and next action. Distinguish branch-only, merged and verified states. Use a separate scoped PR, validate the central registry and tests, and record its commit/PR at handover. Do not alter unrelated records, counts, generated monitoring artefacts or private data. Routine scheduled nine-file refreshes need no manual record churn; material operational incidents and capability/contract changes do. If access or approval is blocked, report the pending sync instead of claiming completion.
 
 ## 7. Status and roadmap discipline
 

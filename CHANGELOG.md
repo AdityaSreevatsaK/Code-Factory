@@ -2,6 +2,12 @@
 
 All significant Code Factory milestones are documented here. No release version or Git tag has been published.
 
+## Under review | Animated live factory
+
+- Publish four animated live SVGs beside the four stills, and show them in the README with stills for reduced motion.
+- Larger, faster parcels, toothed gears, running belts and a power feed that reaches only days with recorded work. Parcels stay visible under reduced motion.
+- Raise the smallest text from 9 to 11 units, wrap or widen repository names, and separate them from the overflow line; regenerate all exports from unchanged inputs.
+
 ## Under review | Dense-label and mobile evidence follow-up
 
 - Bound machine label advances within adjacent station slots without losing source identity; regenerate all 18 exports from unchanged inputs.

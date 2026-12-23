@@ -22,7 +22,7 @@ No stable release, licence, package publication, profile installation or externa
 
 The original project vision was a visually distinctive, contribution-calendar-powered miniature factory. The first concept placed an attractive factory below the calendar without a real relationship to activity. That was rejected. The defining revision made the selected calendar week drive seven daily lanes: actual events determine the machine, day, repository, cargo and counts. Idle days stay idle. This source lineage is the central product invariant.
 
-The design evolved around two genuinely different visual directions, **Isometric Foundry** and **Pixel Works**, each with dark/light palettes. GitHub profile images must be static SVGs; animation is an optional local-browser enhancement. The browser preview provides interactive week exploration and an event ledger. A synthetic fixture remains separate from real public snapshots.
+The design evolved around two genuinely different visual directions, **Isometric Foundry** and **Pixel Works**, each with dark/light palettes. README images are animated live SVGs, with the static SVGs for readers who prefer reduced motion. The browser preview provides interactive week exploration and an event ledger. A synthetic fixture remains separate from real public snapshots.
 
 ## Product and technical decisions
 
@@ -45,7 +45,7 @@ The design evolved around two genuinely different visual directions, **Isometric
 - **Data:** GitHub REST public search for authored PRs/issues and public owned default-branch commits. Snapshot schema v1 stores event IDs, repository full names, UTC timestamps, event kinds, counts, coverage and provenance.
 - **Assets:** deterministic standalone SVGs, 1200 × 430, isometric/pixel, dark/light, still/optional browser animation.
 - **CI:** GitHub Actions on Ubuntu and Windows, Node 20 and Python 3.11; separate Ubuntu Node 22/installed Chromium CDP job, read-only and offline from project inputs. Screenshot artefacts expire after seven days.
-- **Refresh:** approved six-hour workflow on `master`, using the built-in token for public-only collection and committing one JSON snapshot plus four live stills after verification.
+- **Refresh:** approved six-hour workflow on `master`, using the built-in token for public-only collection and committing one JSON snapshot plus four live stills and their four animated versions after verification.
 - **Packaging:** `package.json` is `private: true`, `UNLICENSED`; there is no source licence or stable release.
 
 The current tree, exact commands and branch state are in `docs/PROJECT_STATUS.md`. Do not copy old file maps or package scripts without checking `package.json` and the current tree.
