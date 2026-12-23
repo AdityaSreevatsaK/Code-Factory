@@ -63,7 +63,7 @@ The CLI at the bottom of the module loads Node built-ins **only when invoked dir
 ## Collector boundaries and behaviour
 
 The public collector uses GitHub REST:
-- `GET /search/issues` with `author:<login> is:pr is:public` or `is:issue is:public`, filtered by creation date.
+- `GET /search/issues` with `author:<login> is:pr is:public` or `is:issue is:public`, filtered by creation date. Searches above 1,000 results are split into adjacent creation-time windows whose totals must add up to the original.
 - `GET /users/<login>/repos?type=owner` to discover owned repositories, then filters the returned records to `private === false`, `visibility === "public"` and exact login ownership.
 - `GET /repos/<owner>/<repo>/commits` for author, start/end date and the **public default branch only**.
 

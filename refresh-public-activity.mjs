@@ -10,8 +10,9 @@
  * supply only a public-read or narrowly repository-scoped credential. Neither
  * credential is stored, printed or copied into generated JSON.
  *
- * Public search is capped at 1,000 results by GitHub. We fail closed rather
- * than writing an incomplete snapshot if any query exceeds that limit.
+ * Public search is capped at 1,000 results by GitHub. A larger query is split
+ * into adjacent creation-time windows. We fail closed rather than writing an
+ * incomplete snapshot if the windows do not add up or cannot be split further.
  */
 import { mkdir, writeFile, rename, unlink, readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -21,6 +22,11 @@ const ACCOUNT = "AdityaSreevatsaK";
 const API = "https://api.github.com";
 function assertLogin(login){if(typeof login!=="string"||login.length>39||!/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(login))throw Error("Invalid public GitHub username");return login;}
 const DAY = 86_400_000;
+const SEARCH_LIMIT = 1000;
+const MAX_EVENTS = 10_000;
+// GitHub allows 30 searches a minute with a token and 10 without. The extra
+// seconds absorb clock and network jitter.
+const SEARCH_RATE_WINDOW_MS = 65_000;
 
 function assertDate(day) {
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw Error("Expected YYYY-MM-DD start date");
@@ -37,7 +43,19 @@ function sourceRepo(raw) {
   if(!match||!validRepoName(match[1])) throw Error("Invalid repository URL in public GitHub search");
   return match[1];
 }
-function createRequester(token,{repositoryToken,fetchImpl=fetch}={}) {
+function createSearchPacer(limit,{clock,sleep}) {
+  const started=[];
+  return async function pace() {
+    if(started.length>=limit){
+      const wait=started.shift()+SEARCH_RATE_WINDOW_MS-clock();
+      if(wait>0)await sleep(wait);
+    }
+    started.push(clock());
+  };
+}
+function createRequester(token,{repositoryToken,fetchImpl=fetch,clock=()=>performance.now(),
+  sleep=ms=>new Promise(done=>setTimeout(done,ms))}={}) {
+  const paceSearch=createSearchPacer(token?30:10,{clock,sleep});
   return async function request(route,{allowEmpty=false,publicOnly=false,allowNotFound=false}={}) {
     const url = API+route;
     const headers = {
@@ -49,6 +67,7 @@ function createRequester(token,{repositoryToken,fetchImpl=fetch}={}) {
     // Historical recovery is always anonymous, even with a scoped token.
     const credential=publicOnly?null:route.startsWith("/repos/")?repositoryToken:token;
     if(credential) headers.Authorization="Bearer "+credential;
+    if(route.startsWith("/search/"))await paceSearch();
     const response=await fetchImpl(url,{headers,redirect:"manual"});
     if(response.status>=300&&response.status<400){
       if(allowNotFound&&[301,302,307,308].includes(response.status))return null;
@@ -76,14 +95,19 @@ async function collect({request,now=new Date(),since,login=ACCOUNT,previousPubli
     seen.set(id,event);
     if(!repositories.has(full_name))repositories.set(full_name,{full_name,name:full_name.split("/")[1],url:"https://github.com/"+full_name});
   }
-  async function publicSearch(kind) {
-    const query="author:"+login+" is:"+(kind==="pr"?"pr":"issue")+" is:public created:>="+from.slice(0,10);
+  // Records every result and returns the total. Above the search limit it only
+  // returns the total, because GitHub cannot serve the remaining pages.
+  async function searchPages(kind,created) {
+    const query="author:"+login+" is:"+(kind==="pr"?"pr":"issue")+" is:public created:"+created;
     let total=null,received=0;
     for(let page=1;page<=10;page++){
       const route="/search/issues?q="+encodeURIComponent(query)+"&per_page=100&page="+page;
       const data=await request(route);
       if(data.incomplete_results) throw Error("GitHub public "+kind+" search incomplete; snapshot NOT written");
-      if(total===null){total=data.total_count;if(!Number.isInteger(total)||total>1000)throw Error("GitHub public "+kind+" search exceeds 1,000-result API limit; split collection into date windows");}
+      if(!Number.isInteger(data.total_count)||data.total_count<0)throw Error("Invalid GitHub public search response");
+      if(total===null)total=data.total_count;
+      if(data.total_count!==total)throw Error("GitHub public "+kind+" search total changed between pages; snapshot NOT written");
+      if(total>SEARCH_LIMIT)return total;
       const items=data.items;
       if(!Array.isArray(items))throw Error("Invalid GitHub public search response");
       received+=items.length;
@@ -100,7 +124,30 @@ async function collect({request,now=new Date(),since,login=ACCOUNT,previousPubli
       if(items.length===0)throw Error("GitHub public search page missing results; snapshot NOT written");
     }
     if(received!==total)throw Error("GitHub public "+kind+" search truncated; snapshot NOT written");
-    totals[kind]=total;
+    return total;
+  }
+  // Windows are inclusive whole seconds, the finest unit GitHub search accepts,
+  // so [lo,mid] and [mid+1,hi] share no record and leave no gap. `expected` is
+  // the count left over from the enclosing window: it saves probing a window
+  // already known to be too large, and exposes any record lost by splitting.
+  async function searchWindow(kind,created,lo,hi,expected=null) {
+    let total=expected;
+    if(expected===null||expected<=SEARCH_LIMIT){
+      total=await searchPages(kind,created);
+      if(expected!==null&&total!==expected)throw Error("GitHub public "+kind+" search windows do not match the full total; snapshot NOT written");
+      if(total<=SEARCH_LIMIT)return total;
+    }
+    // Every result becomes an event, so stop before paging an unusable capture.
+    if(total>MAX_EVENTS)throw Error("GitHub public "+kind+" search exceeds 10,000-event cap; snapshot NOT written");
+    if(lo>=hi)throw Error("GitHub public "+kind+" search exceeds 1,000-result API limit within one second; snapshot NOT written");
+    const mid=lo+Math.floor((hi-lo)/2);
+    const range=(start,end)=>[start,end].map(s=>new Date(s*1000).toISOString().replace(".000Z","Z")).join("..");
+    const older=await searchWindow(kind,range(lo,mid),lo,mid);
+    await searchWindow(kind,range(mid+1,hi),mid+1,hi,total-older);
+    return total;
+  }
+  async function publicSearch(kind) {
+    totals[kind]=await searchWindow(kind,">="+from.slice(0,10),Date.parse(from)/1000,Date.parse(cutoff)/1000);
   }
   await publicSearch("pr");
   await publicSearch("issue");
@@ -171,7 +218,7 @@ async function collect({request,now=new Date(),since,login=ACCOUNT,previousPubli
     }
   }
   const all=[...seen.values()].sort((a,b)=>a.occurred_at.localeCompare(b.occurred_at)||a.id.localeCompare(b.id));
-  if(all.length>10000)throw Error("Snapshot exceeds shared contract 10,000-event cap; snapshot NOT written");
+  if(all.length>MAX_EVENTS)throw Error("Snapshot exceeds shared contract 10,000-event cap; snapshot NOT written");
   return {
     schema_version:"1",
     source:"github",

@@ -63,7 +63,7 @@ The live snapshot can advance independently of a feature branch during scheduled
 ## Known limitations
 
 - Public search and default-branch commit scans are incomplete by design. Feature branches, some upstream/organisation contributions and all private activity are outside scope.
-- GitHub Search has a 1,000-result cap per query. Incomplete pagination or API failures must not produce a partial publication.
+- GitHub Search has a 1,000-result cap per query, so larger searches are split by creation time. Incomplete pagination or API failures must not produce a partial publication.
 - The collector does not currently fetch GitHub release events, even though the renderer schema can display a release record supplied by another source.
 - Public visibility can change; historical public fixtures and Git history need privacy review before a broad release.
 - A generated Markdown snippet needs publicly hosted SVGs to work in a profile README. The tool does not host images or edit profiles.
