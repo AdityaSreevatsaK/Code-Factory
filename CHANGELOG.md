@@ -2,6 +2,11 @@
 
 All significant Code Factory milestones are documented here. No release version or Git tag has been published.
 
+## Under review | Search date windows
+
+- Split public PR and issue searches above GitHub's 1,000-result cap into adjacent creation-time windows, and fail closed if totals change or do not add up. Refresh run 51392446936 failed at this cap.
+- Pace search requests to GitHub's per-minute limit. Searches within the cap send the same requests as before; the snapshot schema is unchanged.
+
 ## Under review | Animated live factory
 
 - Publish four animated live SVGs beside the four stills, and show them in the README with stills for reduced motion.

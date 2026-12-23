@@ -64,6 +64,67 @@ test("search pagination cap fails closed instead of silently losing activity",as
  };
  await assert.rejects(collect({request,now:date,since:"2026-11-01"}),/1,000-result API limit/);
 });
+// Serves PRs from a list of creation times, honouring created: and paging.
+function searchServer(times,{tamper=(data)=>data}={}){
+ const queries=[];
+ const request=async(route,options)=>{
+  const url=new URL("https://api.github.com"+route);
+  const q=url.searchParams.get("q")??"";
+  if(!q.includes("is:pr"))return fakeRequest(route,options);
+  const created=q.split("created:")[1],page=Number(url.searchParams.get("page"));
+  queries.push({created,page});
+  const [lo,hi]=created.startsWith(">=")?[created.slice(2)+"T00:00:00Z","9999"]:created.split("..");
+  const hits=times.map((at,i)=>({at,number:i+1})).filter(({at})=>at>=lo&&at<=hi);
+  return tamper({total_count:hits.length,incomplete_results:false,items:hits.slice((page-1)*100,page*100).map(({at,number})=>({
+   number,repository_url:"https://api.github.com/repos/"+repo,user:{login:user},created_at:at,
+   html_url:"https://github.com/"+repo+"/pull/"+number,pull_request:{merged_at:at}
+  }))},{created,page});
+ };
+ return {request,queries};
+}
+const iso=ms=>new Date(ms).toISOString().replace(".000Z","Z");
+test("a search over the limit is split into adjacent windows without gaps or duplicates",async()=>{
+ const start=Date.parse("2026-11-01T00:00:00Z"),end=+date;
+ // The first split falls here; cover both sides of it and both outer edges.
+ const boundary=start+Math.floor((end-start)/2000)*1000;
+ const times=[start,boundary-1000,boundary,boundary+1000,end].map(iso);
+ while(times.length<1500)times.push(iso(end-times.length*300_000));
+ const {request,queries}=searchServer(times);
+ const snap=await collect({request,now:date,since:"2026-11-01"});
+ const opened=snap.activity.filter(e=>e.kind==="pr_opened");
+ assert.deepEqual(opened.map(e=>e.occurred_at),[...times].sort());
+ assert.equal(new Set(opened.map(e=>e.id)).size,1500);
+ assert.equal(snap.activity.filter(e=>e.kind==="pr_merged").length,1500);
+ assert.equal(snap.coverage.search_totals.pr,1500);
+ assert.ok(queries.some(q=>q.created.endsWith(".."+iso(boundary))));
+ assert.ok(queries.some(q=>q.created.startsWith(iso(boundary+1000)+"..")));
+});
+test("a search at the limit sends one unsplit query",async()=>{
+ const {request,queries}=searchServer(Array(1000).fill("2026-11-10T00:00:00Z"));
+ await collect({request,now:date,since:"2026-11-01"});
+ assert.deepEqual(queries,Array.from({length:10},(_,i)=>({created:">=2026-11-01",page:i+1})));
+});
+test("windows that cannot be split or do not add up fail closed",async()=>{
+ const crowded=searchServer(Array(1001).fill("2026-11-10T00:00:00Z"));
+ await assert.rejects(collect({request:crowded.request,now:date,since:"2026-11-01"}),/limit within one second/);
+ const spread=Array.from({length:1200},(_,i)=>iso(+date-i*900_000));
+ const lossy=searchServer(spread,{tamper:(data,{created})=>created.startsWith(">=")?{...data,total_count:1201}:data});
+ await assert.rejects(collect({request:lossy.request,now:date,since:"2026-11-01"}),/do not match the full total/);
+ const moving=searchServer(spread.slice(0,300),{tamper:(data,{page})=>page===2?{...data,total_count:301}:data});
+ await assert.rejects(collect({request:moving.request,now:date,since:"2026-11-01"}),/total changed between pages/);
+});
+test("search requests wait for GitHub's per-minute limit; other requests do not",async()=>{
+ for(const [token,limit] of [["general",30],[undefined,10]]){
+  let time=0;const waits=[];
+  const request=createRequester(token,{clock:()=>time,sleep:async ms=>{waits.push(ms);time+=ms;},
+   fetchImpl:async()=>({ok:true,status:200,json:async()=>[]})});
+  for(let i=0;i<limit;i++)await request("/search/issues?q=x");
+  await request("/users/"+user+"/repos");
+  assert.deepEqual(waits,[]);
+  await request("/search/issues?q=x");
+  assert.deepEqual(waits,[65_000]);
+ }
+});
 test("incomplete GitHub public search fails closed",async()=>{
  const request=async()=>({total_count:1,incomplete_results:true,items:[]});
  await assert.rejects(collect({request,now:date,since:"2026-11-01"}),/incomplete/);

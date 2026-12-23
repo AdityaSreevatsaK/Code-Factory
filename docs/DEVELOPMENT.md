@@ -56,7 +56,7 @@ node calendar-factory.mjs fixtures/octocat-public-activity.json output/octocat
 
 `GITHUB_TOKEN` can be set locally for public search/listing rate limits. Repository-specific requests use anonymous access unless `CODE_FACTORY_REPO_READ_TOKEN` is explicitly supplied with public-read or narrowly repository-scoped access. Never use a broad private-repository token in the latter slot. Both workflows supply their built-in repository-scoped credential in both slots; the scheduled workflow sets `CODE_FACTORY_LIVE_USERNAME` to the fixed showcase account. The collector rejects redirects, performs final visibility and identity checks on every represented/scanned repository, fails closed on incomplete results or network/rate-limit errors, and writes atomically. Anonymous captures of larger accounts can exceed the rate limit; use an appropriately scoped credential or wait for reset. No credential is persisted. It does not gather GitHub's official contribution calendar.
 
-`--since YYYY-MM-DD` overrides the rolling one-year start. GitHub Search caps results at 1,000 per query; the collector must reject overflow rather than silently dropping records. Do not relax these safeguards to make a refresh appear successful.
+`--since YYYY-MM-DD` overrides the rolling one-year start. GitHub Search caps results at 1,000 per query; the collector splits a larger search into adjacent creation-time windows and must reject any overflow or mismatch rather than silently dropping records. It paces searches to GitHub's limit (30 a minute with a token, 10 without), so a large capture can pause for up to about a minute at a time. Do not relax these safeguards to make a refresh appear successful.
 
 ## Audit public coverage
 
@@ -122,7 +122,8 @@ Use `docs/PROJECT_STATUS.md` as a dated starting point, then verify every releva
 - **SVGs appear stale:** run `npm run verify:exports`; then regenerate deliberately with `.\verify.ps1 -Regenerate` or `node calendar-factory.mjs` and inspect Git diff.
 - **Windows CRLF mismatch:** committed SVGs use LF via `.gitattributes`, and verifiers normalise CRLF/LF only.
 - **GitHub API 403/429:** check public API rate limit, optional local token and resume later; **do not** substitute fake data.
-- **API 1,000 result cap:** narrow `--since` or implement tested date-window pagination that preserves all events; never truncate silently.
+- **API 1,000 result cap:** larger searches are split automatically. An error means one second alone exceeds the cap; never truncate silently.
+- **Search total changed or windows do not match:** public activity changed during collection; run it again.
 - **Current week shows incomplete activity:** future days after snapshot are explicitly future, not proven inactivity.
 - **No generated private user image:** collector rejects private data by design. Do not work around this constraint.
 - **Legacy Python renderer overwrites images:** use `legacy/factory.py` with its default `legacy/exports-legacy/`, never `exports/`.
