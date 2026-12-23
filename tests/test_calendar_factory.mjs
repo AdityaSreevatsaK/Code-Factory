@@ -85,7 +85,7 @@ test("many activities on one day are represented by bounded machines and an over
  const d=clone(fixture);
  d.activity.push(...[0,1,2,3].map(i=>({...d.activity[0],id:"extra"+i,repo_full_name:i%2?"sample-dev/atlas":"sample-dev/orbit",occurred_at:"2026-11-09T12:00:00Z"})));
  const svg=render(d,{selectedWeek:51});
- assert.match(svg,/\+1 more records \(1 stages\)/);
+ assert.match(svg,/\+1 record · 1 stage</);
  assert.match(svg,/16 UNITS/);
  assert.equal(selectedModel(d).week.days[1].events.length,5);
 });
@@ -225,10 +225,10 @@ test("README still exports contain source-backed packages, including correct day
 test("animated packages only originate from the same visible selected-week machine groups",()=>{
  const animation=render(fixture,{animated:true,selectedWeek:51});
  assert.equal((animation.match(/data-package="/g)||[]).length,2);
- assert.equal((animation.match(/<animateMotion/g)||[]).length,2);
+ assert.equal((animation.match(/class="travelling"/g)||[]).length,2);
  const idle=render(fixture,{animated:true,selectedWeek:52});
  assert.doesNotMatch(idle,/data-package="/);
- assert.doesNotMatch(idle,/<animateMotion/);
+ assert.doesNotMatch(idle,/class="(travelling|cf-)/);
 });
 test("unsafe XML controls and directional overrides cannot corrupt exported SVG",()=>{
  for(const bad of ["\u0000","\u0001","\u001f","\u007f","\u202e","\u2066","\ud800","\ufffe"]){
@@ -250,9 +250,8 @@ test("only selected calendar week is focusable and every column is discoverable"
 test("moving cargo fades at the loop boundaries but static images do not rely on animation",()=>{
  const animated=render(fixture,{animated:true});
  const still=render(fixture,{animated:false});
- const fades=[...animated.matchAll(/<animate attributeName="opacity" values="0;1;1;0"/g)];
- assert.equal(fades.length,2);
- assert.doesNotMatch(still,/attributeName="opacity"/);
+ assert.match(animated,/@keyframes cfRide\{0%\{[^}]*opacity:0\}9%,91%\{opacity:1\}100%\{[^}]*opacity:0\}\}/);
+ assert.doesNotMatch(still,/@keyframes|<style/);
  assert.equal((still.match(/data-package="/g)||[]).length,2);
 });
 
@@ -338,7 +337,7 @@ test("busy days prioritise the largest source-backed repository machines determi
  assert.match(graphic,/data-repo="sample-dev\/atlas" data-kind="commit" data-records="1" data-units="40"/);
  assert.match(graphic,/data-repo="sample-dev\/harbour" data-kind="commit" data-records="1" data-units="4"/);
  assert.doesNotMatch(graphic,/class="active" data-repo="sample-dev\/orbit"/);
- assert.match(graphic,/\+1 more records \(1 stages\)/);
+ assert.match(graphic,/\+1 record · 1 stage</);
 });
 test("daily production load LEDs reflect observed day counts, never invented work",()=>{
  const graphic=render(fixture,{selectedWeek:51});
@@ -355,7 +354,7 @@ test("light-theme text and selection contrast meet 4.5:1 on the rendered backgro
  const muted=svg.match(/<text[^>]*fill="(#[0-9a-f]{6})"[^>]*>DAY INTENSITY<\/text>/i)?.[1];
  const accent=svg.match(/stroke="(#[0-9a-f]{6})" stroke-width="2\.6"/i)?.[1];
  const background=svg.match(/<rect x="0" y="0"[^>]*fill="(#[0-9a-f]{6})"/i)?.[1];
- const panel=svg.match(/<rect x="28" y="79"[^>]*fill="(#[0-9a-f]{6})"/i)?.[1];
+ const panel=svg.match(/<rect x="28" y="48"[^>]*fill="(#[0-9a-f]{6})"/i)?.[1];
  assert.ok(muted&&accent&&background&&panel,"expected colour-bearing SVG elements");
  const luminance=hex=>hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4).reduce((sum,c,i)=>sum+c*[0.2126,0.7152,0.0722][i],0);
  const contrast=(a,b)=>(Math.max(luminance(a),luminance(b))+0.05)/(Math.min(luminance(a),luminance(b))+0.05);
@@ -366,13 +365,23 @@ test("light-theme text and selection contrast meet 4.5:1 on the rendered backgro
 
 test("dense machine labels are bounded without losing source identity",()=>{
  const data=clone(fixture);
+ // A second repository on Monday forces two station labels beside one another.
+ data.activity.push({...fixture.activity[0],id:"neighbour",repo_full_name:"sample-dev/atlas",occurred_at:"2026-11-09T12:00:00Z",count:1});
  data.repositories.find(r=>r.full_name==="sample-dev/harbour").name="WWWWWWWWWWWWWWWWWWWW";
  for(const layout of ["isometric","pixel"]){
   const svg=render(data,{layout,selectedWeek:51});
   const widths=[...svg.matchAll(/class="machine-label"[^>]*textLength="(\d+)" lengthAdjust="spacingAndGlyphs"/g)].map(m=>Number(m[1]));
   assert.ok(widths.length>0);
-  assert.ok(widths.every(w=>w>0&&w<=58));
+  assert.ok(widths.every(w=>w>0&&w<=72),"stations are 76 units apart");
   assert.match(svg,/WWWWWWWWWWW…/);
   assert.match(svg,/sample-dev\/harbour/);
  }
+});
+test("one repository on a lane shows its full name; neighbours wrap at a separator",()=>{
+ const data=clone(fixture);
+ data.repositories.find(r=>r.full_name==="sample-dev/harbour").name="Personal-Command-Centre";
+ const shared=render(data,{selectedWeek:51});
+ assert.match(shared,/class="lane-label"[^>]*textLength="146"[^>]*>Personal-Command-Centre</);
+ data.activity.push({...fixture.activity[0],id:"neighbour",repo_full_name:"sample-dev/atlas",occurred_at:"2026-11-09T12:00:00Z",count:1});
+ assert.match(render(data,{selectedWeek:51}),/>Personal-<\/text><text[^>]*>Command-Cen…</);
 });

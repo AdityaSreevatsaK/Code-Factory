@@ -58,7 +58,7 @@ async function screenshot(name){
  await writeFile(join(evidence,name+".png"),png);
 }
 async function verifyLabelSpacing(){
- const result=await evaluate("(()=>{const labels=[...document.querySelectorAll('#scene .machine-label')];return {count:labels.length,wide:labels.filter(t=>t.getBBox().width>59).length,overlaps:labels.some((a,i)=>labels.slice(i+1).some(b=>{const x=a.getBBox(),y=b.getBBox();return x.x<y.x+y.width&&y.x<x.x+x.width&&x.y<y.y+y.height&&y.y<x.y+x.height}))};})()");
+ const result=await evaluate("(()=>{const labels=[...document.querySelectorAll('#scene .machine-label,#scene .lane-label')];return {count:labels.length,wide:labels.filter(t=>t.getBBox().width>(t.classList.contains('lane-label')?147:73)).length,overlaps:labels.some((a,i)=>labels.slice(i+1).some(b=>{const x=a.getBBox(),y=b.getBBox();return x.x<y.x+y.width&&y.x<x.x+x.width&&x.y<y.y+y.height&&y.y<x.y+x.height}))};})()");
  assert.ok(result.count>0,"Expected visible machine labels");
  assert.equal(result.wide,0,"Machine label exceeds its allocated slot");
  assert.equal(result.overlaps,false,"Adjacent machine labels overlap");

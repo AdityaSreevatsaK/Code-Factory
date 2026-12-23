@@ -63,7 +63,7 @@ function Assert-SameContent {
 Push-Location $repo
 try {
     if ($Regenerate) {
-        Write-Host 'Regenerating all eighteen committed SVG exports...' -ForegroundColor Cyan
+        Write-Host 'Regenerating all twenty-two committed SVG exports...' -ForegroundColor Cyan
         & node $renderer
         if ($LASTEXITCODE -ne 0) { throw 'Primary SVG regeneration failed.' }
         New-Item -Path $temporary -ItemType Directory -Force | Out-Null
@@ -126,7 +126,7 @@ try {
     & node $liveVerifier
     if ($LASTEXITCODE -ne 0) { throw 'Latest public account SVGs do not match the committed snapshot.' }
 
-    Write-Host 'Verified: native tests and all eighteen SVG exports match their snapshots.' -ForegroundColor Green
+    Write-Host 'Verified: native tests and all twenty-two SVG exports match their snapshots.' -ForegroundColor Green
 }
 finally {
     Pop-Location

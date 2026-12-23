@@ -14,13 +14,23 @@ The images below use **observed public activity** from [@AdityaSreevatsaK](https
 
 ### Isometric Foundry
 
-![Code Factory isometric dark: source-backed public GitHub calendar with seven activity-driven workshop lanes](exports/live-isometric-dark-still.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="exports/live-isometric-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="exports/live-isometric-light-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="exports/live-isometric-dark.svg">
+  <img src="exports/live-isometric-light.svg" width="100%" alt="Code Factory, Isometric Foundry: source-backed public GitHub calendar with seven activity-driven workshop lanes">
+</picture>
 
 ### Pixel Works
 
-![Code Factory pixel light: source-backed public GitHub calendar with seven activity-driven workshop lanes](exports/live-pixel-light-still.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="exports/live-pixel-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="exports/live-pixel-light-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="exports/live-pixel-dark.svg">
+  <img src="exports/live-pixel-light.svg" width="100%" alt="Code Factory, Pixel Works: source-backed public GitHub calendar with seven activity-driven workshop lanes">
+</picture>
 
-Other automatically refreshed themes: [Isometric light](exports/live-isometric-light-still.svg) · [Pixel dark](exports/live-pixel-dark-still.svg). Each image highlights the **most recent observed active week**, including the current incomplete week when activity exists.
+The images follow your light or dark theme, and show a still version if you prefer reduced motion. Stills: [Isometric dark](exports/live-isometric-dark-still.svg) · [Isometric light](exports/live-isometric-light-still.svg) · [Pixel dark](exports/live-pixel-dark-still.svg) · [Pixel light](exports/live-pixel-light-still.svg). Each image highlights the **most recent observed active week**, including the current incomplete week when activity exists.
 
 The original [17 November 2026 historical public snapshot](fixtures/adityasreevatsak-public-activity.json) and [frozen isometric preview](exports/account-isometric-dark-still.svg) are retained for reproducibility. The [synthetic demo](fixtures/demo-activity.json) remains a separate regression fixture. Neither is overwritten by scheduled refreshes.
 
@@ -47,13 +57,13 @@ These are **observed source-event units**, not GitHub's official contribution to
 
 ### Working factory artwork
 
-Each observed machine now has stage-specific details, calibrated work lights and a short conveyor for its active day. Browser animation adds moving gears, belts and electrical feeds. Static profile SVGs retain the detail without relying on animation; idle days remain idle.
+Each observed machine now has stage-specific details, calibrated work lights and a short conveyor for its active day. Animated SVGs add travelling parcels, turning gears, running belts and electrical feeds, for days with recorded activity only. The stills retain the detail without relying on animation; idle days remain idle.
 
 ## Automatic refresh
 
 - **Schedule:** 00:17, 06:17, 12:17 and 18:17 UTC, or manually from [Refresh public activity](https://github.com/AdityaSreevatsaK/Code-Factory/actions/workflows/refresh-activity.yml) using *Run workflow*.
 - **Data source:** public GitHub PRs, issues, mergers and publicly owned default-branch commits. No private repository collection or official contribution-total claims.
-- **Published files:** `data/live-public-activity.json` and the four `exports/live-*-still.svg` images, committed to `master` only after validation.
+- **Published files:** `data/live-public-activity.json` and eight `exports/live-*.svg` images (four stills and four animated), committed to `master` only after validation.
 - **Safety:** the built-in GitHub Actions token is never committed. API failures, incomplete results or invalid SVGs prevent publication.
 - **Cost:** GitHub-hosted Actions usage is subject to repository and account allowances. This workflow requires no paid API or separate server.
 
@@ -129,7 +139,7 @@ The public collector only queries public PRs/issues and authored commits on publ
 .\verify.ps1
 ```
 
-The script runs Node and Python tests, verifies all **18** committed SVGs: fourteen historical examples plus four live account images in temporary directories and compares them with the checked-in versions. To intentionally regenerate the committed assets, run `.\verify.ps1 -Regenerate`, inspect the diff, then commit it.
+The script runs Node and Python tests, verifies all **22** committed SVGs: fourteen historical examples plus eight live account images in temporary directories and compares them with the checked-in versions. To intentionally regenerate the committed assets, run `.\verify.ps1 -Regenerate`, inspect the diff, then commit it.
 
 ## Repository map
 
@@ -141,7 +151,7 @@ The script runs Node and Python tests, verifies all **18** committed SVGs: fourt
 | `fixtures/` | Frozen synthetic and historical public snapshots |
 | `data/live-public-activity.json` | Automatically refreshed public account snapshot |
 | `.github/workflows/refresh-activity.yml` | Approved six-hour public-only activity refresh |
-| `exports/` | Four live account SVGs plus 14 frozen historical/demo SVGs |
+| `exports/` | Eight live account SVGs plus 14 frozen historical/demo SVGs |
 | `tests/` | Node and Python regression tests, including public collector mocks |
 | `scripts/` | Cross-platform generated-asset verification |
 | `legacy/` | Preserved earlier Python factory prototype, **not** the current renderer |
@@ -161,7 +171,7 @@ The script runs Node and Python tests, verifies all **18** committed SVGs: fourt
 - Maximum two distinct machines are drawn per day; a truthful overflow message reports hidden stages. All valid source records still count towards the calendar.
 - A blank day means **no observed event in the input**, not a proven absence of GitHub contributions. The renderer accepts release records, but the built-in collector does not currently fetch releases.
 - Only the synthetic fixture is marked `SYNTHETIC DEMO`; captured activity is marked `PUBLIC GITHUB SNAPSHOT`.
-- GitHub READMEs use **still SVG files**. Optional SVG animation is designed for local browsers and is not claimed to run on GitHub.
+- The README shows **animated SVGs** that use CSS only, with **still SVGs** for readers who prefer reduced motion. Motion illustrates recorded work; its speed carries no data.
 - Rendering is offline, deterministic and free of external images, fonts, trackers and third-party JavaScript.
 
 ## Documentation

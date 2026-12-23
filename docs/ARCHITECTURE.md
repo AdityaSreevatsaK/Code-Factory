@@ -37,7 +37,7 @@ flowchart TD
 - `preview.html`: static single-page UI loading the renderer as a browser module. Supports local JSON file selection and static SVG download without uploading files.
 - `fixtures/`: frozen historical public and synthetic test fixtures.
 - `data/live-public-activity.json`: approved scheduled public account snapshot.
-- `scripts/generate-live.mjs` and `scripts/verify-live.mjs`: four live static SVGs derived deterministically from the current snapshot.
+- `scripts/generate-live.mjs` and `scripts/verify-live.mjs`: four live stills and four animated live SVGs derived deterministically from the current snapshot.
 - `scripts/create-factory.mjs`: a no-source-edit, public-only username CLI producing four standalone stills, a snapshot and Markdown in a separate output folder.
 - `.github/workflows/generate-any-user.yml`: optional user-triggered workflow in a fork, storing output as a short-lived artefact with no commits or profile edits.
 - `.github/workflows/refresh-activity.yml`: public-only collection, validation and scoped publication every six hours.
@@ -87,19 +87,19 @@ The calendar model stores `peakUnits` across all visible days. The renderer's `c
 
 `preview.html` is intentionally framework-free. It imports `calendar-factory.mjs`, fetches only **same-repository JSON fixtures or a user-selected local JSON file**, and embeds the freshly rendered SVG into the page. Users can switch between the live public snapshot, frozen historical account snapshot and synthetic demo, choose a week with chart clicks or keyboard, inspect a seven-day ledger, change layout/theme/motion and zoom horizontally on mobile.
 
-The default-branch ledger shows the first four grouped stages per day and reports the remainder. Full native disclosure is a separate review feature until merged. Machine-label text advances are bounded to 58 SVG units against 67-unit adjacent station spacing; source identity is preserved in full metadata/tooltips. At 320px controls stack, while detail zoom scrolls within the figure. Never require a live GitHub token in the browser. Launch through a local HTTP server, not `file://`.
+The default-branch ledger shows the first four grouped stages per day and reports the remainder. Full native disclosure is a separate review feature until merged. Machine-label text advances are bounded to 72 SVG units against 76-unit adjacent station spacing; source identity is preserved in full metadata/tooltips. At 320px controls stack, while detail zoom scrolls within the figure. Never require a live GitHub token in the browser. Launch through a local HTTP server, not `file://`.
 
 ## Publication and verification boundaries
 
-There is no required hosted app, database, package registry or profile integration. The approved canonical refresh publishes only the snapshot and four live stills on master, using a non-cancelling concurrency group and scoped write job; CI is read-only. The manual any-username workflow uploads a 14-day artefact and never pushes. The browser CI uploads seven-day screenshot evidence; inspect screenshots rather than equating geometry tests with visual acceptance. The scheduled refresh uses Node 20; CI also tests Windows/Python 3.11 and native PowerShell. A concurrent refresh can advance the base ref; preserve the current master snapshot and use a fresh branch/merge check, not a force push.
+There is no required hosted app, database, package registry or profile integration. The approved canonical refresh publishes only the snapshot, four live stills and four animated live SVGs on master, using a non-cancelling concurrency group and scoped write job; CI is read-only. The manual any-username workflow uploads a 14-day artefact and never pushes. The browser CI uploads seven-day screenshot evidence; inspect screenshots rather than equating geometry tests with visual acceptance. The scheduled refresh uses Node 20; CI also tests Windows/Python 3.11 and native PowerShell. A concurrent refresh can advance the base ref; preserve the current master snapshot and use a fresh branch/merge check, not a force push.
 
 ## Asset matrix and provenance
 
-18 committed SVGs:
+22 committed SVGs:
 - Demo: 2 layouts × 2 themes × animated/still = 8
 - Two fixed alternate demo weeks: release week 48, inspection week 45
 - Frozen personal historical showcase: 2 layouts × 2 themes × still only = 4, pinned week 51
-- Live public account showcase: 2 layouts × 2 themes × still only = 4, selected latest observed active week
+- Live public account showcase: 2 layouts × 2 themes × animated/still = 8, selected latest observed active week
 
 `scripts/verify-exports.mjs` generates 14 historical assets in memory from the corresponding committed fixture and compares exact content, normalising only CRLF/LF. `verify.ps1` additionally runs native test suites and checks independent CLI-produced files. Derived images must be regenerated whenever the renderer or fixtures change.
 
