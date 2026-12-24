@@ -9,6 +9,7 @@ Use the status labels below instead of treating a checked box in an old document
 - Public-only GitHub collector and atomic snapshot generation.
 - Approved six-hour public account refresh with scoped writes to one JSON snapshot and eight live SVGs.
 - Offline Node/Python tests and Ubuntu/Windows CI.
+- Complete day ledger in the preview, with overflow activity in a keyboard-operable native disclosure (PR #10).
 
 ## Integrated through PR #2
 
@@ -31,7 +32,7 @@ These capabilities are now on master:
 
 ## After the data and visual milestone
 
-- Improve high-density day legibility and expose overflow activity accessibly.
+- Improve high-density day legibility.
 - Add offline browser screenshot/visual regression checks and accessibility tests.
 - Refine keyboard and screen-reader experience, contrast and responsive layout.
 - Improve public-username collection error reporting, rate-limit guidance and reproducibility.

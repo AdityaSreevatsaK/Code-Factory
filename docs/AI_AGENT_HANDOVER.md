@@ -4,11 +4,11 @@
 
 ## Verified checkpoint (20 December 2026)
 
-This is the latest inspected state, not a future bootstrap substitute. The default branch was `8ba6ae643f1afd64324c83c783d3c9f674f7e749` with [post-merge CI #50604408773](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50604408773) successful on Ubuntu, Windows and Chromium. PRs #1–#4 are merged. [Latest successful refresh #50584228564](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50584228564) generated the 05:07:36 UTC live capture (3,229 observed records / 49 repositories); the previous good publication was preserved on the isolated 14 December HTTP 403. These counts are dated, not official contribution totals.
+This is a dated record; the current checkpoint is in `docs/PROJECT_STATUS.md`. The default branch was `8ba6ae643f1afd64324c83c783d3c9f674f7e749` with [post-merge CI #50604408773](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50604408773) successful on Ubuntu, Windows and Chromium. PRs #1–#4 were merged. The [latest successful refresh at that point, #50584228564](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50584228564), generated the 05:07:36 UTC live capture (3,229 observed records / 49 repositories); the previous good publication was preserved on the isolated 14 December HTTP 403. These counts are dated, not official contribution totals.
 
-[PR #5](https://github.com/AdityaSreevatsaK/Code-Factory/pull/5) is a separate active workstream for full day-ledger disclosure and privacy assessment. The initial [CI #50605834304](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50605834304) passed Windows/Ubuntu but failed Chromium with a keyboard-collapse timeout. The owning branch subsequently repaired this: at head `240f90a816ca4cb6f9e47d80eb34a5f225294b18`, [CI #50606910729](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50606910729) passed. Its preview and documentation changes are not shipped. It owns the overlapping status/roadmap/security/README/development/changelog edits; this documentation pass deliberately leaves those files to that PR. Check its latest state before reconciling those documents. Privacy remediation requires a separate owner decision; do not identify exceptional historical repositories publicly.
+[PR #5](https://github.com/AdityaSreevatsaK/Code-Factory/pull/5) was a separate workstream for full day-ledger disclosure and privacy assessment. The initial [CI #50605834304](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50605834304) passed Windows/Ubuntu but failed Chromium with a keyboard-collapse timeout. The owning branch subsequently repaired this: at head `240f90a816ca4cb6f9e47d80eb34a5f225294b18`, [CI #50606910729](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/50606910729) passed. It was closed unmerged on 24 December 2026 and replaced by [PR #10](https://github.com/AdityaSreevatsaK/Code-Factory/pull/10), which brought the complete day ledger and its tests to `master`. Privacy remediation requires a separate owner decision; do not identify exceptional historical repositories publicly.
 
-No stable release, licence, package publication, profile installation or external hosted preview is verified. Production here means committed public snapshot and still SVG publication, not a hosted application. Manual screen-reader acceptance remains outstanding.
+No stable release, licence, package publication, profile installation or external hosted preview is verified. Production here means committed public snapshot and SVG publication, not a hosted application. Manual screen-reader acceptance remains outstanding.
 
 ## Project identity and history
 
@@ -33,7 +33,7 @@ The design evolved around two genuinely different visual directions, **Isometric
 5. Five event kinds are understood by the renderer: `commit`, `pr_opened`, `pr_merged`, `issue_opened`, `release`. The built-in collector currently fetches only commits, PRs and issues.
 6. Same-repository/same-stage/day records group into a machine. The artwork displays at most two groups per day and discloses overflow; all valid events remain in the data model.
 7. The output is an observed public activity visualisation, not GitHub's official contribution graph. A PR open and merge are separate observed records; a blank day is not proof of zero contributions.
-8. Still SVGs are the GitHub-compatible deliverable. Do not promise GitHub README rendering of SMIL/browser animation.
+8. The live SVGs are published animated and still; the README shows the animated versions, with the stills for reduced motion. Playback on GitHub has been checked only in the browsers listed in `docs/PROJECT_STATUS.md`; do not promise it elsewhere.
 9. Original procedural SVG geometry is preferred. Do not copy game sprites, proprietary fonts or branded artwork.
 10. No automatic profile edits, cloud hosting requirement, private data collection or release publication.
 
@@ -101,12 +101,12 @@ The browser preview is `http://localhost:8000/preview.html`. Use a separate outp
 ## Current workstreams and ownership gates
 
 - **Default branch:** scheduled public showcase, hardened collector, renderer, Chromium tests and visual fixes are integrated (see checkpoint above).
-- **Next:** review and obtain merge approval for the repaired complete-ledger PR; manual assistive-technology acceptance, bounded privacy review/remediation with owner, robust error UX and contributor onboarding. Do not repeat completed reconciliation or browser work.
+- **Next:** manual assistive-technology acceptance, bounded privacy review/remediation with owner, robust error UX and contributor onboarding. Do not repeat completed reconciliation or browser work.
 - **Before merge:** synchronise live snapshot/assets as applicable, run exact-head CI, inspect the affected visual evidence and respect the source repository's approval gate.
 - **Deferred:** GitHub profile integration, GIF generation and first stable release until data and visual work are substantially improved.
 - **Owner approval required:** source licence, release/tag/packaging, profile edits, visibility changes, history rewriting or publishing destinations.
 
-Keep this handover focused on durable decisions. Once the overlapping status PR is reconciled, move the current checkpoint into `docs/PROJECT_STATUS.md` and avoid duplicating changing counts. After material changes, synchronise the owner-authorised private Engineering Control Centre according to `AGENTS.md`; public documentation must not expose restricted coordination data.
+Keep this handover focused on durable decisions. Keep the current checkpoint in `docs/PROJECT_STATUS.md` and avoid duplicating changing counts. After material changes, synchronise the owner-authorised private Engineering Control Centre according to `AGENTS.md`; public documentation must not expose restricted coordination data.
 
 ## Fresh-agent instruction
 
