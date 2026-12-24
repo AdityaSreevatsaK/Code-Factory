@@ -123,7 +123,7 @@ Use `docs/PROJECT_STATUS.md` as a dated starting point, then verify every releva
 - **Windows CRLF mismatch:** committed SVGs use LF via `.gitattributes`, and verifiers normalise CRLF/LF only.
 - **GitHub API 403/429:** check public API rate limit, optional local token and resume later; **do not** substitute fake data.
 - **API 1,000 result cap:** larger searches are split automatically. An error means one second alone exceeds the cap; never truncate silently.
-- **Search total changed or windows do not match:** public activity changed during collection; run it again.
+- **Search total changed or windows do not match:** public activity kept changing during collection. The collector already restarts a search up to twice when this happens; run it again later.
 - **Current week shows incomplete activity:** future days after snapshot are explicitly future, not proven inactivity.
 - **No generated private user image:** collector rejects private data by design. Do not work around this constraint.
 - **Legacy Python renderer overwrites images:** use `legacy/factory.py` with its default `legacy/exports-legacy/`, never `exports/`.

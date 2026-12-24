@@ -2,6 +2,12 @@
 
 All significant Code Factory milestones are documented here. No release version or Git tag has been published.
 
+## Unreleased | Search restarts when totals move, 24 December 2026
+
+- Restart a public PR or issue search from scratch when its totals change or its windows do not add up, at most twice per collection, then fail closed. Results from an abandoned attempt are discarded. Refresh run 51524264068 failed because a total changed between pages.
+- End searches at the snapshot cutoff, so an item opened later cannot upset the totals. HTTP errors and incomplete, truncated or malformed results still stop the refresh at once.
+- Correct the artefact retention periods in the architecture and handover documents. No workflow, schedule, permission or snapshot schema change.
+
 ## Integrated via PR #11 | Scheduled refresh without the frozen baseline, 24 December 2026
 
 - Stop passing `--baseline` to the scheduled refresh. Repeated anonymous checks of baseline repositories that are no longer publicly available had failed three refreshes with HTTP 403.
