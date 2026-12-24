@@ -77,7 +77,7 @@ This public-REST strategy does **not** obtain GitHub's authoritative per-day con
 
 ## Coverage reconciliation and adaptive activity
 
-GitHub's `/users/:login/repos` public listing may temporarily omit an owned repository that remains publicly accessible. The collector now accepts **previously public names as candidates only** from the last live snapshot and an optional frozen public baseline. For each omitted owned repository, it performs a **new public metadata request without bearer credentials**, and scans its commits only if its current ownership and `visibility: "public"` are independently confirmed. Missing/private candidates are excluded, and API failures abort the refresh without replacing the last validated snapshot.
+GitHub's `/users/:login/repos` public listing may temporarily omit an owned repository that remains publicly accessible. The collector now accepts **previously public names as candidates only** from the last live snapshot and an optional frozen public baseline. The scheduled workflow uses only the live snapshot. For each omitted owned repository, it performs a **new public metadata request without bearer credentials**, and scans its commits only if its current ownership and `visibility: "public"` are independently confirmed. Missing/private candidates are excluded, and API failures abort the refresh without replacing the last validated snapshot.
 
 Use `npm run audit:coverage` to compare event IDs across two captures. The [November 2026 discrepancy report](DATA_COVERAGE_AUDIT.md) records an exact reconciliation, not an assumption about GitHub's contribution counts.
 

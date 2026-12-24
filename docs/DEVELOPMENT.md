@@ -74,7 +74,7 @@ node refresh-public-activity.mjs --username AdityaSreevatsaK `
   --output output/audited-public-activity.json
 ```
 
-The scheduled workflow passes the historical baseline automatically. Keep any other locally collected users' data ignored and out of commits.
+The scheduled workflow does not pass `--baseline`; its only hints are the repositories in the previous live snapshot. Keep any other locally collected users' data ignored and out of commits.
 
 ## Tests
 
