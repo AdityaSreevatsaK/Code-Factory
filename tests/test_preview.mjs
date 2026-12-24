@@ -25,3 +25,12 @@ test("inline interactive SVG exposes its calendar controls and mobile buttons ca
  assert.match(html,/event\.key==="ArrowRight"/);
  assert.match(html,/role="status"/);
 });
+
+
+test("all machine groups are available through native ledger disclosures",()=>{
+ assert.match(html,/stageList\(grouped\.slice\(0,4\)\)/);
+ assert.match(html,/stageList\(grouped\.slice\(4\)\)/);
+ assert.match(html,/document\.createElement\("details"\)/);
+ assert.match(html,/document\.createElement\("summary"\)/);
+ assert.match(html,/\.stage-overflow summary:focus-visible/);
+});
