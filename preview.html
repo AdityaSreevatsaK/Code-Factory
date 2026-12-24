@@ -37,10 +37,15 @@ figcaption{margin:8px 2px 0;font-size:.88rem;color:var(--muted)}
 .status{min-height:1.3em;font-size:.86rem;color:var(--muted)}
 .note{padding:14px 17px;border:1px solid var(--border);border-radius:12px;background:var(--panel);margin-top:18px;font-size:.9rem}
 .events{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;list-style:none;padding:0}
-.events li{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:12px;min-height:93px}
+.events > li{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:12px;min-height:93px;min-width:0}
 .events strong{display:block;font-size:.85rem}
 .events small{display:block;color:var(--muted);line-height:1.4;margin-top:5px;overflow-wrap:anywhere}
-.events li.empty{opacity:.75}
+.events > li.empty{opacity:.75}
+.stage-list{margin:8px 0 0;padding-left:16px;font-size:.8rem;line-height:1.45;color:var(--fg);overflow-wrap:anywhere}
+.stage-list li+li{margin-top:6px}
+.stage-overflow{margin-top:10px;min-width:0}
+.stage-overflow summary{cursor:pointer;color:var(--accent);font-size:.8rem;font-weight:700;overflow-wrap:anywhere}
+.stage-overflow summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
 .legend{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:10px}
 .legend span{font-size:.85rem}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:middle}
@@ -73,7 +78,7 @@ a{color:var(--accent)}
 </figure>
 <div class="note"><strong id="noteSource">PUBLIC ACCOUNT SNAPSHOT</strong> · Coloured squares represent observed event/stage units, <strong>not official GitHub contribution totals</strong>. The highlighted column powers the seven corresponding day lanes. GitHub Actions refreshes the public data approximately every six hours, subject to API and scheduling availability. PR opening and merging are distinct events, and a sealed crate is <strong>not a deployment</strong>. No live GitHub requests, private repository data or API credentials are used by this preview. Local files stay in your browser and are not uploaded.</div>
 <h2>Day-by-day ledger</h2>
-<p>The ledger explains exactly which input records power the seven workshop lanes.</p>
+<p>The ledger shows every repository stage that powers the seven workshop lanes, including those not drawn. Expand additional stages for their full repository names, event counts and units.</p>
 <ul id="events" class="events" aria-label="Events in selected week"><li>Loading demo activity…</li></ul>
 <h2>Factory vocabulary</h2>
 <div id="legend" class="legend">
@@ -93,15 +98,36 @@ let data,model,index,localSnapshot=null;
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const label=ms=>new Date(ms).toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric"});
 if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)motion.value="still";
+function stageList(groups){
+  const list=document.createElement("ul");list.className="stage-list";
+  for(const group of groups){
+    const item=document.createElement("li");
+    item.textContent=group.repo+": "+TYPES[group.kind].verb+" ×"+group.count+" ("+group.records+" record"+(group.records===1?"":"s")+")";
+    list.append(item);
+  }
+  return list;
+}
 function renderLedger(weekModel){
   const fragment=document.createDocumentFragment();
   for(let i=0;i<7;i++){
     const day=weekModel.week.days[i],li=document.createElement("li"),heading=document.createElement("strong"),desc=document.createElement("small");
-    heading.textContent=days[i]+" "+day.date.slice(8);
+    const dayLabel=days[i]+" "+day.date.slice(8);
+    heading.textContent=dayLabel;li.append(heading,desc);
     if(day.future){li.className="empty";desc.textContent="Later than snapshot date";}
     else if(day.events.length===0){li.className="empty";desc.textContent="No recorded events";}
-    else {const grouped=dayMachines(day),sample=grouped.slice(0,4);desc.textContent=sample.map(g=>g.repo+": "+TYPES[g.kind].verb+" ×"+g.count+" ("+g.records+" record"+(g.records===1?"":"s")+")").join(" · ")+(grouped.length>4?" · +"+(grouped.length-4)+" more machine stages":"");}
-    li.append(heading,desc);fragment.append(li);
+    else {
+      const grouped=dayMachines(day);
+      li.dataset.stageCount=String(grouped.length);
+      desc.textContent=grouped.length+" machine stage"+(grouped.length===1?"":"s")+" · "+day.events.length+" observed record"+(day.events.length===1?"":"s")+" · "+day.units+" unit"+(day.units===1?"":"s");
+      li.append(stageList(grouped.slice(0,4)));
+      if(grouped.length>4){
+        const disclosure=document.createElement("details"),summary=document.createElement("summary");
+        disclosure.className="stage-overflow";
+        summary.textContent=(grouped.length-4)+" additional machine stage"+(grouped.length===5?"":"s")+" for "+dayLabel;
+        disclosure.append(summary,stageList(grouped.slice(4)));li.append(disclosure);
+      }
+    }
+    fragment.append(li);
   }
   $("events").replaceChildren(fragment);
 }

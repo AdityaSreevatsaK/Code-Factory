@@ -2,6 +2,11 @@
 
 All significant Code Factory milestones are documented here. No release version or Git tag has been published.
 
+## Under review | Complete day ledger in the preview
+
+- List every machine group for each day: the first four directly, the rest in a native disclosure that works with Space and Enter. Full repository names, counts and stage labels are kept.
+- Cover the ledger and its keyboard controls in the preview and Chromium tests. No renderer, snapshot, SVG, schedule or permission change.
+
 ## Under review | Search date windows
 
 - Split public PR and issue searches above GitHub's 1,000-result cap into adjacent creation-time windows, and fail closed if totals change or do not add up. Refresh run 51392446936 failed at this cap.
