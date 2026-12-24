@@ -44,7 +44,7 @@ The design evolved around two genuinely different visual directions, **Isometric
 - **Browser:** vanilla HTML/CSS/ES modules, local HTTP server, no framework or authenticated browser API.
 - **Data:** GitHub REST public search for authored PRs/issues and public owned default-branch commits. Snapshot schema v1 stores event IDs, repository full names, UTC timestamps, event kinds, counts, coverage and provenance.
 - **Assets:** deterministic standalone SVGs, 1200 × 430, isometric/pixel, dark/light, still/optional browser animation.
-- **CI:** GitHub Actions on Ubuntu and Windows, Node 20 and Python 3.11; separate Ubuntu Node 22/installed Chromium CDP job, read-only and offline from project inputs. Screenshot artefacts expire after seven days.
+- **CI:** GitHub Actions on Ubuntu and Windows, Node 20 and Python 3.11; separate Ubuntu Node 22/installed Chromium CDP job, read-only and offline from project inputs. Screenshots from successful runs, when uploaded, expire after 1 day; failure diagnostics expire after 7.
 - **Refresh:** approved six-hour workflow on `master`, using the built-in token for public-only collection and committing one JSON snapshot plus four live stills and their four animated versions after verification.
 - **Packaging:** `package.json` is `private: true`, `UNLICENSED`; there is no source licence or stable release.
 

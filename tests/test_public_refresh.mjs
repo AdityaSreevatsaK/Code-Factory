@@ -73,7 +73,7 @@ function searchServer(times,{tamper=(data)=>data}={}){
   if(!q.includes("is:pr"))return fakeRequest(route,options);
   const created=q.split("created:")[1],page=Number(url.searchParams.get("page"));
   queries.push({created,page});
-  const [lo,hi]=created.startsWith(">=")?[created.slice(2)+"T00:00:00Z","9999"]:created.split("..");
+  const [lo,hi]=created.split("..");
   const hits=times.map((at,i)=>({at,number:i+1})).filter(({at})=>at>=lo&&at<=hi);
   return tamper({total_count:hits.length,incomplete_results:false,items:hits.slice((page-1)*100,page*100).map(({at,number})=>({
    number,repository_url:"https://api.github.com/repos/"+repo,user:{login:user},created_at:at,
@@ -83,6 +83,7 @@ function searchServer(times,{tamper=(data)=>data}={}){
  return {request,queries};
 }
 const iso=ms=>new Date(ms).toISOString().replace(".000Z","Z");
+const fullRange="2026-11-01T00:00:00Z.."+iso(+date);
 test("a search over the limit is split into adjacent windows without gaps or duplicates",async()=>{
  const start=Date.parse("2026-11-01T00:00:00Z"),end=+date;
  // The first split falls here; cover both sides of it and both outer edges.
@@ -102,16 +103,67 @@ test("a search over the limit is split into adjacent windows without gaps or dup
 test("a search at the limit sends one unsplit query",async()=>{
  const {request,queries}=searchServer(Array(1000).fill("2026-11-10T00:00:00Z"));
  await collect({request,now:date,since:"2026-11-01"});
- assert.deepEqual(queries,Array.from({length:10},(_,i)=>({created:">=2026-11-01",page:i+1})));
+ assert.deepEqual(queries,Array.from({length:10},(_,i)=>({created:fullRange,page:i+1})));
 });
 test("windows that cannot be split or do not add up fail closed",async()=>{
  const crowded=searchServer(Array(1001).fill("2026-11-10T00:00:00Z"));
  await assert.rejects(collect({request:crowded.request,now:date,since:"2026-11-01"}),/limit within one second/);
  const spread=Array.from({length:1200},(_,i)=>iso(+date-i*900_000));
- const lossy=searchServer(spread,{tamper:(data,{created})=>created.startsWith(">=")?{...data,total_count:1201}:data});
+ const lossy=searchServer(spread,{tamper:(data,{created})=>created===fullRange?{...data,total_count:1201}:data});
  await assert.rejects(collect({request:lossy.request,now:date,since:"2026-11-01"}),/do not match the full total/);
  const moving=searchServer(spread.slice(0,300),{tamper:(data,{page})=>page===2?{...data,total_count:301}:data});
  await assert.rejects(collect({request:moving.request,now:date,since:"2026-11-01"}),/total changed between pages/);
+ assert.equal(moving.queries.length,6,"three attempts of two pages, then stop");
+});
+test("a search whose total moves once restarts without stale or duplicate events",async()=>{
+ const times=Array.from({length:300},(_,i)=>iso(+date-(i+1)*900_000));
+ let moved=false;
+ const server=searchServer(times,{tamper:(data,{page})=>{
+  // First attempt: PR 1 is still open and PR 2 has since stopped being public.
+  if(!moved&&page===1)data.items[0].pull_request.merged_at=null;
+  if(!moved&&page===1)data.items[1].number=999;
+  if(page===2&&!moved){moved=true;return {...data,total_count:301};}
+  return data;
+ }});
+ const snap=await collect({request:server.request,now:date,since:"2026-11-01"});
+ const settled=await collect({request:searchServer(times).request,now:date,since:"2026-11-01"});
+ assert.deepEqual(snap,settled);
+ assert.deepEqual(server.queries.map(q=>q.page),[1,2,1,2,3]);
+});
+test("split windows recover when a PR is indexed late or opened after the cutoff",async()=>{
+ const times=Array.from({length:1200},(_,i)=>iso(+date-i*900_000));
+ const late=searchServer(times,{tamper:(()=>{
+  let first=true;
+  return data=>{if(first){first=false;return {...data,total_count:1199};}return data;};
+ })()});
+ const snap=await collect({request:late.request,now:date,since:"2026-11-01"});
+ assert.equal(snap.activity.filter(e=>e.kind==="pr_opened").length,1200);
+ assert.equal(snap.coverage.search_totals.pr,1200);
+ assert.equal(late.queries.filter(q=>q.created===fullRange).length,2);
+ // Opened during collection: outside the snapshot, so it must not cost a restart.
+ const after=searchServer([...times,iso(+date+5_000)]);
+ assert.equal((await collect({request:after.request,now:date,since:"2026-11-01"})).coverage.search_totals.pr,1200);
+ assert.equal(after.queries.filter(q=>q.created===fullRange).length,1);
+});
+test("the PR and issue searches share the restarts, and other failures get none",async()=>{
+ let prs=0,issues=0;
+ // Each search needs two restarts to settle; only two exist in total.
+ const request=async(route,options)=>{
+  const out=fakeRequest(route,options);
+  if(!route.includes("/search/issues"))return out;
+  const attempt=route.includes("is%3Apr")?prs++:issues++;
+  // Two pages; the second reports a different total until the third attempt.
+  const page=route.endsWith("&page=2")?2:1;
+  if(page===1)return {...out,total_count:2};
+  out.items[0].number+=100;
+  return {...out,total_count:attempt<4?3:2};
+ };
+ await assert.rejects(collect({request,now:date,since:"2026-11-01"}),/issue search total changed between pages/);
+ assert.deepEqual([prs,issues],[6,2]);
+ let calls=0;
+ const forbidden=async()=>{calls++;throw Error("GitHub public API HTTP 403");};
+ await assert.rejects(collect({request:forbidden,now:date,since:"2026-11-01"}),/HTTP 403/);
+ assert.equal(calls,1);
 });
 test("search requests wait for GitHub's per-minute limit; other requests do not",async()=>{
  for(const [token,limit] of [["general",30],[undefined,10]]){

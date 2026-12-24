@@ -63,7 +63,7 @@ The CLI at the bottom of the module loads Node built-ins **only when invoked dir
 ## Collector boundaries and behaviour
 
 The public collector uses GitHub REST:
-- `GET /search/issues` with `author:<login> is:pr is:public` or `is:issue is:public`, filtered by creation date. Searches above 1,000 results are split into adjacent creation-time windows whose totals must add up to the original.
+- `GET /search/issues` with `author:<login> is:pr is:public` or `is:issue is:public`, filtered by creation date from the start date to the snapshot cutoff. Searches above 1,000 results are split into adjacent creation-time windows whose totals must add up to the original. If totals move while the collector reads, it discards that search's results and starts it again, at most twice per collection across both searches, then fails. Other errors are never retried.
 - `GET /users/<login>/repos?type=owner` to discover owned repositories, then filters the returned records to `private === false`, `visibility === "public"` and exact login ownership.
 - `GET /repos/<owner>/<repo>/commits` for author, start/end date and the **public default branch only**.
 
@@ -91,7 +91,7 @@ The ledger lists every grouped stage per day: the first four directly and the re
 
 ## Publication and verification boundaries
 
-There is no required hosted app, database, package registry or profile integration. The approved canonical refresh publishes only the snapshot, four live stills and four animated live SVGs on master, using a non-cancelling concurrency group and scoped write job; CI is read-only. The manual any-username workflow uploads a 14-day artefact and never pushes. The browser CI uploads seven-day screenshot evidence; inspect screenshots rather than equating geometry tests with visual acceptance. The scheduled refresh uses Node 20; CI also tests Windows/Python 3.11 and native PowerShell. A concurrent refresh can advance the base ref; preserve the current master snapshot and use a fresh branch/merge check, not a force push.
+There is no required hosted app, database, package registry or profile integration. The approved canonical refresh publishes only the snapshot, four live stills and four animated live SVGs on master, using a non-cancelling concurrency group and scoped write job; CI is read-only. The manual any-username workflow uploads a 7-day artefact and never pushes. The browser CI keeps screenshots for 1 day when a successful run uploads them (pull requests that change visual inputs, or manual runs that ask for them) and failure diagnostics for 7 days; inspect screenshots rather than equating geometry tests with visual acceptance. The scheduled refresh uses Node 20; CI also tests Windows/Python 3.11 and native PowerShell. A concurrent refresh can advance the base ref; preserve the current master snapshot and use a fresh branch/merge check, not a force push.
 
 ## Asset matrix and provenance
 

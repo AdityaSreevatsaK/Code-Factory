@@ -16,8 +16,8 @@
 | Integrated browser assurance | [PR #3](https://github.com/AdityaSreevatsaK/Code-Factory/pull/3), merge commit `9d4e37034d1cb8c35dba26c1f5b6530684c79c33`; all three CI jobs passed |
 | Integrated on 23 December | PR #8, animated live SVGs (`fa818a3`), and PR #9, search date windows (`f5b140c`) |
 | Integrated on 24 December | PR #10, complete day ledger (`5dbb362`), and PR #11, scheduled refresh without the frozen baseline (`8768f13`) |
-| Latest `master` CI | [Run #51513881042](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/51513881042) on `8768f13`, passed on Ubuntu, Windows and Chromium |
-| Current review | No open feature PR at this checkpoint. PR #5 was closed unmerged on 24 December and replaced by PR #10. |
+| Latest `master` CI | [Run #51516595621](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/51516595621) on `985b0ab`, passed on Ubuntu, Windows and Chromium |
+| Current review | `fix/search-total-retry`, search restarts when totals move. PR #5 was closed unmerged on 24 December and replaced by PR #10. |
 | Licence/releases | No `LICENSE` file, no selected source licence, no published GitHub release. `package.json` is `private: true` and `UNLICENSED`. |
 
 The live record count is the number of observed event/stage records in that snapshot. It is not GitHub's official contribution total and will change with each refresh.
@@ -86,7 +86,8 @@ The reconciliation branch separates general-purpose search/listing credentials f
 
 - Refresh #51392446936 failed because the account passed 1,000 public PRs in the collection window, GitHub's cap for one search. Nothing was published. Since PR #9 the collector splits such searches by creation time.
 - Refreshes #50834538770 (21 December), #51394385106 and #51459015765 failed with HTTP 403 during anonymous checks of repositories that are in the frozen baseline but no longer publicly available. GitHub's low anonymous rate limit on shared runner addresses is the likely cause, not a confirmed one. Nothing was published. Since PR #11 the scheduled workflow no longer passes `--baseline`. Repositories in the previous live snapshot are still rechecked anonymously, and any API error still stops the refresh. A repository absent from that snapshot now returns only once GitHub lists it publicly again.
-- [Refresh #51513881355](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/51513881355), started by merging PR #11, passed and published the JSON snapshot and eight SVGs. It scanned 51 repositories, with none needing an anonymous recheck and none unavailable. No scheduled run had used the PR #11 workflow at this checkpoint.
+- [Refresh #51513881355](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/51513881355), started by merging PR #11, passed and published the JSON snapshot and eight SVGs. It scanned 51 repositories, with none needing an anonymous recheck and none unavailable. The first scheduled run with the PR #11 workflow failed later that day (next item).
+- [Refresh #51524264068](https://github.com/AdityaSreevatsaK/Code-Factory/actions/runs/51524264068), scheduled, on `985b0ab`, failed at 06:11 UTC because the public PR search total changed between pages. Nothing was published. A PR opened as collection began is the likely trigger, not a confirmed one. Branch `fix/search-total-retry` restarts such a search at most twice per collection and ends searches at the snapshot cutoff. It is under review, covered by offline tests only, and not yet proven by a live refresh.
 - README playback was checked on github.com on 24 December, before that refresh, signed out in desktop Chrome at 1280px and in an emulated 390px mobile view, in light and dark. Both live charts loaded the right file and moved; with reduced motion the still loaded and did not move. Firefox, Safari and physical devices are unverified, and manual screen-reader testing is outstanding.
 
 ## Browser acceptance follow-up

@@ -11,8 +11,9 @@
  * credential is stored, printed or copied into generated JSON.
  *
  * Public search is capped at 1,000 results by GitHub. A larger query is split
- * into adjacent creation-time windows. We fail closed rather than writing an
- * incomplete snapshot if the windows do not add up or cannot be split further.
+ * into adjacent creation-time windows. If totals move while we read, the search
+ * restarts a fixed number of times. We fail closed rather than writing an
+ * incomplete snapshot if they keep moving or cannot be split further.
  */
 import { mkdir, writeFile, rename, unlink, readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -27,6 +28,12 @@ const MAX_EVENTS = 10_000;
 // GitHub allows 30 searches a minute with a token and 10 without. The extra
 // seconds absorb clock and network jitter.
 const SEARCH_RATE_WINDOW_MS = 65_000;
+// Shared by the PR and issue searches, so a busy account cannot multiply the
+// requests. Restarts go through the same pacing as any other search.
+const MAX_SEARCH_RESTARTS = 2;
+
+// Public activity changed mid-search. The only failure a restart can fix.
+class SearchTotalMoved extends Error {}
 
 function assertDate(day) {
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw Error("Expected YYYY-MM-DD start date");
@@ -95,9 +102,9 @@ async function collect({request,now=new Date(),since,login=ACCOUNT,previousPubli
     seen.set(id,event);
     if(!repositories.has(full_name))repositories.set(full_name,{full_name,name:full_name.split("/")[1],url:"https://github.com/"+full_name});
   }
-  // Records every result and returns the total. Above the search limit it only
-  // returns the total, because GitHub cannot serve the remaining pages.
-  async function searchPages(kind,created) {
+  // Appends every result to `found` and returns the total. Above the search limit
+  // it only returns the total, because GitHub cannot serve the remaining pages.
+  async function searchPages(kind,created,found) {
     const query="author:"+login+" is:"+(kind==="pr"?"pr":"issue")+" is:public created:"+created;
     let total=null,received=0;
     for(let page=1;page<=10;page++){
@@ -106,7 +113,7 @@ async function collect({request,now=new Date(),since,login=ACCOUNT,previousPubli
       if(data.incomplete_results) throw Error("GitHub public "+kind+" search incomplete; snapshot NOT written");
       if(!Number.isInteger(data.total_count)||data.total_count<0)throw Error("Invalid GitHub public search response");
       if(total===null)total=data.total_count;
-      if(data.total_count!==total)throw Error("GitHub public "+kind+" search total changed between pages; snapshot NOT written");
+      if(data.total_count!==total)throw new SearchTotalMoved("GitHub public "+kind+" search total changed between pages; snapshot NOT written");
       if(total>SEARCH_LIMIT)return total;
       const items=data.items;
       if(!Array.isArray(items))throw Error("Invalid GitHub public search response");
@@ -116,9 +123,9 @@ async function collect({request,now=new Date(),since,login=ACCOUNT,previousPubli
         const full=sourceRepo(item.repository_url);
         if(kind==="pr"){
           if(item.pull_request?.merged_at&&Date.parse(item.pull_request.merged_at)<Date.parse(item.created_at))throw Error("Merged public PR predates its opening: "+full+"#"+item.number);
-          add("pr_opened",full,item.created_at,"pr-opened:"+full+"#"+item.number,item.html_url);
-          if(item.pull_request?.merged_at)add("pr_merged",full,item.pull_request.merged_at,"pr-merged:"+full+"#"+item.number,item.html_url);
-        }else add("issue_opened",full,item.created_at,"issue-opened:"+full+"#"+item.number,item.html_url);
+          found.push(["pr_opened",full,item.created_at,"pr-opened:"+full+"#"+item.number,item.html_url]);
+          if(item.pull_request?.merged_at)found.push(["pr_merged",full,item.pull_request.merged_at,"pr-merged:"+full+"#"+item.number,item.html_url]);
+        }else found.push(["issue_opened",full,item.created_at,"issue-opened:"+full+"#"+item.number,item.html_url]);
       }
       if(received>=total)break;
       if(items.length===0)throw Error("GitHub public search page missing results; snapshot NOT written");
@@ -130,24 +137,37 @@ async function collect({request,now=new Date(),since,login=ACCOUNT,previousPubli
   // so [lo,mid] and [mid+1,hi] share no record and leave no gap. `expected` is
   // the count left over from the enclosing window: it saves probing a window
   // already known to be too large, and exposes any record lost by splitting.
-  async function searchWindow(kind,created,lo,hi,expected=null) {
+  async function searchWindow(kind,lo,hi,found,expected=null) {
     let total=expected;
     if(expected===null||expected<=SEARCH_LIMIT){
-      total=await searchPages(kind,created);
-      if(expected!==null&&total!==expected)throw Error("GitHub public "+kind+" search windows do not match the full total; snapshot NOT written");
+      const created=[lo,hi].map(s=>new Date(s*1000).toISOString().replace(".000Z","Z")).join("..");
+      total=await searchPages(kind,created,found);
+      if(expected!==null&&total!==expected)throw new SearchTotalMoved("GitHub public "+kind+" search windows do not match the full total; snapshot NOT written");
       if(total<=SEARCH_LIMIT)return total;
     }
     // Every result becomes an event, so stop before paging an unusable capture.
     if(total>MAX_EVENTS)throw Error("GitHub public "+kind+" search exceeds 10,000-event cap; snapshot NOT written");
     if(lo>=hi)throw Error("GitHub public "+kind+" search exceeds 1,000-result API limit within one second; snapshot NOT written");
     const mid=lo+Math.floor((hi-lo)/2);
-    const range=(start,end)=>[start,end].map(s=>new Date(s*1000).toISOString().replace(".000Z","Z")).join("..");
-    const older=await searchWindow(kind,range(lo,mid),lo,mid);
-    await searchWindow(kind,range(mid+1,hi),mid+1,hi,total-older);
+    const older=await searchWindow(kind,lo,mid,found);
+    await searchWindow(kind,mid+1,hi,found,total-older);
     return total;
   }
+  let restartsLeft=MAX_SEARCH_RESTARTS;
+  // Events are added only once a whole search is consistent, so an abandoned
+  // attempt leaves nothing behind. The search ends at the cutoff: an open end
+  // would count items created later, which no window covers, on every attempt.
   async function publicSearch(kind) {
-    totals[kind]=await searchWindow(kind,">="+from.slice(0,10),Date.parse(from)/1000,Date.parse(cutoff)/1000);
+    const found=[];
+    try{
+      totals[kind]=await searchWindow(kind,Date.parse(from)/1000,Date.parse(cutoff)/1000,found);
+    }catch(error){
+      if(!(error instanceof SearchTotalMoved)||restartsLeft===0)throw error;
+      restartsLeft--;
+      console.warn("GitHub public "+kind+" search totals moved; restarting it (restarts left: "+restartsLeft+")");
+      return publicSearch(kind);
+    }
+    for(const event of found)add(...event);
   }
   await publicSearch("pr");
   await publicSearch("issue");
