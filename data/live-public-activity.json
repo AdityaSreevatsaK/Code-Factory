@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-24T13:57:35Z",
+  "generated_at": "2026-12-24T22:58:45Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -34842,14 +34842,310 @@
       "occurred_at": "2026-12-24T13:54:35Z",
       "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/244",
       "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#245",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T14:00:11Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/245",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/100DaysOfCode_Python#114",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
+      "occurred_at": "2026-12-24T17:42:27Z",
+      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python/pull/114",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:f88ad36cbe3a8ece9175e5b862697b37fa50d00baa45703b51f8d4e80dce433f",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T17:43:02Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/f88ad36cbe3a8ece9175e5b862697b37fa50d00baa45703b51f8d4e80dce433f",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#244",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T17:43:03Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/244",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#246",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T17:43:41Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/246",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/100DaysOfCode_Python:c9dc3ba82c3a1b62e0fa3e06f35155cba4c007ca",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
+      "occurred_at": "2026-12-24T17:44:23Z",
+      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python/commit/c9dc3ba82c3a1b62e0fa3e06f35155cba4c007ca",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/100DaysOfCode_Python#114",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
+      "occurred_at": "2026-12-24T17:44:25Z",
+      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python/pull/114",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:def8a02b141ebf7975710dba654a3cb867a68c8107429517d90da1837bd42121",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:17:26Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/def8a02b141ebf7975710dba654a3cb867a68c8107429517d90da1837bd42121",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#246",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:17:27Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/246",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#247",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:17:35Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/247",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/100DaysOfCode_Python#115",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
+      "occurred_at": "2026-12-24T18:25:56Z",
+      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python/pull/115",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/agentic-engineering-toolkit:4e9576e15c7c005f42f8c9b3f7fd43a8b11d9d36",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-24T18:26:20Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/commit/4e9576e15c7c005f42f8c9b3f7fd43a8b11d9d36",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/agentic-engineering-toolkit#73",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-24T18:26:20Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/pull/73",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:1ad4bc03dcd6146c80d306ab71288112a1c60059412ae71eae9a8a95cde305a3",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:26:21Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/1ad4bc03dcd6146c80d306ab71288112a1c60059412ae71eae9a8a95cde305a3",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#247",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:26:22Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/247",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/agent-engineering-accelerator#157",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-24T18:26:46Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator/pull/157",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/100DaysOfCode_Python:6889ad675cdf51b4cc69b02e68add56c4e82aed5",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
+      "occurred_at": "2026-12-24T18:28:14Z",
+      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python/commit/6889ad675cdf51b4cc69b02e68add56c4e82aed5",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/100DaysOfCode_Python#115",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
+      "occurred_at": "2026-12-24T18:28:15Z",
+      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python/pull/115",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#248",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:33:22Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/248",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#249",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:33:41Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/249",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#250",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:34:43Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/250",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:fef6ffa2e2c18258121d5fa70969164817cd7f1f5a4b2e3df0db2f90e571a3a4",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:35:30Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/fef6ffa2e2c18258121d5fa70969164817cd7f1f5a4b2e3df0db2f90e571a3a4",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#249",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:35:31Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/249",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#248",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:35:36Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/248",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/agent-engineering-accelerator#157",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-24T18:37:11Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator/pull/157",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/agentic-engineering-toolkit:dfb41a066531058d2a4036a991e3abefe97d4af5",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-24T18:41:29Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/commit/dfb41a066531058d2a4036a991e3abefe97d4af5",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/agentic-engineering-toolkit#75",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-24T18:41:30Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit/pull/75",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#251",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:42:37Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/251",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:1812510b96e766deb601507ce7717cf45eca5b8fd6204d6c66312ee62e51c15a",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:45:05Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/1812510b96e766deb601507ce7717cf45eca5b8fd6204d6c66312ee62e51c15a",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#251",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:45:06Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/251",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:c8b722f225462f437d7f0351e1cddbd0c3ac128ac713683168edf59805f01ca4",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:59:38Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/c8b722f225462f437d7f0351e1cddbd0c3ac128ac713683168edf59805f01ca4",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#250",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:59:38Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/250",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#252",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:59:49Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/252",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#253",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T18:59:59Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/253",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:4d59deda119bda5d1b0d24c3a9d54cd2ec3891e12948be7d0bd975c24637dd17",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T19:01:51Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/4d59deda119bda5d1b0d24c3a9d54cd2ec3891e12948be7d0bd975c24637dd17",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#253",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T19:01:51Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/253",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#252",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-24T19:01:56Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/252",
+      "count": 1
     }
   ],
   "coverage": {
     "kind": "public-observed-activity",
     "start_utc": "2025-12-24T00:00:00.000Z",
-    "end_utc": "2026-12-24T13:57:35Z",
+    "end_utc": "2026-12-24T22:58:45Z",
     "search_totals": {
-      "pr": 1140,
+      "pr": 1152,
       "issue": 136
     },
     "commit_repo_scan": {
@@ -34857,7 +35153,7 @@
       "pages": {
         "AdityaSreevatsaK/100DaysOfCode_Python": {
           "pages": 1,
-          "records": 12
+          "records": 14
         },
         "AdityaSreevatsaK/AdityaSreevatsaK": {
           "pages": 1,
@@ -34941,7 +35237,7 @@
         },
         "AdityaSreevatsaK/Personal-Command-Centre": {
           "pages": 5,
-          "records": 482
+          "records": 489
         },
         "AdityaSreevatsaK/PySpark-Pipeline": {
           "pages": 1,
@@ -35009,7 +35305,7 @@
         },
         "AdityaSreevatsaK/agentic-engineering-toolkit": {
           "pages": 1,
-          "records": 62
+          "records": 64
         },
         "AdityaSreevatsaK/aiomysql": {
           "pages": 1,
