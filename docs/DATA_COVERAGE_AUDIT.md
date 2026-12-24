@@ -36,7 +36,7 @@ The live image used fewer observed source records, making many active days appea
 1. The public collector accepts repository hints from the preceding snapshot and an optional frozen historical baseline.
 2. If the public-owner repository listing omits a known owned repository, the collector checks its GitHub repository metadata **without credentials**. Only an explicitly public repository owned by the requested username may then be scanned.
 3. An unavailable/private repository is excluded from the next snapshot. No private name or historical event is retained in the generated public output. Public API errors fail the refresh before publication.
-4. The refresh workflow passes the frozen historical snapshot as a baseline, alongside the prior live snapshot. The baseline is **not** copied into new output; it is merely a list of candidates requiring independent public verification.
+4. The refresh workflow originally passed the frozen historical snapshot as a baseline, alongside the prior live snapshot. It now uses only the prior live snapshot, because the baseline repeated anonymous checks of repositories that are no longer publicly available. The collector still accepts `--baseline` for manual audits. The baseline is **not** copied into new output; it is merely a list of candidates requiring independent public verification.
 5. The offline `npm run audit:coverage` command reconciles old/new event IDs and highlights omitted repository scans for investigation.
 6. Automated tests cover an omitted-but-still-public repository, an unavailable/private repository, a public metadata API failure, and deterministic ordering and data lineage.
 
