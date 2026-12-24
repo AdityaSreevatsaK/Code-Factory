@@ -2,23 +2,28 @@
 
 All significant Code Factory milestones are documented here. No release version or Git tag has been published.
 
-## Under review | Complete day ledger in the preview
+## Integrated via PR #11 | Scheduled refresh without the frozen baseline, 24 December 2026
+
+- Stop passing `--baseline` to the scheduled refresh. Repeated anonymous checks of baseline repositories that are no longer publicly available had failed three refreshes with HTTP 403.
+- Repositories in the previous live snapshot are still rechecked anonymously, and any API error still stops the refresh. The collector keeps `--baseline` for manual audits. No schedule or permission change.
+
+## Integrated via PR #10 | Complete day ledger in the preview, 24 December 2026
 
 - List every machine group for each day: the first four directly, the rest in a native disclosure that works with Space and Enter. Full repository names, counts and stage labels are kept.
 - Cover the ledger and its keyboard controls in the preview and Chromium tests. No renderer, snapshot, SVG, schedule or permission change.
 
-## Under review | Search date windows
+## Integrated via PR #9 | Search date windows, 23 December 2026
 
 - Split public PR and issue searches above GitHub's 1,000-result cap into adjacent creation-time windows, and fail closed if totals change or do not add up. Refresh run 51392446936 failed at this cap.
 - Pace search requests to GitHub's per-minute limit. Searches within the cap send the same requests as before; the snapshot schema is unchanged.
 
-## Under review | Animated live factory
+## Integrated via PR #8 | Animated live factory, 23 December 2026
 
 - Publish four animated live SVGs beside the four stills, and show them in the README with stills for reduced motion.
 - Larger, faster parcels, toothed gears, running belts and a power feed that reaches only days with recorded work. Parcels stay visible under reduced motion.
 - Raise the smallest text from 9 to 11 units, wrap or widen repository names, and separate them from the overflow line; regenerate all exports from unchanged inputs.
 
-## Under review | Dense-label and mobile evidence follow-up
+## Integrated via PR #4 | Dense-label and mobile evidence follow-up, 20 December 2026
 
 - Bound machine label advances within adjacent station slots without losing source identity; regenerate all 18 exports from unchanged inputs.
 - Expand narrow-screen controls; measure real label boxes and capture separate mobile control and artwork screenshots.
@@ -35,13 +40,13 @@ All significant Code Factory milestones are documented here. No release version 
 - Verify public visibility and canonical identity of every represented or scanned repository before returning a snapshot, with fail-closed regression tests for visibility changes and API errors.
 - Preserve existing workflow permissions, schedule, master snapshot and artwork; live workflow assurance remains pending.
 
-## Under review | Accessibility and assurance follow-up, 9 December 2026
+## Integrated via PR #2 | Accessibility and assurance follow-up, 9 December 2026
 
 - Verified successful Windows/Ubuntu CI on the initial reconciliation commit, plus the freshness of master and its preserved live snapshot.
 - Improved light-theme text/selection contrast, inline calendar accessibility semantics and narrow-screen button wrapping; regenerated deterministic artwork from unchanged data and added regression checks.
 - Recorded snapshot visibility-audit results, residual authenticated-collection visibility race, and pending browser and historical review. No licence, history or publication changes.
 
-## Under review | Isolated reconciliation, 9 December 2026
+## Integrated via PR #2 | Isolated reconciliation, 9 December 2026
 
 - Preserve both original branch histories and the latest verified master JSON snapshot (2,744 observed records across 42 repositories).
 - Reproduce all 14 historical and four previous live assets with the feature renderer; regenerate the four live stills using the current master input.
@@ -55,9 +60,9 @@ All significant Code Factory milestones are documented here. No release version 
 - Recorded known coverage limitations and branch-freshness requirements; kept PR #1 unmerged without licence, release, profile or visibility changes.
 - Expanded the Windows PowerShell verifier to run the complete `npm test` suite, not only the original three test files.
 
-## Under review | Draft PR #1, public coverage, visual overhaul and reusable account bundles
+## Integrated via PR #2 | Draft PR #1, public coverage, visual overhaul and reusable account bundles
 
-Implemented on `feat/public-coverage-and-factory-density`, not merged to `master`:
+Implemented on `feat/public-coverage-and-factory-density`, then merged to `master` through PR #2:
 
 - Anonymous public-visibility rechecks for omitted previously observed repositories and offline event-ID coverage reconciliation.
 - Logarithmic activity scale, daily load indicators, busiest-machine selection and stage-specific original machinery.

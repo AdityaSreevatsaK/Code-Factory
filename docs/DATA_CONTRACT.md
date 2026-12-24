@@ -63,7 +63,7 @@ This example is illustrative; it is **not** a GitHub official contributions reco
 - `issue_opened`: inspection lens. Issue creation does not prove a defect.
 - `release`: dispatch crane. Only actual recorded release events may trigger it. The current built-in GitHub collector does not harvest releases; this kind is available to snapshots produced by another explicitly documented source.
 
-A day may contain several records; `dayMachines` combines identical repository + kind combinations into one station, totalling their recorded units. The renderer draws no more than two distinct stations per day; the remainder is disclosed in the artwork and complete in the data model. Display abbreviations and bounded SVG text advances must never change canonical identity, source IDs or units. The current preview ledger samples four groups per day; complete disclosure is review-only until verified on master.
+A day may contain several records; `dayMachines` combines identical repository + kind combinations into one station, totalling their recorded units. The renderer draws no more than two distinct stations per day; the remainder is disclosed in the artwork and complete in the data model. Display abbreviations and bounded SVG text advances must never change canonical identity, source IDs or units. The preview ledger lists every group: the first four per day directly and the remainder in a native `details` disclosure.
 
 ## Time and filtering
 
@@ -79,7 +79,7 @@ Do not store an access token in `user`, `provenance`, `coverage`, `repositories`
 
 - `fixtures/demo-activity.json`: stable synthetic regression fixture. Do not silently change dates or counts, since tests and pinned gallery weeks depend on them.
 - `fixtures/adityasreevatsak-public-activity.json`: frozen historical **public** snapshot, unchanged by automation.
-- `data/live-public-activity.json`: approved six-hour refreshed **public** account snapshot used for four `exports/live-*-still.svg` images.
+- `data/live-public-activity.json`: approved six-hour refreshed **public** account snapshot used for the eight `exports/live-*.svg` images (four still, four animated).
 - Other usernames' locally collected snapshots remain ignored by default. Never collect private activity.
 - The collector must keep `coverage` and `provenance` truthful. If GitHub pagination is incomplete, fail without writing anything.
 

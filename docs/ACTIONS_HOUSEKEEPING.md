@@ -5,7 +5,7 @@
 | Workflow | Trigger and role | Storage policy |
 | --- | --- | --- |
 | CI | Master pushes, PRs, manual dispatch; Ubuntu/Windows Node 20 + Python 3.11, Ubuntu Node 22 Chromium. Cancel superseded runs for the same ref. | Browser runs always execute. Successful visual-input PRs or explicitly requested manual screenshots: 1 day. Failed browser runs: 7 days. Ordinary success: logs only, no upload. |
-| Refresh public activity | Existing six-hour schedule, canonical master and scoped manual/workflow-file trigger; non-cancelling publication. | No Actions artefacts or caches; exactly one JSON and four SVGs committed after checks. Preserve prior good publication on failure. |
+| Refresh public activity | Existing six-hour schedule, canonical master and scoped manual/workflow-file trigger; non-cancelling publication. | No Actions artefacts or caches; exactly one JSON and eight SVGs committed after checks. Preserve prior good publication on failure. |
 | Generate Code Factory for a public username | Manual only; read-only generation and deliverable upload. | 7 days for requested downloadable bundle. Upload is required for successful delivery. No profile edits. |
 
 Windows native PowerShell verifier runs Node/Python tests and all 22 export comparisons, including the live verifier; CI retains the separate historical in-memory verifier on both platforms but no longer repeats Node, Python or live verification on Windows. Ubuntu remains independent. No package install or dependency cache is needed. Read-only checkouts do not persist credentials. No schedule, write permissions, CI check names, test suites or deployment targets are changed.

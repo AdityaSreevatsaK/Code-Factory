@@ -18,7 +18,7 @@ flowchart TD
   Week --> Heatmap[53 x 7 heatmap]
   Lanes --> SVG[Deterministic 1200 x 430 SVG]
   Heatmap --> SVG
-  SVG --> Assets[Committed exports and Markdown still images]
+  SVG --> Assets[Committed exports and README images]
   Model --> Browser[preview.html interactive local module]
   Browser --> SVG
 ```
@@ -87,7 +87,7 @@ The calendar model stores `peakUnits` across all visible days. The renderer's `c
 
 `preview.html` is intentionally framework-free. It imports `calendar-factory.mjs`, fetches only **same-repository JSON fixtures or a user-selected local JSON file**, and embeds the freshly rendered SVG into the page. Users can switch between the live public snapshot, frozen historical account snapshot and synthetic demo, choose a week with chart clicks or keyboard, inspect a seven-day ledger, change layout/theme/motion and zoom horizontally on mobile.
 
-The default-branch ledger shows the first four grouped stages per day and reports the remainder. Full native disclosure is a separate review feature until merged. Machine-label text advances are bounded to 72 SVG units against 76-unit adjacent station spacing; source identity is preserved in full metadata/tooltips. At 320px controls stack, while detail zoom scrolls within the figure. Never require a live GitHub token in the browser. Launch through a local HTTP server, not `file://`.
+The ledger lists every grouped stage per day: the first four directly and the remainder in a native `details` disclosure that works with the keyboard. Machine-label text advances are bounded to 72 SVG units against 76-unit adjacent station spacing; source identity is preserved in full metadata/tooltips. At 320px controls stack, while detail zoom scrolls within the figure. Never require a live GitHub token in the browser. Launch through a local HTTP server, not `file://`.
 
 ## Publication and verification boundaries
 

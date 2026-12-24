@@ -24,7 +24,7 @@ Collector protections:
 - Reject incomplete searches, over-limit pages, malformed API results and contradictory event ordering.
 - Write to a temporary file, then rename only after successful completion.
 - General `GITHUB_TOKEN` credentials are used for public search/listing only. Repository requests use anonymous access by default, or a separately configured `CODE_FACTORY_REPO_READ_TOKEN` with public-read or narrowly repository-scoped access. Never log or store either credential.
-- Read-only CI runs only with committed snapshots and mocks. The separate scheduled refresh job uses the built-in GitHub token with scoped `contents: write`, fetching only public activity and committing only five generated files after verification.
+- Read-only CI runs only with committed snapshots and mocks. The separate scheduled refresh job uses the built-in GitHub token with scoped `contents: write`, fetching only public activity and committing only nine generated files (one JSON snapshot and eight SVGs) after verification.
 
 ## Handling temporarily missing public repositories
 
