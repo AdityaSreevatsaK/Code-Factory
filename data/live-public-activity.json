@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-25T13:54:06Z",
+  "generated_at": "2026-12-25T22:58:52Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -33130,22 +33130,78 @@
       "occurred_at": "2026-12-25T12:40:02Z",
       "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/272",
       "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#273",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T17:50:12Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/273",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#274",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T18:04:37Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/274",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#275",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T18:08:13Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/275",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#276",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T18:09:09Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/276",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/100DaysOfCode_Python#117",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
+      "occurred_at": "2026-12-25T19:45:31Z",
+      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python/pull/117",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/100DaysOfCode_Python:9a58a757a771b0f6daf2a52bb992af7d97d2f472",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
+      "occurred_at": "2026-12-25T19:48:31Z",
+      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python/commit/9a58a757a771b0f6daf2a52bb992af7d97d2f472",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/100DaysOfCode_Python#117",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
+      "occurred_at": "2026-12-25T19:48:32Z",
+      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python/pull/117",
+      "count": 1
     }
   ],
   "coverage": {
     "kind": "public-observed-activity",
     "start_utc": "2025-12-25T00:00:00.000Z",
-    "end_utc": "2026-12-25T13:54:06Z",
+    "end_utc": "2026-12-25T22:58:52Z",
     "search_totals": {
-      "pr": 1031,
+      "pr": 1036,
       "issue": 132
     },
     "commit_repo_scan": {
-      "first_page_repositories": 50,
+      "first_page_repositories": 51,
       "pages": {
         "AdityaSreevatsaK/100DaysOfCode_Python": {
           "pages": 1,
-          "records": 14
+          "records": 15
         },
         "AdityaSreevatsaK/AdityaSreevatsaK": {
           "pages": 1,
@@ -33295,6 +33351,10 @@
           "pages": 1,
           "records": 70
         },
+        "AdityaSreevatsaK/ai-studies-compute": {
+          "pages": 1,
+          "records": 0
+        },
         "AdityaSreevatsaK/aiomysql": {
           "pages": 1,
           "records": 0
@@ -33348,7 +33408,7 @@
       "errors": [],
       "source": "GitHub REST public owned repository default-branch commits",
       "rechecked_public_repositories": 0,
-      "unavailable_previous_count": 2
+      "unavailable_previous_count": 0
     },
     "notes": [
       "Only is:public issue and pull request searches, plus repositories explicitly marked public, are used.",
