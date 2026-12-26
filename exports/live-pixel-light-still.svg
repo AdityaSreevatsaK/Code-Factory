@@ -444,6 +444,7 @@
 <g data-cell-date="2026-12-23" data-intensity="4" data-units="277"><title>2026-12-23: 277 observed units · 277 events · pr_opened, commit, pr_merged</title><rect x="1110.80" y="121.60" width="11.3" height="11.3" rx="2" fill="#2e8865" /></g>
 <g data-cell-date="2026-12-24" data-intensity="4" data-units="247"><title>2026-12-24: 247 observed units · 247 events · commit, pr_merged, pr_opened</title><rect x="1110.80" y="133.80" width="11.3" height="11.3" rx="2" fill="#2e8865" /></g>
 <g data-cell-date="2026-12-25" data-intensity="4" data-units="93"><title>2026-12-25: 93 observed units · 93 events · pr_opened, commit, pr_merged</title><rect x="1110.80" y="146.00" width="11.3" height="11.3" rx="2" fill="#2e8865" /></g>
+<g data-cell-date="2026-12-26" data-intensity="0" data-units="0"><title>2026-12-26: no observed events</title><rect x="1110.80" y="158.20" width="11.3" height="11.3" rx="2" fill="#d3dfd4" /></g>
 <g data-week-index="52" role="button" tabindex="0" aria-label="Week beginning 2026-12-20: 1205 recorded events, 1205 units" aria-pressed="true"><title>Week beginning 2026-12-20: 1205 events</title><rect x="1108.7" y="83" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
 <text x="142" y="107.2" font-size="12" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Mon</text>
 <text x="142" y="131.6" font-size="12" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Wed</text>
@@ -585,7 +586,7 @@
 <rect x="1001" y="212" width="154" height="132" rx="1" fill="#fff8e9" stroke="#a8c1bd" stroke-opacity=".5"/>
 <rect x="1010" y="219" width="12" height="12" rx="3" fill="#d3dfd4" />
 <text x="1027" y="230" font-size="13" fill="#29454b" font-family="system-ui,Segoe UI,sans-serif" font-weight="850">SAT 26</text>
-<text x="1147" y="230" font-size="11.5" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">FUTURE</text>
+<text x="1147" y="230" font-size="11.5" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">0 UNITS</text>
 <g data-load-date="2026-12-26" data-load-level="0"><title>2026-12-26: 0 observed units, yearly peak 333</title>
 <rect x="1008" y="295" width="5" height="7" rx="1" fill="#d3dfd4" />
 <rect x="1008" y="286" width="5" height="7" rx="1" fill="#d3dfd4" />
@@ -595,7 +596,7 @@
 </g>
 <rect x="1057" y="254" width="42" height="28" rx="4" fill="#e6f0e9" stroke="#a8c1bd" stroke-dasharray="3 3"/>
 <path d="M1066 268L1090 268" fill="none" stroke="#6e969a" stroke-width="2" />
-<text x="1078" y="310" font-size="12" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="700">NOT YET RECORDED</text>
+<text x="1078" y="310" font-size="12" fill="#4d6667" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="700">IDLE LANE</text>
 </g>
 <g transform="translate(80 358)" data-package="commit" data-day="2026-12-20" data-repo="AdityaSreevatsaK/Personal-Command-Centre" data-units="121"><title>AdityaSreevatsaK/Personal-Command-Centre · commit · 121 record(s), ×121 units</title><rect x="-14" y="-11" width="28" height="21" rx="3" fill="#29454b" /><rect x="-12" y="-9" width="24" height="17" rx="2" fill="#63d9bc" /><rect x="-12" y="-9" width="24" height="3.5" rx="0" fill="#8d572b" /><text x="0" y="7" font-size="13" fill="#06121d" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="900">●</text></g>
 <g transform="translate(156 358)" data-package="pr_merged" data-day="2026-12-20" data-repo="AdityaSreevatsaK/Personal-Command-Centre" data-units="29"><title>AdityaSreevatsaK/Personal-Command-Centre · pr_merged · 29 record(s), ×29 units</title><rect x="-14" y="-11" width="28" height="21" rx="3" fill="#29454b" /><rect x="-12" y="-9" width="24" height="17" rx="2" fill="#ffc27f" /><rect x="-12" y="-9" width="24" height="3.5" rx="0" fill="#8d572b" /><text x="0" y="7" font-size="13" fill="#06121d" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="900">◆</text></g>
