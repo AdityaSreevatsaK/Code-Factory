@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-28T06:43:30Z",
+  "generated_at": "2026-12-28T22:31:44Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -34138,18 +34138,314 @@
       "occurred_at": "2026-12-28T04:37:22Z",
       "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/322",
       "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#324",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T09:47:35Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/324",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#325",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T09:47:37Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/325",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#326",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T10:10:01Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/326",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:e3b0d4dd12fd0664e218bf85704d55eb40d04eee5b9d17be6ea71c42d99417a1",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T17:44:15Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/e3b0d4dd12fd0664e218bf85704d55eb40d04eee5b9d17be6ea71c42d99417a1",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#324",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T17:44:16Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/324",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#327",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T17:52:34Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/327",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:0db1f691adef862c66711de1a77af2372160fa95e7ce99df12c94512f830de64",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T17:58:56Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/0db1f691adef862c66711de1a77af2372160fa95e7ce99df12c94512f830de64",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#325",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T17:58:57Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/325",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#328",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T17:59:39Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/328",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#329",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:00:22Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/329",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:c39989b06d14c71cf3465c297a386d65f21cc7ddaf954ccf41213c6392783785",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:02:49Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/c39989b06d14c71cf3465c297a386d65f21cc7ddaf954ccf41213c6392783785",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#329",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:02:50Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/329",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#328",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:02:54Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/328",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Airworthy#7",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Airworthy",
+      "occurred_at": "2026-12-28T18:05:28Z",
+      "url": "https://github.com/AdityaSreevatsaK/Airworthy/pull/7",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Airworthy:a8d83dffe6bf345da1368e92ecc9647facc440db074374e545a9fcf054d1bfed",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Airworthy",
+      "occurred_at": "2026-12-28T18:07:00Z",
+      "url": "https://github.com/AdityaSreevatsaK/Airworthy/commit/a8d83dffe6bf345da1368e92ecc9647facc440db074374e545a9fcf054d1bfed",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Airworthy#7",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Airworthy",
+      "occurred_at": "2026-12-28T18:07:00Z",
+      "url": "https://github.com/AdityaSreevatsaK/Airworthy/pull/7",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Airworthy#8",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Airworthy",
+      "occurred_at": "2026-12-28T18:42:11Z",
+      "url": "https://github.com/AdityaSreevatsaK/Airworthy/pull/8",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#330",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:51:00Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/330",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:63a9460a29d610987475219ea3d6a4ad975349622d8626d9fb40c758455a200f",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:52:27Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/63a9460a29d610987475219ea3d6a4ad975349622d8626d9fb40c758455a200f",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#326",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:52:28Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/326",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#331",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:55:06Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/331",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:5459fe5f621b32616e865f51f136d8b1f638895b3e5d93d65f9ec8ce0e3447ff",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:55:45Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/5459fe5f621b32616e865f51f136d8b1f638895b3e5d93d65f9ec8ce0e3447ff",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#327",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:55:45Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/327",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#332",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:56:16Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/332",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:7ac6a982420c939ac7fc15d5caa9b21833ec1a2ca3d7626fc278299ae26a159e",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:59:00Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/7ac6a982420c939ac7fc15d5caa9b21833ec1a2ca3d7626fc278299ae26a159e",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#332",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:59:01Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/332",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#331",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T18:59:20Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/331",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Airworthy:1ed5aa70fa334c8772dbc799118f8a85f7759cd31d9b39beee656a53db2d047c",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Airworthy",
+      "occurred_at": "2026-12-28T19:00:37Z",
+      "url": "https://github.com/AdityaSreevatsaK/Airworthy/commit/1ed5aa70fa334c8772dbc799118f8a85f7759cd31d9b39beee656a53db2d047c",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Airworthy#8",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Airworthy",
+      "occurred_at": "2026-12-28T19:00:37Z",
+      "url": "https://github.com/AdityaSreevatsaK/Airworthy/pull/8",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:2866b4fcde4d8a9fe5f890e95aa85bd74f94572ce0cac8becd7edfdd70d3b168",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T19:08:13Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/2866b4fcde4d8a9fe5f890e95aa85bd74f94572ce0cac8becd7edfdd70d3b168",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#330",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T19:08:14Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/330",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#333",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T19:09:56Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/333",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#334",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T19:10:10Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/334",
+      "count": 1
+    },
+    {
+      "id": "pr-opened:AdityaSreevatsaK/Personal-Command-Centre#335",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T19:14:11Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/335",
+      "count": 1
+    },
+    {
+      "id": "commit:AdityaSreevatsaK/Personal-Command-Centre:b54b40b994e2157e9d541ecbe3df5843f6d6e7faff1b53c732ff5aa889eb3494",
+      "kind": "commit",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T19:17:00Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/commit/b54b40b994e2157e9d541ecbe3df5843f6d6e7faff1b53c732ff5aa889eb3494",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#334",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T19:17:00Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/334",
+      "count": 1
+    },
+    {
+      "id": "pr-merged:AdityaSreevatsaK/Personal-Command-Centre#335",
+      "kind": "pr_merged",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T19:17:19Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre/pull/335",
+      "count": 1
     }
   ],
   "coverage": {
     "kind": "public-observed-activity",
     "start_utc": "2025-12-28T00:00:00.000Z",
-    "end_utc": "2026-12-28T06:43:30Z",
+    "end_utc": "2026-12-28T22:31:44Z",
     "search_totals": {
-      "pr": 1083,
+      "pr": 1097,
       "issue": 132
     },
     "commit_repo_scan": {
-      "first_page_repositories": 50,
+      "first_page_repositories": 51,
       "pages": {
         "AdityaSreevatsaK/100DaysOfCode_Python": {
           "pages": 1,
@@ -34165,7 +34461,7 @@
         },
         "AdityaSreevatsaK/Airworthy": {
           "pages": 1,
-          "records": 6
+          "records": 8
         },
         "AdityaSreevatsaK/AlphaAgent": {
           "pages": 1,
@@ -34237,7 +34533,7 @@
         },
         "AdityaSreevatsaK/Personal-Command-Centre": {
           "pages": 6,
-          "records": 526
+          "records": 534
         },
         "AdityaSreevatsaK/PySpark-Pipeline": {
           "pages": 1,
@@ -34304,6 +34600,10 @@
           "records": 70
         },
         "AdityaSreevatsaK/aiomysql": {
+          "pages": 1,
+          "records": 0
+        },
+        "AdityaSreevatsaK/flip-gain-simulation": {
           "pages": 1,
           "records": 0
         },
