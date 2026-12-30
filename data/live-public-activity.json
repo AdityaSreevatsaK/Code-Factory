@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-29T20:00:24Z",
+  "generated_at": "2026-12-30T06:35:43Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -259,14 +259,6 @@
     }
   ],
   "activity": [
-    {
-      "id": "issue-opened:rossjrw/rossjrw#4145",
-      "kind": "issue_opened",
-      "repo_full_name": "rossjrw/rossjrw",
-      "occurred_at": "2025-12-29T12:15:43Z",
-      "url": "https://github.com/rossjrw/rossjrw/issues/4145",
-      "count": 1
-    },
     {
       "id": "issue-opened:rossjrw/rossjrw#4232",
       "kind": "issue_opened",
@@ -35190,11 +35182,11 @@
   ],
   "coverage": {
     "kind": "public-observed-activity",
-    "start_utc": "2025-12-29T00:00:00.000Z",
-    "end_utc": "2026-12-29T20:00:24Z",
+    "start_utc": "2025-12-30T00:00:00.000Z",
+    "end_utc": "2026-12-30T06:35:43Z",
     "search_totals": {
       "pr": 1130,
-      "issue": 132
+      "issue": 131
     },
     "commit_repo_scan": {
       "first_page_repositories": 51,
@@ -35408,7 +35400,7 @@
       "errors": [],
       "source": "GitHub REST public owned repository default-branch commits",
       "rechecked_public_repositories": 0,
-      "unavailable_previous_count": 1
+      "unavailable_previous_count": 0
     },
     "notes": [
       "Only is:public issue and pull request searches, plus repositories explicitly marked public, are used.",
