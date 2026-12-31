@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" data-factory-finish="2" role="img" aria-labelledby="factoryTitle factoryDesc">
-<title id="factoryTitle">Code Factory · @AdityaSreevatsaK · isometric · PUBLIC GITHUB SNAPSHOT</title><desc id="factoryDesc">GitHub-style weekly grid with selected week 27 Dec to 2 Jan. 272 observed event records representing 272 source-backed event units. Each factory machine below corresponds to an event recorded on the same calendar day. This is not the official GitHub contributions calendar or CI/deployment status.</desc>
+<title id="factoryTitle">Code Factory · @AdityaSreevatsaK · isometric · PUBLIC GITHUB SNAPSHOT</title><desc id="factoryDesc">GitHub-style weekly grid with selected week 27 Dec to 2 Jan. 295 observed event records representing 295 source-backed event units. Each factory machine below corresponds to an event recorded on the same calendar day. This is not the official GitHub contributions calendar or CI/deployment status.</desc>
 <defs><linearGradient id="panelGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#163441"/><stop offset="100%" stop-color="#102936"/></linearGradient><pattern id="isoTiles" width="28" height="18" patternUnits="userSpaceOnUse"><path d="M0 9L14 1L28 9L14 17Z" stroke="#678893" stroke-opacity=".22" fill="none"/><circle cx="14" cy="9" r="1.2" fill="#f3bf7a" opacity=".2"/></pattern><pattern id="pixelTiles" width="24" height="20" patternUnits="userSpaceOnUse"><rect x="0" y="17" width="11" height="2" fill="#678893" opacity=".28"/><rect x="13" y="17" width="11" height="2" fill="#678893" opacity=".28"/><rect x="11" y="1" width="2" height="16" fill="#42606c" opacity=".22"/><rect x="3" y="5" width="3" height="3" fill="#f3bf7a" opacity=".15"/></pattern></defs>
 <rect x="0" y="0" width="1200" height="430" rx="0" fill="#071923" />
 <rect x="14" y="7" width="1172" height="416" rx="15" fill="#102936" stroke="#42606c" stroke-width="1"/>
@@ -9,7 +9,7 @@
 <text x="1068" y="33" font-size="12" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="800" text-anchor="middle">PUBLIC GITHUB SNAPSHOT</text>
 <rect x="28" y="48" width="1144" height="126" rx="9" fill="#163441" stroke="#42606c" stroke-width="1"/>
 <text x="42" y="66" font-size="13" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="800" letter-spacing=".7">YEARLY ACTIVITY · 53 WEEK COLUMNS</text>
-<text x="1155" y="66" font-size="12" fill="#b8cbd0" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">4454 event records · partial snapshot</text>
+<text x="1155" y="66" font-size="12" fill="#b8cbd0" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">4477 event records · partial snapshot</text>
 <g data-cell-date="2025-12-28" data-intensity="0" data-units="0"><title>2025-12-28: no observed events</title><rect x="154.00" y="85.00" width="11.3" height="11.3" rx="2" fill="#29454b" /></g>
 <g data-cell-date="2025-12-29" data-intensity="0" data-units="0"><title>2025-12-29: no observed events</title><rect x="154.00" y="97.20" width="11.3" height="11.3" rx="2" fill="#29454b" /></g>
 <g data-cell-date="2025-12-30" data-intensity="0" data-units="0"><title>2025-12-30: no observed events</title><rect x="154.00" y="109.40" width="11.3" height="11.3" rx="2" fill="#29454b" /></g>
@@ -442,8 +442,8 @@
 <g data-cell-date="2026-12-28" data-intensity="3" data-units="44"><title>2026-12-28: 44 observed units · 44 events · commit, pr_merged, pr_opened</title><rect x="1110.80" y="97.20" width="11.3" height="11.3" rx="2" fill="#50aa7e" /></g>
 <g data-cell-date="2026-12-29" data-intensity="4" data-units="94"><title>2026-12-29: 94 observed units · 94 events · pr_opened, commit, pr_merged</title><rect x="1110.80" y="109.40" width="11.3" height="11.3" rx="2" fill="#85d99c" /></g>
 <g data-cell-date="2026-12-30" data-intensity="4" data-units="89"><title>2026-12-30: 89 observed units · 89 events · pr_opened, commit, pr_merged</title><rect x="1110.80" y="121.60" width="11.3" height="11.3" rx="2" fill="#85d99c" /></g>
-<g data-cell-date="2026-12-31" data-intensity="0" data-units="0"><title>2026-12-31: no observed events</title><rect x="1110.80" y="133.80" width="11.3" height="11.3" rx="2" fill="#29454b" /></g>
-<g data-week-index="52" role="button" tabindex="0" aria-label="Week beginning 2026-12-27: 272 recorded events, 272 units" aria-pressed="true"><title>Week beginning 2026-12-27: 272 events</title><rect x="1108.7" y="83" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
+<g data-cell-date="2026-12-31" data-intensity="3" data-units="23"><title>2026-12-31: 23 observed units · 23 events · pr_opened, commit, pr_merged</title><rect x="1110.80" y="133.80" width="11.3" height="11.3" rx="2" fill="#50aa7e" /></g>
+<g data-week-index="52" role="button" tabindex="0" aria-label="Week beginning 2026-12-27: 295 recorded events, 295 units" aria-pressed="true"><title>Week beginning 2026-12-27: 295 events</title><rect x="1108.7" y="83" width="15.600000000000001" height="86.39999999999999" rx="3" fill="transparent" /></g>
 <text x="142" y="107.2" font-size="12" fill="#b8cbd0" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Mon</text>
 <text x="142" y="131.6" font-size="12" fill="#b8cbd0" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Wed</text>
 <text x="142" y="156" font-size="12" fill="#b8cbd0" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Fri</text>
@@ -463,19 +463,19 @@
 <path d="M598 181L598 212" fill="none" stroke="#85d99c" stroke-width="4" opacity="1"/>
 <path d="M598 181L598 212" fill="none" stroke="#f3bf7a" stroke-width="4" class="cf-power-feed" stroke-dasharray="9 11"/>
 <circle cx="598" cy="181" r="5" fill="#85d99c" stroke="#102936" stroke-width="1.3" opacity="1"><title>2026-12-30: 89 recorded units</title></circle>
-<path d="M758 181L758 212" fill="none" stroke="#42606c" stroke-width="1" opacity=".3"/>
-<circle cx="758" cy="181" r="2.7" fill="#42606c" stroke="#102936" stroke-width="1.3" opacity=".55"><title>2026-12-31: 0 recorded units</title></circle>
+<path d="M758 181L758 212" fill="none" stroke="#50aa7e" stroke-width="4" opacity="1"/>
+<path d="M758 181L758 212" fill="none" stroke="#f3bf7a" stroke-width="4" class="cf-power-feed" stroke-dasharray="9 11"/>
+<circle cx="758" cy="181" r="5" fill="#50aa7e" stroke="#102936" stroke-width="1.3" opacity="1"><title>2026-12-31: 23 recorded units</title></circle>
 <path d="M918 181L918 212" fill="none" stroke="#42606c" stroke-width="1" opacity=".3"/>
 <circle cx="918" cy="181" r="2.7" fill="#42606c" stroke="#102936" stroke-width="1.3" opacity=".55"><title>2027-01-01: 0 recorded units</title></circle>
 <path d="M1078 181L1078 212" fill="none" stroke="#42606c" stroke-width="1" opacity=".3"/>
 <circle cx="1078" cy="181" r="2.7" fill="#42606c" stroke="#102936" stroke-width="1.3" opacity=".55"><title>2027-01-02: 0 recorded units</title></circle>
 <rect x="37" y="191" width="332" height="17" rx="3" fill="#163441" />
 <rect x="885" y="191" width="279" height="17" rx="3" fill="#163441" />
-<text x="43" y="205" font-size="13" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="900" letter-spacing=".8">WEEK OF 27 DEC • 272 RECORDS • 272 UNITS</text>
+<text x="43" y="205" font-size="13" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="900" letter-spacing=".8">WEEK OF 27 DEC • 295 RECORDS • 295 UNITS</text>
 <text x="1158" y="205" font-size="12" fill="#b8cbd0" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">Each lane below maps directly to one calendar day</text>
 <rect x="36" y="209" width="1128" height="168" rx="5" fill="url(#isoTiles)" />
 <path d="M47 373L1155 373" fill="none" stroke="#678893" stroke-width="4" stroke-linecap="round"/>
-<rect x="753" y="369" width="10" height="8" rx="2" fill="#42606c" />
 <rect x="913" y="369" width="10" height="8" rx="2" fill="#42606c" />
 <rect x="1073" y="369" width="10" height="8" rx="2" fill="#42606c" />
 <g data-day="2026-12-27">
@@ -547,20 +547,21 @@
 <text x="598" y="338" font-size="11" fill="#b8cbd0" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="650">+28 records · 6 stages</text>
 </g>
 <g data-day="2026-12-31">
-<rect x="681" y="212" width="154" height="132" rx="6" fill="#102936" stroke="#42606c" stroke-opacity=".5"/>
-<rect x="690" y="219" width="12" height="12" rx="3" fill="#29454b" />
+<rect x="681" y="212" width="154" height="132" rx="6" fill="#244b51" stroke="#678893" stroke-opacity=".9"/>
+<rect x="690" y="219" width="12" height="12" rx="3" fill="#50aa7e" />
 <text x="707" y="230" font-size="13" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="850">THU 31</text>
-<text x="827" y="230" font-size="11.5" fill="#b8cbd0" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">0 UNITS</text>
-<g data-load-date="2026-12-31" data-load-level="0"><title>2026-12-31: 0 observed units, yearly peak 333</title>
-<rect x="688" y="295" width="5" height="7" rx="1" fill="#29454b" />
-<rect x="688" y="286" width="5" height="7" rx="1" fill="#29454b" />
-<rect x="688" y="277" width="5" height="7" rx="1" fill="#29454b" />
-<rect x="688" y="268" width="5" height="7" rx="1" fill="#29454b" />
-<rect x="688" y="259" width="5" height="7" rx="1" fill="#29454b" />
-</g>
-<rect x="737" y="254" width="42" height="28" rx="4" fill="#163441" stroke="#42606c" stroke-dasharray="3 3"/>
-<path d="M746 268L770 268" fill="none" stroke="#678893" stroke-width="2" />
-<text x="758" y="310" font-size="12" fill="#b8cbd0" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="700">IDLE LANE</text>
+<text x="827" y="230" font-size="11.5" fill="#b8cbd0" font-family="system-ui,Segoe UI,sans-serif" text-anchor="end">23 UNITS</text>
+<g data-load-date="2026-12-31" data-load-level="3"><title>2026-12-31: 23 observed units, yearly peak 333</title>
+<rect x="755.5" y="295" width="5" height="7" rx="1" fill="#256d5e" />
+<rect x="755.5" y="286" width="5" height="7" rx="1" fill="#358a6c" />
+<rect x="755.5" y="277" width="5" height="7" rx="1" fill="#50aa7e" />
+<rect x="755.5" y="268" width="5" height="7" rx="1" fill="#29454b" />
+<rect x="755.5" y="259" width="5" height="7" rx="1" fill="#29454b" />
+</g><g data-factory-belt="2026-12-31" data-belt-level="3"><rect x="685" y="368" width="146" height="10" fill="#06121d" rx="5"/><path d="M689 370.5H827" fill="none" stroke="#f3bf7a" stroke-width="4" stroke-dasharray="10 10" class="cf-belt-dashes"/><circle cx="693" cy="375" r="2.4" fill="#91b3b6" /><circle cx="758" cy="375" r="2.4" fill="#91b3b6" /><circle cx="823" cy="375" r="2.4" fill="#91b3b6" /></g>
+<g class="active" data-repo="AdityaSreevatsaK/Taiyou-Home" data-kind="pr_opened" data-records="8" data-units="8"><g class="machine isometric" ><g class="machine-part"><path d="M687 292l29 -13 36 15 -30 15z" fill="#06121d" opacity=".45"/><path d="M693 279l22 -9 31 12 -22 10z" fill="#91b3b6" /><path d="M693 279l31 13v13l-31 -13z" fill="#557c8e" /><path d="M724 292l22 -10v13l-22 10z" fill="#06121d" /><path d="M701 287l13 5v7l-13 -5z" fill="#90b6ff" /><path d="M716 294l5 2v4l-5 -2z" fill="#f3bf7a" /><rect x="712" y="263" width="4" height="17" rx="0" fill="#91b3b6" /><path d="M714 265L727 256" fill="none" stroke="#90b6ff" stroke-width="4" stroke-linecap="square"/><rect x="724" y="253" width="12" height="5" rx="1" fill="#90b6ff" /><path d="M730 258L730 269" fill="none" stroke="#06121d" stroke-width="3" /><path d="M730 269L737 273" fill="none" stroke="#f3bf7a" stroke-width="2" /><rect x="703" y="250" width="5" height="3" rx="1" fill="#90b6ff" /><rect x="711" y="250" width="5" height="3" rx="1" fill="#90b6ff" /><rect x="719" y="250" width="5" height="3" rx="1" fill="#90b6ff" /><rect x="727" y="250" width="5" height="3" rx="1" fill="#90b6ff" /><rect x="735" y="250" width="5" height="3" rx="1" fill="#29454b" /><title>AdityaSreevatsaK/Taiyou-Home · pr_opened · 8 records · 8 recorded units</title><g data-factory-sprite="pr_opened" data-factory-level="2"><path d="M697 287l24 -8 25 9 -24 8z" fill="#557c8e" stroke="#91b3b6" stroke-width="1.3"/><g class="cf-stage cf-pr_opened"><circle cx="712" cy="272" r="7" fill="#06121d" stroke="#91b3b6" stroke-width="2"/><g class="cf-grip" style="transform-origin:712px 272px"><path d="M712 272L721 257L735 261" fill="none" stroke="#90b6ff" stroke-width="5" stroke-linejoin="round"/><circle cx="721" cy="257" r="4" fill="#f3bf7a" /><circle cx="735" cy="261" r="4" fill="#557c8e" /><path d="M735 261v11m-6 -4l6 5 6 -5" fill="none" stroke="#91b3b6" stroke-width="2" /></g></g><g class="cf-gear" style="transform-origin:742px 281px"><circle cx="742" cy="281" r="9" fill="none" stroke="#91b3b6" stroke-width="4" stroke-dasharray="3.534"/><circle cx="742" cy="281" r="8" fill="#06121d" stroke="#91b3b6" stroke-width="1.6"/><path d="M742 275v12m-6 -6h12" fill="none" stroke="#90b6ff" stroke-width="3" /></g><rect x="701" y="295" width="5" height="3" fill="#90b6ff" rx="1"/><rect x="709" y="295" width="5" height="3" fill="#90b6ff" rx="1"/><rect x="717" y="295" width="5" height="3" fill="#557c8e" rx="1"/><rect x="725" y="295" width="5" height="3" fill="#557c8e" rx="1"/><rect x="733" y="295" width="5" height="3" fill="#557c8e" rx="1"/></g></g><text x="720" y="246" font-size="12" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="800" text-anchor="middle">×8</text></g></g>
+<g class="active" data-repo="AdityaSreevatsaK/Taiyou-Home" data-kind="pr_merged" data-records="5" data-units="5"><g class="machine isometric" ><g class="machine-part"><path d="M763 292l29 -13 36 15 -30 15z" fill="#06121d" opacity=".45"/><path d="M769 279l22 -9 31 12 -22 10z" fill="#91b3b6" /><path d="M769 279l31 13v13l-31 -13z" fill="#557c8e" /><path d="M800 292l22 -10v13l-22 10z" fill="#06121d" /><path d="M777 287l13 5v7l-13 -5z" fill="#ffc27f" /><path d="M792 294l5 2v4l-5 -2z" fill="#f3bf7a" /><rect x="784" y="259" width="24" height="5" rx="1" fill="#ffc27f" /><rect x="793" y="264" width="6" height="13" rx="0" fill="#91b3b6" /><rect x="783" y="275" width="28" height="4" rx="0" fill="#ffc27f" /><rect x="788" y="251" width="16" height="5" rx="1" fill="#f3bf7a" /><rect x="779" y="250" width="5" height="3" rx="1" fill="#ffc27f" /><rect x="787" y="250" width="5" height="3" rx="1" fill="#ffc27f" /><rect x="795" y="250" width="5" height="3" rx="1" fill="#ffc27f" /><rect x="803" y="250" width="5" height="3" rx="1" fill="#29454b" /><rect x="811" y="250" width="5" height="3" rx="1" fill="#29454b" /><title>AdityaSreevatsaK/Taiyou-Home · pr_merged · 5 records · 5 recorded units</title><g data-factory-sprite="pr_merged" data-factory-level="2"><path d="M773 287l24 -8 25 9 -24 8z" fill="#557c8e" stroke="#91b3b6" stroke-width="1.3"/><g class="cf-stage cf-pr_merged"><rect x="781" y="255" width="5" height="28" fill="#557c8e" /><rect x="807" y="255" width="5" height="28" fill="#557c8e" /><rect x="779" y="253" width="35" height="5" fill="#ffc27f" /><rect x="788" y="258" width="16" height="14" fill="#06121d" rx="1"/><rect x="785" y="270" width="23" height="5" fill="#f3bf7a" class="cf-press"/><rect x="780" y="277" width="33" height="5" fill="#ffc27f" /><circle cx="784" cy="255" r="1.6" fill="#fbefd9" /><circle cx="808" cy="255" r="1.6" fill="#fbefd9" /></g><g class="cf-gear" style="transform-origin:818px 281px"><circle cx="818" cy="281" r="9" fill="none" stroke="#91b3b6" stroke-width="4" stroke-dasharray="3.534"/><circle cx="818" cy="281" r="8" fill="#06121d" stroke="#91b3b6" stroke-width="1.6"/><path d="M818 275v12m-6 -6h12" fill="none" stroke="#ffc27f" stroke-width="3" /></g><rect x="777" y="295" width="5" height="3" fill="#ffc27f" rx="1"/><rect x="785" y="295" width="5" height="3" fill="#ffc27f" rx="1"/><rect x="793" y="295" width="5" height="3" fill="#557c8e" rx="1"/><rect x="801" y="295" width="5" height="3" fill="#557c8e" rx="1"/><rect x="809" y="295" width="5" height="3" fill="#557c8e" rx="1"/></g></g><text x="796" y="246" font-size="12" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="800" text-anchor="middle">×5</text></g></g>
+<text x="758" y="322" font-size="12.5" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" class="lane-label" font-weight="700" text-anchor="middle" textLength="70" lengthAdjust="spacingAndGlyphs">Taiyou-Home</text>
+<text x="758" y="338" font-size="11" fill="#b8cbd0" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="650">+10 records · 4 stages</text>
 </g>
 <g data-day="2027-01-01">
 <rect x="841" y="212" width="154" height="132" rx="6" fill="#102936" stroke="#42606c" stroke-opacity=".5"/>
@@ -602,13 +603,15 @@
 <g transform="translate(476 358)" data-package="pr_opened" data-day="2026-12-29" data-repo="AdityaSreevatsaK/Taiyou-Home" data-units="29"><title>AdityaSreevatsaK/Taiyou-Home · pr_opened · 29 record(s), ×29 units</title><rect x="-14" y="-11" width="28" height="21" rx="3" fill="#06121d" /><rect x="-12" y="-9" width="24" height="17" rx="2" fill="#90b6ff" /><rect x="-12" y="-9" width="24" height="3.5" rx="0" fill="#f3bf7a" /><text x="0" y="7" font-size="13" fill="#06121d" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="900">◇</text></g>
 <g transform="translate(560 358)" data-package="pr_opened" data-day="2026-12-30" data-repo="AdityaSreevatsaK/Taiyou-Home" data-units="31"><title>AdityaSreevatsaK/Taiyou-Home · pr_opened · 31 record(s), ×31 units</title><rect x="-14" y="-11" width="28" height="21" rx="3" fill="#06121d" /><rect x="-12" y="-9" width="24" height="17" rx="2" fill="#90b6ff" /><rect x="-12" y="-9" width="24" height="3.5" rx="0" fill="#f3bf7a" /><text x="0" y="7" font-size="13" fill="#06121d" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="900">◇</text></g>
 <g transform="translate(636 358)" data-package="pr_merged" data-day="2026-12-30" data-repo="AdityaSreevatsaK/Taiyou-Home" data-units="30"><title>AdityaSreevatsaK/Taiyou-Home · pr_merged · 30 record(s), ×30 units</title><rect x="-14" y="-11" width="28" height="21" rx="3" fill="#06121d" /><rect x="-12" y="-9" width="24" height="17" rx="2" fill="#ffc27f" /><rect x="-12" y="-9" width="24" height="3.5" rx="0" fill="#f3bf7a" /><text x="0" y="7" font-size="13" fill="#06121d" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="900">◆</text></g>
+<g transform="translate(720 358)" data-package="pr_opened" data-day="2026-12-31" data-repo="AdityaSreevatsaK/Taiyou-Home" data-units="8"><title>AdityaSreevatsaK/Taiyou-Home · pr_opened · 8 record(s), ×8 units</title><rect x="-14" y="-11" width="28" height="21" rx="3" fill="#06121d" /><rect x="-12" y="-9" width="24" height="17" rx="2" fill="#90b6ff" /><rect x="-12" y="-9" width="24" height="3.5" rx="0" fill="#f3bf7a" /><text x="0" y="7" font-size="13" fill="#06121d" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="900">◇</text></g>
+<g transform="translate(796 358)" data-package="pr_merged" data-day="2026-12-31" data-repo="AdityaSreevatsaK/Taiyou-Home" data-units="5"><title>AdityaSreevatsaK/Taiyou-Home · pr_merged · 5 record(s), ×5 units</title><rect x="-14" y="-11" width="28" height="21" rx="3" fill="#06121d" /><rect x="-12" y="-9" width="24" height="17" rx="2" fill="#ffc27f" /><rect x="-12" y="-9" width="24" height="3.5" rx="0" fill="#f3bf7a" /><text x="0" y="7" font-size="13" fill="#06121d" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle" font-weight="900">◆</text></g>
 <rect x="28" y="383" width="1144" height="19" rx="5" fill="#163441" />
 <rect x="43" y="387" width="12" height="11" rx="2" fill="#63d9bc" />
-<text x="61" y="397" font-size="12" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="750">PARTS 77</text>
+<text x="61" y="397" font-size="12" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="750">PARTS 83</text>
 <rect x="267" y="387" width="12" height="11" rx="2" fill="#90b6ff" />
-<text x="285" y="397" font-size="12" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="750">ASSEMBLY 98</text>
+<text x="285" y="397" font-size="12" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="750">ASSEMBLY 108</text>
 <rect x="491" y="387" width="12" height="11" rx="2" fill="#ffc27f" />
-<text x="509" y="397" font-size="12" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="750">SEALED 97</text>
+<text x="509" y="397" font-size="12" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="750">SEALED 104</text>
 <rect x="715" y="387" width="12" height="11" rx="2" fill="#ff98a7" />
 <text x="733" y="397" font-size="12" fill="#fbefd9" font-family="system-ui,Segoe UI,sans-serif" font-weight="750">INSPECT 0</text>
 <rect x="939" y="387" width="12" height="11" rx="2" fill="#c8adff" />
