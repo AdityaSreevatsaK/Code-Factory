@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-30T19:36:46Z",
+  "generated_at": "2026-12-31T06:29:32Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -35894,8 +35894,8 @@
   ],
   "coverage": {
     "kind": "public-observed-activity",
-    "start_utc": "2025-12-30T00:00:00.000Z",
-    "end_utc": "2026-12-30T19:36:46Z",
+    "start_utc": "2025-12-31T00:00:00.000Z",
+    "end_utc": "2026-12-31T06:29:32Z",
     "search_totals": {
       "pr": 1162,
       "issue": 131
